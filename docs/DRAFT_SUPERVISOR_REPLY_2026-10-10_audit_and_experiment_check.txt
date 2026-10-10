@@ -1,0 +1,23 @@
+Hi sir, update on the audit and the experiment check.
+
+AUDIT. Done for S5-S8 attribution (the node is correct; the HF truth convention differed from the paper, now latched as written), the witness (f=1, W=10 s kept, AB6 is wired and changes M1), and TAP's 92 honest nodes (first-exceedance blacklisting, no evidence accumulation). The LSTM features and rule windows are verified. "Contained nodes not accused", NEXUS N3 and Hydra are still open. The one-page-per-paper tables are not written yet.
+
+EXPERIMENT CHECK against your split instructions (details in docs/EXPERIMENT_VERIFICATION_2026-10-10.md):
+
+PHANTOM has finished 486/486 on tag 9953b68. VANGUARD-HF is running with no failures.
+
+Found and to be fixed:
+1. VANGUARD AB4 used a vacuous pass instead of the direct policy-table lookup, so it measured "no hop evidence" rather than "no proof". The 40 AB4 jobs need a rerun.
+2. AB7 freezes trust completely; the instruction says only quarantine is suppressed. Detection is unaffected, but the trust series is missing.
+3. AB1 and AB10 were run detection-only, so M4, M6 and M11 cannot be computed. Closed-loop twins are needed.
+4. VANGUARD Exp 4 has four targeting points and no copy-divergence knob in the simulator; your spec has six points with d_div.
+
+Not built yet: the Lightweight configuration for PHANTOM and VANGUARD-HF, the offline AB2/AB3/AB5 retrains, AB13, and Hydra/NEXUS (they need a joint-attack mode, the compromise and mobility switches, the dwell window and the Manhattan extract).
+
+Data points I am checking before quoting them: benign delivery ratio is non-monotone in N (N=340 is low), eFADE fires only 1-11 times per run, and A7 witness alarms land on honest RSUs.
+
+Two things I need from you:
+- Default penetration for the speed experiments: the spec says 60%, my runs and the paper's Exp 5 table use 40%. Which one?
+- OK to change AB4 and AB7 and rerun those arms? It forces a formal retag, but the finished PHANTOM runs stay valid.
+
+I will not change any threshold or baseline.
