@@ -22,6 +22,7 @@ from collections import defaultdict
 
 FLAG_NAMES = ["S1","S2","S3","S4","S5","S6","S7","S8","LSTM","WIT_DA","WIT_NFA","BTMM_PKT","QUAR","R_ANOM","TAP","SFTO","FADE"]
 WARMUP_S = 45.0   # one warm-up for all runs: after the last vehicle start (44 s in the N=200 trace)
+BASELINE_BITS = (1 << 14) | (1 << 15) | (1 << 16)   # TAP, SFTO, eFADE alarm sources
 WITNESS_BITS = (1 << 9) | (1 << 10)   # witness alerts are logged as alarms from their own source; excluded unless asked
 
 
@@ -83,7 +84,9 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
     if alarm_mask is None:
         # Witness quorum alarms (2f+1 distinct verified alerts) count in the S7/S8 score (supervisor 2026-10-10, audit b): A7/A8 only.
         # Elsewhere a witness-only alarm is not an alarm unless asked for.
-        alarm_mask = 0xFFFFFFFF if ev.get("variant", -1) in (6, 7) else (~WITNESS_BITS & 0xFFFFFFFF)
+        lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF      # MOBIGUARD's own score never contains a baseline's alarms (SFTO rides in the A3/A4 LRAD run)
+        if str(ev.get("cfg", {}).get("tap", "0")) == "1": alarm_mask = 1 << 14             # a TAP run is scored on TAP alone
+        else: alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
     if hf_label == "auto":
         # VANGUARD-HF paper convention (audit a, 2026-10-10): hidden-forwarding truth is latched from the node's first attack action. In a
         # detection-only run the quarantine is only a trust state and the node keeps attacking, so it stays latched to the end of the run;

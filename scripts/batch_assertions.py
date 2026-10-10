@@ -100,10 +100,11 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
                 add(exp, f"R5 {m['tag']}: crypto is OFF only because this arm ablates it", cf.get("crypto") == "off", f"crypto={cf.get('crypto')}")
                 continue
             add(exp, f"R5 {m['tag']}: crypto is ON", cf.get("crypto") == "on", f"crypto={cf.get('crypto')}")
-            core = {k: v for k, v in cf.items() if k not in SWEEP_KEYS and k != "simTime"}
+            skip = SWEEP_KEYS | {"simTime"} | ({"lstm_model"} if m["arm"] in ("tap", "efade") else set())   # a baseline arm loads no LSTM model
+            core = {k: v for k, v in cf.items() if k not in skip}
             if ref is None: ref = (m["tag"], core)
             else:
-                diff = {k: (ref[1].get(k), core.get(k)) for k in set(ref[1]) | set(core) if ref[1].get(k) != core.get(k)}
+                diff = {k: (ref[1].get(k), core.get(k)) for k in set(ref[1]) | set(core) if k not in skip and ref[1].get(k) != core.get(k)}
                 add(exp, f"R5 {m['tag']}: configuration equals {ref[0]} apart from the swept variables", not diff, f"differences {diff}")
     for (grp, cfg, mode), ms in groups.items():
         full = next((m for m in ms if m["arm"] == "full"), None)
@@ -119,8 +120,9 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
                 add(exp, f"R4 {cfg}/{m['arm']} detection-only: counts identical to full or listed", "IDENTICAL" if not any(d.values()) else "DIFFERS", str(d))
             if mode == "do" and m["arm"] == "ab8":
                 ci = max([x for x in (sf["mcc_cycle_ci95"], s["mcc_cycle_ci95"]) if not math.isnan(x)] or [0.0])
-                add(exp, f"R4 {cfg}/ab8: S3 raw firings 0", str(s["row"].get("s3_fired_count", "")) == "0" and s["fire_totals"].get("S3", 0) == 0, f"s3_fired_count={s['row'].get('s3_fired_count')}")
-                add(exp, f"R4 {cfg}/ab8: DR and M1 not above full beyond CI", s["DR"] <= sf["DR"] + ci and s["M1"] <= sf["M1"] + ci, f"DR {s['DR']:.4f} vs {sf['DR']:.4f}, M1 {s['M1']:.4f} vs {sf['M1']:.4f}, CI {ci:.4f}")
+                add(exp, f"R4 {cfg}/ab8: S3 raw firings 0", str(s["row"].get("s3_fired_count", "0") or "0") == "0" and s["fire_totals"].get("S3", 0) == 0, f"s3_fired_count={s['row'].get('s3_fired_count')} fire_totals.S3={s['fire_totals'].get('S3', 0)}")
+                # NaN (p=100: no negative class) is not a violation
+                add(exp, f"R4 {cfg}/ab8: DR and M1 not above full beyond CI", not (s["DR"] > sf["DR"] + ci) and not (s["M1"] > sf["M1"] + ci), f"DR {s['DR']:.4f} vs {sf['DR']:.4f}, M1 {s['M1']:.4f} vs {sf['M1']:.4f}, CI {ci:.4f}")
             if mode == "cl":
                 L, F = s["row"], sf["row"]
                 if m["arm"] == "ab9": add(exp, f"R4 {cfg}/ab9 closed loop: M5 undefined (no failover)", L.get("ctrl_failover_events") == "0", f"events {L.get('ctrl_failover_events')} vs full {F.get('ctrl_failover_events')}")

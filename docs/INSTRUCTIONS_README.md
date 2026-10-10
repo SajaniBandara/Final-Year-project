@@ -277,3 +277,11 @@ At the end of EACH paper print: (i) failed assertions; (ii) ablation points wher
 - Caveat to state in the write-up: the solver script changed after the binary tag for this one condition (zero-pair call); every other call is byte-identical in behaviour.
 - 2026-10-10 17:50: disk fell 158 -> 131 GB in 3 h; cause was NOT results (0.7 GB) but the launchers' per-job stdout logs (`logs/rerun/*.log`, 60-130 MB each, 22 GB for 379 jobs). Finished logs are now gzipped (10x, 18 GB freed) by `scripts/gzip_finished_logs.sh` every 10 min while a launcher is alive. Projected need for the remaining ~730 jobs is then a few GB.
 - 17:45 status: PHANTOM 283/486, VANGUARD-HF 73/627, no failed jobs (the 24 Exp 2 v10/v40 jobs re-ran clean).
+
+### 2026-10-10 (20:15): PHANTOM rerun COMPLETE (486/486, tag 9953b68, rc 0 everywhere)
+- Report `docs/rerun/phantom_report.md` (script `rerun_report.py phantom 9953b68`, explanations `docs/rerun/phantom_explanations.json`).
+- **Two scoring bugs found by the report and fixed (scoring only, no simulator change):** (1) the LRAD "full" arm's M1 in A3/A4 detection-only contained SFTO's alarms (SFTO rides in that run), so LRAD M1 was understated and AB1 appeared to beat it; MOBIGUARD's own score now excludes TAP/SFTO/eFADE alarm bits, baselines are scored on their own bit. (2) assertion R5 compared the `lstm_model` fingerprint on baseline arms that load no model; R4 ab8 read a column that does not exist for A1.
+- (i) failed assertions: **40 of 6089** (was 124): all "same TP+FN" between TAP/AB1 and full (A1/A2), mean |diff| 4.5 %, max 18.7 %. Inferred cause: OBU escalation traffic in the full arm (5,617 messages at A1 p40) perturbs the run; NOT isolated by a controlled run. Both counts must be quoted with any TAP-vs-full M1.
+- (ii) ablated beats full beyond CI: **7 points, all AB1** (A1 p20/40/60/80/100: +0.11 to +0.23 M1; A3 p20/p80: +0.017/+0.019). OBU pre-filter's S1 adds 301 false-alarm node-cycles at A1 p40 (FP 404 vs 5) for DR 0.98 vs 0.91. Reported as found, no tuning. Also p40 = p60 identical (controller ladder, known).
+- (iii) series flatter than CI: none.
+- Detection-only honest-quarantine counts are trust STATE (see 17:00 note); quote closed-loop only.
