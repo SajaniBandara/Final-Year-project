@@ -2763,6 +2763,8 @@ inline void crypto_apply_lightweight() {
     if (!g_lightweight_mode) return;
     enable_lrad_rsu = false;  enable_lstm_inference = false; enable_quarantine = false; enable_witness_mechanism = false;
     enable_stark_delay = false; enable_stark_hop = false; enable_endorsement_requirement = false; enable_controller_failover = false;
+    // S3-S8 produce no detection output in the lightweight configuration (the TCAM and HF detectors are RSU-side; the OBU engine holds S1 and S2-partial only)
+    g_disable_s3_s4 = true; g_disable_s5_s6 = true; g_disable_s7_s8 = true;
 }
 
 inline void crypto_register_cli_params(ns3::CommandLine& cmd) {

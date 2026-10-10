@@ -7,10 +7,8 @@ env = os.environ.copy(); env["LD_LIBRARY_PATH"] = str(NS3 / "build/lib") + ":" +
 base = ["--N_Vehicles=200", "--N_RSUs=64", "--N_Controllers=4", "--mobility_scenario=0", "--maxspeed=150", "--use_sumo_mobility=1", "--architecture=3",
         "--simTime=181", "--attack_percentage=40", "--sim_seed=1", "--aux_logs=0", "--enable_lstm_inference=1", "--enable_lstm_cls=1",
         "--witness_f=1", "--witness_window=10", "--enable_quarantine_enforcement=0"]
-J = {"chk_full_A5": (5, []), "chk_ab4hop_A5": (5, ["--ab4_hop_direct=1"]), "chk_ab4old_A5": (5, ["--enable_stark_hop=0"]),
-     "chk_ab7_A1": (1, ["--enable_quarantine=0", "--dw_mark_suspect=1"]), "chk_full_A1": (1, ["--dw_mark_suspect=1"]),
-     "chk_light_A1": (1, ["--lightweight_mode=1", "--dw_mark_suspect=1"]),
-     "chk_div0_A5": (5, ["--hf_copy_div=0.0"]), "chk_div1_A5": (5, ["--hf_copy_div=1.0"])}
+J = {"chk_light_A1": (1, ["--lightweight_mode=1", "--dw_mark_suspect=1"]), "chk_light_A2": (2, ["--lightweight_mode=1", "--dw_mark_suspect=1"]),
+     "chk_light_A5": (5, ["--lightweight_mode=1"]), "chk_light_A3": (3, ["--lightweight_mode=1"])}
 ps = []
 for tag, (a, extra) in J.items():
     for f in glob.glob(str(RES / f"*_{tag}.*")): os.remove(f)
