@@ -285,3 +285,10 @@ At the end of EACH paper print: (i) failed assertions; (ii) ablation points wher
 - (ii) ablated beats full beyond CI: **7 points, all AB1** (A1 p20/40/60/80/100: +0.11 to +0.23 M1; A3 p20/p80: +0.017/+0.019). OBU pre-filter's S1 adds 301 false-alarm node-cycles at A1 p40 (FP 404 vs 5) for DR 0.98 vs 0.91. Reported as found, no tuning. Also p40 = p60 identical (controller ladder, known).
 - (iii) series flatter than CI: none.
 - Detection-only honest-quarantine counts are trust STATE (see 17:00 note); quote closed-loop only.
+
+### 2026-10-10 (night): supervisor asked for a full verification of the experiments against the 4-paper instructions
+- Written: `docs/EXPERIMENT_VERIFICATION_2026-10-10.md` (spec vs runner vs simulator, per experiment and per ablation, with evidence).
+- **Wrong or deviating (need a change):** VANGUARD AB4 uses a vacuous pass instead of the direct policy lookup (40 jobs rerun); AB7 freezes trust instead of suppressing only quarantine; AB1 and AB10 lack closed-loop twins for M4/M6/M11; VANGUARD Exp 4 has no d_div knob and 4 instead of 6 points.
+- **Missing:** Lightweight configuration for PHANTOM and VANGUARD-HF; offline AB2/AB3/AB5; AB13; Hydra and NEXUS (joint-attack mode, compromise/mobility switches, dwell window, Manhattan).
+- **Data flags:** PDR non-monotone in N (N=340 low, also benign); eFADE decisions 1-11 per run; A7 witness alarms on never-acting RSUs.
+- Verified OK: TCAM timeouts 9-22 s, slow regime 3.2-40 pps, per-RSU non-parametric 99th-percentile threshold, Exp 1/2/3/4/5 design for PHANTOM, AB4 (pi_delay), AB6, AB8, AB9, AB11, AB12.
