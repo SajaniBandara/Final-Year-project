@@ -1,0 +1,240 @@
+# vanguard: end-of-paper report (commit 9953b68)
+
+## (i) failed assertions: 225 of 7883 checks
+
+- [e1] R8 vg_e1_A5_p20_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p20_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p20_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p20_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p20_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p20_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p40_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p40_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p40_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p40_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p40_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p40_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p60_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p60_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p60_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p60_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p60_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p60_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p80_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p80_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p80_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p80_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p80_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p80_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p100_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p100_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A5_p100_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p100_i25_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p100_i50_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R8 vg_e1_A6_p100_i100_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e1] R3 A5_p20_i25/efade vs full: same TP+FN -- 704 vs 1090 -- **OPEN**
+- [e1] R3 A5_p20_i50/efade vs full: same TP+FN -- 938 vs 1099 -- **OPEN**
+- [e1] R3 A5_p20_i100/efade vs full: same TP+FN -- 1581 vs 1494 -- **OPEN**
+- [e1] R3 A6_p20_i25/efade vs full: same TP+FN -- 3199 vs 3224 -- **OPEN**
+- [e1] R3 A6_p20_i50/efade vs full: same TP+FN -- 3913 vs 3809 -- **OPEN**
+- [e1] R3 A6_p20_i100/efade vs full: same TP+FN -- 4814 vs 4841 -- **OPEN**
+- [e1] R3 A7_p20_i25/efade vs full: same TP+FN -- 794 vs 879 -- **OPEN**
+- [e1] R3 A7_p20_i50/efade vs full: same TP+FN -- 1222 vs 1244 -- **OPEN**
+- [e1] R3 A7_p20_i100/efade vs full: same TP+FN -- 1563 vs 1569 -- **OPEN**
+- [e1] R3 A8_p20_i25/efade vs full: same TP+FN -- 2937 vs 3150 -- **OPEN**
+- [e1] R3 A8_p20_i50/efade vs full: same TP+FN -- 3798 vs 3862 -- **OPEN**
+- [e1] R3 A8_p20_i100/efade vs full: same TP+FN -- 4937 vs 4773 -- **OPEN**
+- [e1] R3 A5_p40_i25/efade vs full: same TP+FN -- 2036 vs 2392 -- **OPEN**
+- [e1] R3 A5_p40_i50/efade vs full: same TP+FN -- 2450 vs 2515 -- **OPEN**
+- [e1] R3 A5_p40_i100/efade vs full: same TP+FN -- 3189 vs 3345 -- **OPEN**
+- [e1] R3 A6_p40_i25/efade vs full: same TP+FN -- 4928 vs 4694 -- **OPEN**
+- [e1] R3 A6_p40_i50/efade vs full: same TP+FN -- 5511 vs 5709 -- **OPEN**
+- [e1] R3 A6_p40_i100/efade vs full: same TP+FN -- 5679 vs 5930 -- **OPEN**
+- [e1] R3 A7_p40_i25/efade vs full: same TP+FN -- 1924 vs 2353 -- **OPEN**
+- [e1] R3 A7_p40_i50/efade vs full: same TP+FN -- 2687 vs 2886 -- **OPEN**
+- [e1] R3 A7_p40_i100/efade vs full: same TP+FN -- 3203 vs 3366 -- **OPEN**
+- [e1] R3 A8_p40_i25/efade vs full: same TP+FN -- 4554 vs 4610 -- **OPEN**
+- [e1] R3 A8_p40_i50/efade vs full: same TP+FN -- 4916 vs 5066 -- **OPEN**
+- [e1] R3 A8_p40_i100/efade vs full: same TP+FN -- 5779 vs 5795 -- **OPEN**
+- [e1] R3 A5_p60_i25/efade vs full: same TP+FN -- 2919 vs 3709 -- **OPEN**
+- [e1] R3 A5_p60_i50/efade vs full: same TP+FN -- 3870 vs 4514 -- **OPEN**
+- [e1] R3 A5_p60_i100/efade vs full: same TP+FN -- 4986 vs 4561 -- **OPEN**
+- [e1] R3 A6_p60_i25/efade vs full: same TP+FN -- 5898 vs 5363 -- **OPEN**
+- [e1] R3 A6_p60_i50/efade vs full: same TP+FN -- 5768 vs 6049 -- **OPEN**
+- [e1] R3 A6_p60_i100/efade vs full: same TP+FN -- 6206 vs 6207 -- **OPEN**
+- [e1] R3 A7_p60_i25/efade vs full: same TP+FN -- 3274 vs 3838 -- **OPEN**
+- [e1] R3 A7_p60_i50/efade vs full: same TP+FN -- 4043 vs 4497 -- **OPEN**
+- [e1] R3 A7_p60_i100/efade vs full: same TP+FN -- 4712 vs 4725 -- **OPEN**
+- [e1] R3 A8_p60_i25/efade vs full: same TP+FN -- 4814 vs 4656 -- **OPEN**
+- [e1] R3 A8_p60_i50/efade vs full: same TP+FN -- 5517 vs 5381 -- **OPEN**
+- [e1] R3 A8_p60_i100/efade vs full: same TP+FN -- 5678 vs 5794 -- **OPEN**
+- [e1] R3 A5_p80_i25/efade vs full: same TP+FN -- 4017 vs 4241 -- **OPEN**
+- [e1] R3 A5_p80_i50/efade vs full: same TP+FN -- 4392 vs 4941 -- **OPEN**
+- [e1] R3 A5_p80_i100/efade vs full: same TP+FN -- 5170 vs 5240 -- **OPEN**
+- [e1] R3 A6_p80_i25/efade vs full: same TP+FN -- 6163 vs 5796 -- **OPEN**
+- [e1] R3 A6_p80_i50/efade vs full: same TP+FN -- 6227 vs 6218 -- **OPEN**
+- [e1] R3 A6_p80_i100/efade vs full: same TP+FN -- 6412 vs 6375 -- **OPEN**
+- [e1] R3 A7_p80_i25/efade vs full: same TP+FN -- 4501 vs 3992 -- **OPEN**
+- [e1] R3 A7_p80_i50/efade vs full: same TP+FN -- 4912 vs 4926 -- **OPEN**
+- [e1] R3 A7_p80_i100/efade vs full: same TP+FN -- 5163 vs 5544 -- **OPEN**
+- [e1] R3 A8_p80_i25/efade vs full: same TP+FN -- 4906 vs 5248 -- **OPEN**
+- [e1] R3 A8_p80_i50/efade vs full: same TP+FN -- 5246 vs 5581 -- **OPEN**
+- [e1] R3 A8_p80_i100/efade vs full: same TP+FN -- 5914 vs 6052 -- **OPEN**
+- [e2] R8 vg_e2_v10_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v10_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v40_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v40_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v70_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v70_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v100_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v100_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v130_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v130_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v150_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R8 vg_e2_v150_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e2] R3 v10_A5/efade vs full: same TP+FN -- 3289 vs 3320 -- **OPEN**
+- [e2] R3 v10_A6/efade vs full: same TP+FN -- 5674 vs 5635 -- **OPEN**
+- [e2] R3 v10_A7/efade vs full: same TP+FN -- 3466 vs 3495 -- **OPEN**
+- [e2] R3 v10_A8/efade vs full: same TP+FN -- 5587 vs 5607 -- **OPEN**
+- [e2] R3 v40_A5/efade vs full: same TP+FN -- 3473 vs 3370 -- **OPEN**
+- [e2] R3 v40_A6/efade vs full: same TP+FN -- 5847 vs 5917 -- **OPEN**
+- [e2] R3 v40_A7/efade vs full: same TP+FN -- 3276 vs 3207 -- **OPEN**
+- [e2] R3 v40_A8/efade vs full: same TP+FN -- 5359 vs 5749 -- **OPEN**
+- [e2] R3 v70_A5/efade vs full: same TP+FN -- 3335 vs 3290 -- **OPEN**
+- [e2] R3 v70_A6/efade vs full: same TP+FN -- 5613 vs 5520 -- **OPEN**
+- [e2] R3 v70_A7/efade vs full: same TP+FN -- 3479 vs 3371 -- **OPEN**
+- [e2] R3 v70_A8/efade vs full: same TP+FN -- 5320 vs 5595 -- **OPEN**
+- [e2] R3 v100_A5/efade vs full: same TP+FN -- 3360 vs 3367 -- **OPEN**
+- [e2] R3 v100_A6/efade vs full: same TP+FN -- 5515 vs 5444 -- **OPEN**
+- [e2] R3 v100_A7/efade vs full: same TP+FN -- 3450 vs 3351 -- **OPEN**
+- [e2] R3 v100_A8/efade vs full: same TP+FN -- 5150 vs 5506 -- **OPEN**
+- [e2] R3 v130_A5/efade vs full: same TP+FN -- 3194 vs 3196 -- **OPEN**
+- [e2] R3 v130_A6/efade vs full: same TP+FN -- 5395 vs 5392 -- **OPEN**
+- [e2] R3 v130_A7/efade vs full: same TP+FN -- 3284 vs 3187 -- **OPEN**
+- [e2] R3 v130_A8/efade vs full: same TP+FN -- 5387 vs 5390 -- **OPEN**
+- [e2] R3 v150_A5/efade vs full: same TP+FN -- 3310 vs 3262 -- **OPEN**
+- [e2] R3 v150_A6/efade vs full: same TP+FN -- 5445 vs 5494 -- **OPEN**
+- [e2] R3 v150_A7/efade vs full: same TP+FN -- 3319 vs 3363 -- **OPEN**
+- [e2] R3 v150_A8/efade vs full: same TP+FN -- 5605 vs 5381 -- **OPEN**
+- [e3] R8 vg_e3_N100_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N100_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N160_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N160_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N220_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N220_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N280_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N280_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N340_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N340_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N400_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R8 vg_e3_N400_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e3] R3 N160_A5/efade vs full: same TP+FN -- 1371 vs 1620 -- **OPEN**
+- [e3] R3 N160_A6/efade vs full: same TP+FN -- 2295 vs 2299 -- **OPEN**
+- [e3] R3 N160_A7/efade vs full: same TP+FN -- 1610 vs 1485 -- **OPEN**
+- [e3] R3 N160_A8/efade vs full: same TP+FN -- 2295 vs 2291 -- **OPEN**
+- [e3] R3 N220_A5/efade vs full: same TP+FN -- 2379 vs 2362 -- **OPEN**
+- [e3] R3 N220_A6/efade vs full: same TP+FN -- 3780 vs 3443 -- **OPEN**
+- [e3] R3 N220_A7/efade vs full: same TP+FN -- 2343 vs 2215 -- **OPEN**
+- [e3] R3 N220_A8/efade vs full: same TP+FN -- 3375 vs 3599 -- **OPEN**
+- [e4] R8 vg_e4_t10_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t10_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t25_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t25_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t75_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t75_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t100_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R8 vg_e4_t100_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e4] R3 t10_A5/efade vs full: same TP+FN -- 1967 vs 2070 -- **OPEN**
+- [e4] R3 t10_A6/efade vs full: same TP+FN -- 4907 vs 4964 -- **OPEN**
+- [e4] R3 t10_A7/efade vs full: same TP+FN -- 1855 vs 2120 -- **OPEN**
+- [e4] R3 t10_A8/efade vs full: same TP+FN -- 3922 vs 4457 -- **OPEN**
+- [e4] R3 t25_A5/efade vs full: same TP+FN -- 2036 vs 2392 -- **OPEN**
+- [e4] R3 t25_A6/efade vs full: same TP+FN -- 4928 vs 4694 -- **OPEN**
+- [e4] R3 t25_A7/efade vs full: same TP+FN -- 1924 vs 2353 -- **OPEN**
+- [e4] R3 t25_A8/efade vs full: same TP+FN -- 4554 vs 4610 -- **OPEN**
+- [e4] R3 t75_A5/efade vs full: same TP+FN -- 3195 vs 2987 -- **OPEN**
+- [e4] R3 t75_A6/efade vs full: same TP+FN -- 5946 vs 5923 -- **OPEN**
+- [e4] R3 t75_A7/efade vs full: same TP+FN -- 3399 vs 3150 -- **OPEN**
+- [e4] R3 t75_A8/efade vs full: same TP+FN -- 5643 vs 5543 -- **OPEN**
+- [e4] R3 t100_A5/efade vs full: same TP+FN -- 3189 vs 3345 -- **OPEN**
+- [e4] R3 t100_A6/efade vs full: same TP+FN -- 5679 vs 5930 -- **OPEN**
+- [e4] R3 t100_A7/efade vs full: same TP+FN -- 3203 vs 3366 -- **OPEN**
+- [e4] R3 t100_A8/efade vs full: same TP+FN -- 5779 vs 5795 -- **OPEN**
+- [e5] R8 vg_e5_A5_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e5] R8 vg_e5_A6_full_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [e5] R3 A5/efade vs full: same TP+FN -- 3189 vs 3345 -- **OPEN**
+- [e5] R3 A6/efade vs full: same TP+FN -- 5679 vs 5930 -- **OPEN**
+- [e5] R3 A7/efade vs full: same TP+FN -- 3203 vs 3366 -- **OPEN**
+- [e5] R3 A8/efade vs full: same TP+FN -- 5779 vs 5795 -- **OPEN**
+- [ab] R8 vg_ab4_A5_p20_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A5_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A5_p60_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A5_p80_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A5_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A6_p20_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A6_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A6_p60_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A6_p80_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab4_A6_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A5_p20_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A5_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A5_p60_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A5_p80_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A5_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A6_p20_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A6_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A6_p60_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A6_p80_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab7_A6_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab8_A5_p20_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab8_A5_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab8_A5_p60_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab8_A5_p80_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab8_A5_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab12_A5_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab12_A5_p60_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab12_A5_p80_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab12_A5_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot1_A5_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot1_A5_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot1_A6_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot1_A6_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot0_A5_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot0_A5_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot0_A6_p40_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R8 vg_ab11rot0_A6_p100_cl: no honest controller revoked -- honest revoked [0], compromised [], revoked [0] -- **OPEN**
+- [ab] R3 A5_p20_i100/ab1 vs full: same TP+FN -- 1581 vs 1494 -- **OPEN**
+- [ab] R3 A6_p20_i100/ab1 vs full: same TP+FN -- 4814 vs 4841 -- **OPEN**
+- [ab] R3 A7_p20_i100/ab1 vs full: same TP+FN -- 1563 vs 1569 -- **OPEN**
+- [ab] R3 A8_p20_i100/ab1 vs full: same TP+FN -- 4937 vs 4773 -- **OPEN**
+- [ab] R3 A5_p40_i100/ab1 vs full: same TP+FN -- 3189 vs 3345 -- **OPEN**
+- [ab] R4 A5_p40_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R3 A6_p40_i100/ab1 vs full: same TP+FN -- 5679 vs 5930 -- **OPEN**
+- [ab] R3 A7_p40_i100/ab1 vs full: same TP+FN -- 3203 vs 3366 -- **OPEN**
+- [ab] R4 A7_p40_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R3 A8_p40_i100/ab1 vs full: same TP+FN -- 5779 vs 5795 -- **OPEN**
+- [ab] R3 A5_p60_i100/ab1 vs full: same TP+FN -- 4986 vs 4561 -- **OPEN**
+- [ab] R4 A5_p60_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R3 A6_p60_i100/ab1 vs full: same TP+FN -- 6206 vs 6207 -- **OPEN**
+- [ab] R3 A7_p60_i100/ab1 vs full: same TP+FN -- 4712 vs 4725 -- **OPEN**
+- [ab] R4 A7_p60_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R3 A8_p60_i100/ab1 vs full: same TP+FN -- 5678 vs 5794 -- **OPEN**
+- [ab] R3 A5_p80_i100/ab1 vs full: same TP+FN -- 5170 vs 5240 -- **OPEN**
+- [ab] R4 A5_p80_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R3 A6_p80_i100/ab1 vs full: same TP+FN -- 6412 vs 6375 -- **OPEN**
+- [ab] R3 A7_p80_i100/ab1 vs full: same TP+FN -- 5163 vs 5544 -- **OPEN**
+- [ab] R4 A7_p80_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R3 A8_p80_i100/ab1 vs full: same TP+FN -- 5914 vs 6052 -- **OPEN**
+- [ab] R4 A5_p100_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+- [ab] R4 A7_p100_i100/ab12 closed loop: UFCR below full -- 100 vs 100 -- **OPEN**
+
+## (ii) ablation points where the ablated arm beats the full arm on its own metric by more than the CI
+
+- ab1 A7_p20_i100 do: M1 ablated 0.3654 > full 0.3302 by 0.0352 (CI 0.0298) -- **OPEN**
+- ab6 A7_p20_i100 do: M1 ablated 0.5311 > full 0.3302 by 0.2009 (CI 0.0392) -- **OPEN**
+- ab6 A7_p40_i100 do: M1 ablated 0.4527 > full 0.4111 by 0.0416 (CI 0.0311) -- **OPEN**
+- ab1 A7_p80_i100 do: M1 ablated 0.5598 > full 0.5022 by 0.0576 (CI 0.0295) -- **OPEN**
+
+## (iii) series flatter than their CI (M1 of the full arm, detection only, across the swept variable)
+
+- none
