@@ -939,6 +939,9 @@ inline LRADOBUFlags lrad_obu(
     // included here; they are evaluated exclusively at the RSU via
     // tcam_detection.h's ComputeTcamDetection().
     flags.D_OBU = flags.flag_S1 || flags.flag_S2p;
+    // Lightweight configuration: the OBU's S2-partial decision IS the S2 detection (no RSU stage confirms it), so record it as the S2 alarm. In the
+    // full system it is only an escalation trigger and the RSU's S2 decision is the alarm, so nothing is logged here and frozen arms are unchanged.
+    if (g_lightweight_mode && flags.flag_S2p) ev_alarm_attributed(prev_sender, DSRC_RULE_S2, 1);
 
     crypto_log_event("lrad_obu", vehicle, pkt_id, fid, _t0, flags.D_OBU);
 

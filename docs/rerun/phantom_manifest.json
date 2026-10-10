@@ -1735,7 +1735,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1748,7 +1748,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1761,7 +1761,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1774,7 +1774,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1787,7 +1787,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1800,7 +1800,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1813,7 +1813,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -1828,7 +1828,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1841,7 +1841,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -1856,7 +1856,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 10,
   "trace": "mobility_urban_v10.tcl"
@@ -1895,7 +1895,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -1908,7 +1908,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -1921,7 +1921,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -1934,7 +1934,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -1947,7 +1947,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -1960,7 +1960,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -1973,7 +1973,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -1988,7 +1988,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -2001,7 +2001,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2016,7 +2016,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 40,
   "trace": "mobility_urban_v40.tcl"
@@ -2055,7 +2055,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2068,7 +2068,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2081,7 +2081,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2094,7 +2094,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2107,7 +2107,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2120,7 +2120,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2133,7 +2133,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2148,7 +2148,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2161,7 +2161,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2176,7 +2176,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 70,
   "trace": "mobility_urban_v70.tcl"
@@ -2215,7 +2215,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2228,7 +2228,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2241,7 +2241,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2254,7 +2254,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2267,7 +2267,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2280,7 +2280,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2293,7 +2293,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2308,7 +2308,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2321,7 +2321,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2336,7 +2336,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 100,
   "trace": "mobility_urban_v100.tcl"
@@ -2375,7 +2375,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2388,7 +2388,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2401,7 +2401,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2414,7 +2414,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2427,7 +2427,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2440,7 +2440,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2453,7 +2453,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2468,7 +2468,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2481,7 +2481,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2496,7 +2496,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 130,
   "trace": "mobility_urban_v130.tcl"
@@ -2535,7 +2535,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2548,7 +2548,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2561,7 +2561,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 1,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2574,7 +2574,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2587,7 +2587,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2600,7 +2600,7 @@
   "arm": "tap",
   "mode": "do",
   "attack": 2,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2613,7 +2613,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2628,7 +2628,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 3,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -2641,7 +2641,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--enable_sfto=1"
   ],
@@ -2656,7 +2656,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 4,
-  "pct": 40,
+  "pct": 60,
   "extra": [],
   "speed": 150,
   "trace": "mobility_urban_v150.tcl"
@@ -4266,12 +4266,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A1_p20_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p20_d100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 1,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A1_p40_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A1_p40_d100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A1_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p40_d100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 1,
   "pct": 40,
   "extra": [
@@ -4294,12 +4322,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A1_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p60_d100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A1_p80_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A1_p80_d100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A1_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p80_d100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 1,
   "pct": 80,
   "extra": [
@@ -4322,12 +4378,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A1_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p100_d100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 1,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A2_p20_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A2_p20_d100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A2_p20_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p20_d100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 2,
   "pct": 20,
   "extra": [
@@ -4350,12 +4434,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A2_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p40_d100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A2_p60_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A2_p60_d100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A2_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p60_d100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 2,
   "pct": 60,
   "extra": [
@@ -4378,12 +4490,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A2_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p80_d100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 2,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A2_p100_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A2_p100_d100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A2_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p100_d100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 2,
   "pct": 100,
   "extra": [
@@ -4406,12 +4546,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A3_p20_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p20",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 3,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A3_p40_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A3_p40",
   "arm": "ab1",
   "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A3_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p40",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 3,
   "pct": 40,
   "extra": [
@@ -4434,12 +4602,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A3_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p60",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A3_p80_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A3_p80",
   "arm": "ab1",
   "mode": "do",
+  "attack": 3,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A3_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p80",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 3,
   "pct": 80,
   "extra": [
@@ -4462,12 +4658,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A3_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 3,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A4_p20_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A4_p20",
   "arm": "ab1",
   "mode": "do",
+  "attack": 4,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A4_p20_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A4_p20",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 4,
   "pct": 20,
   "extra": [
@@ -4490,12 +4714,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A4_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A4_p40",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A4_p60_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A4_p60",
   "arm": "ab1",
   "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A4_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A4_p60",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 4,
   "pct": 60,
   "extra": [
@@ -4518,12 +4770,40 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab1_A4_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A4_p80",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 4,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab1_A4_p100_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A4_p100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 4,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab1_A4_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A4_p100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 4,
   "pct": 100,
   "extra": [
@@ -5975,12 +6255,42 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab10_A1_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p40_d100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab10_A1_p60_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A1_p60_d100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab10_A1_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p60_d100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 1,
   "pct": 60,
   "extra": [
@@ -6005,12 +6315,42 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab10_A1_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p80_d100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 1,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab10_A1_p100_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A1_p100_d100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab10_A1_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A1_p100_d100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 1,
   "pct": 100,
   "extra": [
@@ -6035,12 +6375,42 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab10_A2_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p40_d100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab10_A2_p60_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A2_p60_d100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab10_A2_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p60_d100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 2,
   "pct": 60,
   "extra": [
@@ -6065,12 +6435,42 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab10_A2_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p80_d100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 2,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab10_A2_p100_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A2_p100_d100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab10_A2_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A2_p100_d100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 2,
   "pct": 100,
   "extra": [
@@ -6095,12 +6495,42 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab10_A3_p40_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p40",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab10_A3_p60_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A3_p60",
   "arm": "ab10",
   "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab10_A3_p60_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p60",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 3,
   "pct": 60,
   "extra": [
@@ -6125,12 +6555,42 @@
   "grp": "e1"
  },
  {
+  "tag": "ph_ab10_A3_p80_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p80",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 3,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "ph_ab10_A3_p100_do",
   "paper": "PHANTOM",
   "exp": "ab",
   "cfg": "A3_p100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 3,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "ph_ab10_A3_p100_cl",
+  "paper": "PHANTOM",
+  "exp": "ab",
+  "cfg": "A3_p100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 3,
   "pct": 100,
   "extra": [
@@ -6378,5 +6838,1892 @@
    "--enable_key_rotation=0"
   ],
   "grp": "e1"
+ },
+ {
+  "tag": "ph_e1_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A1_p20_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p20_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A1_p20_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p20_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A1_p20_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p20_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A1_p20_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p20_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A2_p20_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p20_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A2_p20_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p20_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A2_p20_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p20_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A2_p20_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p20_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A3_p20_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A3_p20",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 20,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A4_p20_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A4_p20",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 20,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A1_p40_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p40_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A1_p40_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p40_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A1_p40_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p40_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A1_p40_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p40_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A2_p40_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p40_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A2_p40_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p40_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A2_p40_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p40_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A2_p40_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p40_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A3_p40_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A3_p40",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A4_p40_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A4_p40",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A1_p60_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p60_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A1_p60_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p60_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A1_p60_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p60_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A1_p60_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p60_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A2_p60_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p60_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A2_p60_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p60_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A2_p60_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p60_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A2_p60_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p60_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A3_p60_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A3_p60",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A4_p60_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A4_p60",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A1_p80_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p80_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A1_p80_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p80_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A1_p80_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p80_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A1_p80_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p80_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A2_p80_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p80_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A2_p80_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p80_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A2_p80_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p80_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A2_p80_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p80_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A3_p80_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A3_p80",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 80,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A4_p80_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A4_p80",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 80,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A1_p100_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p100_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A1_p100_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p100_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A1_p100_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p100_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A1_p100_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A1_p100_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A2_p100_d25_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p100_d25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 25
+ },
+ {
+  "tag": "ph_e1_A2_p100_d55_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p100_d55",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 55
+ },
+ {
+  "tag": "ph_e1_A2_p100_d100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p100_d100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 100
+ },
+ {
+  "tag": "ph_e1_A2_p100_d200_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A2_p100_d200",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "delay": 200
+ },
+ {
+  "tag": "ph_e1_A3_p100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A3_p100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 100,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e1_A4_p100_light_do",
+  "paper": "PHANTOM",
+  "exp": "e1",
+  "cfg": "A4_p100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 100,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e2_v10_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v10_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "ph_e2_v10_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v10_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "ph_e2_v10_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v10_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "ph_e2_v10_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v10_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "ph_e2_v10_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v10_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "ph_e2_v40_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v40_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "ph_e2_v40_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v40_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "ph_e2_v40_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v40_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "ph_e2_v40_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v40_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "ph_e2_v40_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v40_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "ph_e2_v70_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v70_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "ph_e2_v70_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v70_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "ph_e2_v70_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v70_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "ph_e2_v70_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v70_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "ph_e2_v70_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v70_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "ph_e2_v100_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v100_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "ph_e2_v100_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v100_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "ph_e2_v100_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v100_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "ph_e2_v100_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v100_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "ph_e2_v100_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v100_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "ph_e2_v130_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v130_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "ph_e2_v130_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v130_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "ph_e2_v130_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v130_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "ph_e2_v130_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v130_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "ph_e2_v130_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v130_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "ph_e2_v150_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v150_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "ph_e2_v150_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v150_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "ph_e2_v150_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v150_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "ph_e2_v150_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v150_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "ph_e2_v150_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e2",
+  "cfg": "v150_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "ph_e3_N100_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N100_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N100_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N100_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N100_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N100_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N100_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N100_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N100_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N100_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N160_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N160_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N160_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N160_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N160_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N160_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N160_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N160_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N160_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N160_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N220_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N220_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N220_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N220_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N220_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N220_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N220_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N220_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N220_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N220_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N280_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N280_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N280_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N280_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N280_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N280_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N280_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N280_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N280_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N280_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N340_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N340_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N340_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N340_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N340_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N340_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N340_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N340_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N340_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N340_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N400_benign_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N400_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N400_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N400_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N400_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N400_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N400_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N400_A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e3_N400_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e3",
+  "cfg": "N400_A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "ph_e4_r0p1_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.1_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p1_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.1_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p28_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.28_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.28",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p28_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.28_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.28",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p46_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.46_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.46",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p46_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.46_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.46",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p64_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.64_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.64",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p64_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.64_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.64",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p82_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.82_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.82",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r0p82_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r0.82_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=0.82",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r1p0_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r1.0_A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=1.0",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_r1p0_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "r1.0_A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--selective_target_ratio=1.0",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e4_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e4",
+  "cfg": "A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e5_A1_light_do",
+  "paper": "PHANTOM",
+  "exp": "e5",
+  "cfg": "A1",
+  "arm": "light",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e5_A2_light_do",
+  "paper": "PHANTOM",
+  "exp": "e5",
+  "cfg": "A2",
+  "arm": "light",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "extra": [
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e5_A3_light_do",
+  "paper": "PHANTOM",
+  "exp": "e5",
+  "cfg": "A3",
+  "arm": "light",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "ph_e5_A4_light_do",
+  "paper": "PHANTOM",
+  "exp": "e5",
+  "cfg": "A4",
+  "arm": "light",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "extra": [
+   "--enable_sfto=1",
+   "--lightweight_mode=1"
+  ]
  }
 ]

@@ -11,6 +11,7 @@ import rerun_lib as rl
 
 P5 = [20, 40, 60, 80, 100]; DELAYS = [25, 55, 100, 200]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340, 400]
 RATIOS = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]; DEF_P, DEF_D = 40, 100
+SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 % (spec); Exp 3 and Exp 5 stay at the paper's 40 %
 ENV = {}   # filled for AB13 (static threshold)
 
 def J(exp, cfg, arm, mode, attack, pct, **kw):
@@ -37,7 +38,7 @@ def jobs():
     for s in SPEEDS:
         kw = dict(speed=s, trace=f"mobility_urban_v{s}.tcl")
         L += trio("e2", f"v{s}_benign", 0, 0, **kw)
-        for a in (1, 2, 3, 4): L += trio("e2", f"v{s}_A{a}", a, DEF_P, **kw)
+        for a in (1, 2, 3, 4): L += trio("e2", f"v{s}_A{a}", a, SPEED_P, **kw)
     # ---- Exp3 scale (nested subsets of one 400-vehicle trace)
     for n in NS:
         kw = dict(N=n, trace="mobility_urban_N400_perm.tcl")
@@ -56,17 +57,22 @@ def jobs():
             for p in pens:
                 for m in modes:
                     j = J("ab", cfg1(a, p), name, m, a, p, extra=flags); j["tag"] = f"ph_{name}_A{a}_p{p}_{m}"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
-    abl("ab1", ["--enable_lrad_obu=0"], (1, 2, 3, 4), P5, ("do",))
+    abl("ab1", ["--enable_lrad_obu=0"], (1, 2, 3, 4), P5, ("do", "cl"))      # CL twins added 2026-10-11 (M4, M6 need them)
     abl("ab4", ["--ab4_direct_compare=1"], (2,), P5, ("do", "cl"))
     abl("ab7", ["--enable_quarantine=0"], (1, 2, 3, 4), P5, ("do", "cl"))
     abl("ab8", ["--ab8_single_rsu=1"], (1, 3), P5, ("do", "cl"))
     abl("ab9", ["--ab9_no_isolation=1"], (1, 3), [40, 60, 80, 100], ("do", "cl"))
     abl("ab12", ["--ab12_legitimize=1"], (1, 3), [40, 60, 80, 100], ("do", "cl"))
-    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], (1, 2, 3), [40, 60, 80, 100], ("do",))
+    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], (1, 2, 3), [40, 60, 80, 100], ("do", "cl"))   # CL twins: M11
     for rot in (1, 0):
         for a in (1, 2, 3, 4):
             for p in (40, 100):
                 j = J("ab", cfg1(a, p), f"ab11rot{rot}", "cl", a, p, extra=["--ab11_reuse_probe=1", f"--enable_key_rotation={rot}"]); j["tag"] = f"ph_ab11rot{rot}_A{a}_p{p}_cl"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
+    # ---- Lightweight PHANTOM (SOTA configuration): OBU mode only, HMAC-SHA3-512, no ML-DSA/STARK/LSTM/witness/quarantine. One detection-only twin
+    # per full-arm detection-only run of Exp 1-5 (M1, M2, M6 come from it; M4 is undefined without quarantine).
+    for j in [x for x in L if x["arm"] == "full" and x["mode"] == "do" and x["exp"] in ("e1", "e2", "e3", "e4", "e5")]:
+        k = dict(j); k["arm"] = "light"; k["tag"] = j["tag"].replace("_full_do", "_light_do"); k["extra"] = list(j["extra"]) + ["--lightweight_mode=1"]
+        L.append(k)
     # AB13 (S1 only, A1; speeds 10,60,140 x delays 18,21,25 ms x static / adaptive threshold) is added by --ab13 once the static threshold is calibrated.
     return L
 

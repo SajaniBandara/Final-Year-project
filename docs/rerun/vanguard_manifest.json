@@ -2679,7 +2679,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2696,7 +2696,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2713,7 +2713,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -2728,7 +2728,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2745,7 +2745,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2762,7 +2762,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -2777,7 +2777,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2794,7 +2794,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2811,7 +2811,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -2826,7 +2826,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2843,7 +2843,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2860,7 +2860,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -2924,7 +2924,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2941,7 +2941,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2958,7 +2958,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -2973,7 +2973,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -2990,7 +2990,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3007,7 +3007,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3022,7 +3022,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3039,7 +3039,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3056,7 +3056,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3071,7 +3071,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3088,7 +3088,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3105,7 +3105,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3169,7 +3169,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3186,7 +3186,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3203,7 +3203,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3218,7 +3218,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3235,7 +3235,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3252,7 +3252,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3267,7 +3267,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3284,7 +3284,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3301,7 +3301,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3316,7 +3316,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3333,7 +3333,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3350,7 +3350,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3414,7 +3414,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3431,7 +3431,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3448,7 +3448,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3463,7 +3463,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3480,7 +3480,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3497,7 +3497,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3512,7 +3512,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3529,7 +3529,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3546,7 +3546,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3561,7 +3561,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3578,7 +3578,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3595,7 +3595,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3659,7 +3659,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3676,7 +3676,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3693,7 +3693,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3708,7 +3708,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3725,7 +3725,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3742,7 +3742,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3757,7 +3757,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3774,7 +3774,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3791,7 +3791,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3806,7 +3806,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3823,7 +3823,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3840,7 +3840,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3904,7 +3904,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3921,7 +3921,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3938,7 +3938,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 5,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -3953,7 +3953,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3970,7 +3970,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -3987,7 +3987,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 6,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -4002,7 +4002,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -4019,7 +4019,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -4036,7 +4036,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 7,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -4051,7 +4051,7 @@
   "arm": "full",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -4068,7 +4068,7 @@
   "arm": "full",
   "mode": "cl",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
@@ -4085,7 +4085,7 @@
   "arm": "efade",
   "mode": "do",
   "attack": 8,
-  "pct": 40,
+  "pct": 60,
   "extra": [
    "--hf_forward_intensity=1.0"
   ],
@@ -5563,690 +5563,1106 @@
   "trace": "mobility_urban_N400_perm.tcl"
  },
  {
-  "tag": "vg_e4_t10_A5_full_do",
+  "tag": "vg_e4_aoei10_A5_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A5",
+  "cfg": "aoei10_A5",
   "arm": "full",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A5_full_cl",
+  "tag": "vg_e4_aoei10_A5_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A5",
+  "cfg": "aoei10_A5",
   "arm": "full",
   "mode": "cl",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A5_efade_do",
+  "tag": "vg_e4_aoei10_A5_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A5",
+  "cfg": "aoei10_A5",
   "arm": "efade",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1"
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05"
   ]
  },
  {
-  "tag": "vg_e4_t10_A6_full_do",
+  "tag": "vg_e4_aoei10_A6_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A6",
+  "cfg": "aoei10_A6",
   "arm": "full",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A6_full_cl",
+  "tag": "vg_e4_aoei10_A6_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A6",
+  "cfg": "aoei10_A6",
   "arm": "full",
   "mode": "cl",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A6_efade_do",
+  "tag": "vg_e4_aoei10_A6_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A6",
+  "cfg": "aoei10_A6",
   "arm": "efade",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1"
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05"
   ]
  },
  {
-  "tag": "vg_e4_t10_A7_full_do",
+  "tag": "vg_e4_aoei10_A7_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A7",
+  "cfg": "aoei10_A7",
   "arm": "full",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A7_full_cl",
+  "tag": "vg_e4_aoei10_A7_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A7",
+  "cfg": "aoei10_A7",
   "arm": "full",
   "mode": "cl",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A7_efade_do",
+  "tag": "vg_e4_aoei10_A7_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A7",
+  "cfg": "aoei10_A7",
   "arm": "efade",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1"
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05"
   ]
  },
  {
-  "tag": "vg_e4_t10_A8_full_do",
+  "tag": "vg_e4_aoei10_A8_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A8",
+  "cfg": "aoei10_A8",
   "arm": "full",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A8_full_cl",
+  "tag": "vg_e4_aoei10_A8_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A8",
+  "cfg": "aoei10_A8",
   "arm": "full",
   "mode": "cl",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1",
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t10_A8_efade_do",
+  "tag": "vg_e4_aoei10_A8_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t10_A8",
+  "cfg": "aoei10_A8",
   "arm": "efade",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.1"
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05"
   ]
  },
  {
-  "tag": "vg_e4_t25_A5_full_do",
+  "tag": "vg_e4_aoei28_A5_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A5",
+  "cfg": "aoei28_A5",
   "arm": "full",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A5_full_cl",
+  "tag": "vg_e4_aoei28_A5_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A5",
+  "cfg": "aoei28_A5",
   "arm": "full",
   "mode": "cl",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A5_efade_do",
+  "tag": "vg_e4_aoei28_A5_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A5",
+  "cfg": "aoei28_A5",
   "arm": "efade",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25"
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118"
   ]
  },
  {
-  "tag": "vg_e4_t25_A6_full_do",
+  "tag": "vg_e4_aoei28_A6_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A6",
+  "cfg": "aoei28_A6",
   "arm": "full",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A6_full_cl",
+  "tag": "vg_e4_aoei28_A6_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A6",
+  "cfg": "aoei28_A6",
   "arm": "full",
   "mode": "cl",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A6_efade_do",
+  "tag": "vg_e4_aoei28_A6_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A6",
+  "cfg": "aoei28_A6",
   "arm": "efade",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25"
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118"
   ]
  },
  {
-  "tag": "vg_e4_t25_A7_full_do",
+  "tag": "vg_e4_aoei28_A7_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A7",
+  "cfg": "aoei28_A7",
   "arm": "full",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A7_full_cl",
+  "tag": "vg_e4_aoei28_A7_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A7",
+  "cfg": "aoei28_A7",
   "arm": "full",
   "mode": "cl",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A7_efade_do",
+  "tag": "vg_e4_aoei28_A7_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A7",
+  "cfg": "aoei28_A7",
   "arm": "efade",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25"
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118"
   ]
  },
  {
-  "tag": "vg_e4_t25_A8_full_do",
+  "tag": "vg_e4_aoei28_A8_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A8",
+  "cfg": "aoei28_A8",
   "arm": "full",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A8_full_cl",
+  "tag": "vg_e4_aoei28_A8_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A8",
+  "cfg": "aoei28_A8",
   "arm": "full",
   "mode": "cl",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25",
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t25_A8_efade_do",
+  "tag": "vg_e4_aoei28_A8_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t25_A8",
+  "cfg": "aoei28_A8",
   "arm": "efade",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.25"
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118"
   ]
  },
  {
-  "tag": "vg_e4_t75_A5_full_do",
+  "tag": "vg_e4_aoei46_A5_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A5",
+  "cfg": "aoei46_A5",
   "arm": "full",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A5_full_cl",
+  "tag": "vg_e4_aoei46_A5_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A5",
+  "cfg": "aoei46_A5",
   "arm": "full",
   "mode": "cl",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A5_efade_do",
+  "tag": "vg_e4_aoei46_A5_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A5",
+  "cfg": "aoei46_A5",
   "arm": "efade",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75"
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226"
   ]
  },
  {
-  "tag": "vg_e4_t75_A6_full_do",
+  "tag": "vg_e4_aoei46_A6_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A6",
+  "cfg": "aoei46_A6",
   "arm": "full",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A6_full_cl",
+  "tag": "vg_e4_aoei46_A6_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A6",
+  "cfg": "aoei46_A6",
   "arm": "full",
   "mode": "cl",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A6_efade_do",
+  "tag": "vg_e4_aoei46_A6_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A6",
+  "cfg": "aoei46_A6",
   "arm": "efade",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75"
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226"
   ]
  },
  {
-  "tag": "vg_e4_t75_A7_full_do",
+  "tag": "vg_e4_aoei46_A7_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A7",
+  "cfg": "aoei46_A7",
   "arm": "full",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A7_full_cl",
+  "tag": "vg_e4_aoei46_A7_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A7",
+  "cfg": "aoei46_A7",
   "arm": "full",
   "mode": "cl",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A7_efade_do",
+  "tag": "vg_e4_aoei46_A7_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A7",
+  "cfg": "aoei46_A7",
   "arm": "efade",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75"
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226"
   ]
  },
  {
-  "tag": "vg_e4_t75_A8_full_do",
+  "tag": "vg_e4_aoei46_A8_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A8",
+  "cfg": "aoei46_A8",
   "arm": "full",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A8_full_cl",
+  "tag": "vg_e4_aoei46_A8_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A8",
+  "cfg": "aoei46_A8",
   "arm": "full",
   "mode": "cl",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75",
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t75_A8_efade_do",
+  "tag": "vg_e4_aoei46_A8_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t75_A8",
+  "cfg": "aoei46_A8",
   "arm": "efade",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--hf_forward_intensity=0.75"
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226"
   ]
  },
  {
-  "tag": "vg_e4_t100_A5_full_do",
+  "tag": "vg_e4_aoei64_A5_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A5",
+  "cfg": "aoei64_A5",
   "arm": "full",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A5_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A5",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A5_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A5",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A6_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A6",
+  "arm": "full",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A6_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A6",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A6_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A6",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A7_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A7",
+  "arm": "full",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A7_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A7",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A7_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A7",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A8_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A8",
+  "arm": "full",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A8_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A8",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A8_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A8",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A5_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A5",
+  "arm": "full",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A5_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A5",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A5_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A5",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A6_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A6",
+  "arm": "full",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A6_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A6",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A6_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A6",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A7_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A7",
+  "arm": "full",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A7_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A7",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A7_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A7",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A8_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A8",
+  "arm": "full",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A8_full_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A8",
+  "arm": "full",
+  "mode": "cl",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A8_efade_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A8",
+  "arm": "efade",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei100_A5_full_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei100_A5",
+  "arm": "full",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A5_full_cl",
+  "tag": "vg_e4_aoei100_A5_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A5",
+  "cfg": "aoei100_A5",
   "arm": "full",
   "mode": "cl",
   "attack": 5,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A5_efade_do",
+  "tag": "vg_e4_aoei100_A5_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A5",
+  "cfg": "aoei100_A5",
   "arm": "efade",
   "mode": "do",
   "attack": 5,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0"
   ]
  },
  {
-  "tag": "vg_e4_t100_A6_full_do",
+  "tag": "vg_e4_aoei100_A6_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A6",
+  "cfg": "aoei100_A6",
   "arm": "full",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A6_full_cl",
+  "tag": "vg_e4_aoei100_A6_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A6",
+  "cfg": "aoei100_A6",
   "arm": "full",
   "mode": "cl",
   "attack": 6,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A6_efade_do",
+  "tag": "vg_e4_aoei100_A6_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A6",
+  "cfg": "aoei100_A6",
   "arm": "efade",
   "mode": "do",
   "attack": 6,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0"
   ]
  },
  {
-  "tag": "vg_e4_t100_A7_full_do",
+  "tag": "vg_e4_aoei100_A7_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A7",
+  "cfg": "aoei100_A7",
   "arm": "full",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A7_full_cl",
+  "tag": "vg_e4_aoei100_A7_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A7",
+  "cfg": "aoei100_A7",
   "arm": "full",
   "mode": "cl",
   "attack": 7,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A7_efade_do",
+  "tag": "vg_e4_aoei100_A7_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A7",
+  "cfg": "aoei100_A7",
   "arm": "efade",
   "mode": "do",
   "attack": 7,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0"
   ]
  },
  {
-  "tag": "vg_e4_t100_A8_full_do",
+  "tag": "vg_e4_aoei100_A8_full_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A8",
+  "cfg": "aoei100_A8",
   "arm": "full",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A8_full_cl",
+  "tag": "vg_e4_aoei100_A8_full_cl",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A8",
+  "cfg": "aoei100_A8",
   "arm": "full",
   "mode": "cl",
   "attack": 8,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
   ]
  },
  {
-  "tag": "vg_e4_t100_A8_efade_do",
+  "tag": "vg_e4_aoei100_A8_efade_do",
   "paper": "VANGUARD-HF",
   "exp": "e4",
-  "cfg": "t100_A8",
+  "cfg": "aoei100_A8",
   "arm": "efade",
   "mode": "do",
   "attack": 8,
   "pct": 40,
   "extra": [
+   "--hf_copy_div=0.0",
    "--hf_forward_intensity=1.0"
   ]
  },
@@ -6440,12 +6856,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A5_p20_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p20_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A5_p40_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A5_p40_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A5_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p40_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 5,
   "pct": 40,
   "extra": [
@@ -6474,12 +6924,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A5_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p60_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A5_p80_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A5_p80_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A5_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p80_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 5,
   "pct": 80,
   "extra": [
@@ -6508,12 +6992,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A5_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p100_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A6_p20_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A6_p20_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A6_p20_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p20_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 6,
   "pct": 20,
   "extra": [
@@ -6542,12 +7060,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A6_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p40_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A6_p60_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A6_p60_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A6_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p60_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 6,
   "pct": 60,
   "extra": [
@@ -6576,12 +7128,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A6_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p80_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 6,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A6_p100_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A6_p100_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A6_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p100_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 6,
   "pct": 100,
   "extra": [
@@ -6610,12 +7196,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A7_p20_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p20_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A7_p40_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A7_p40_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A7_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p40_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 7,
   "pct": 40,
   "extra": [
@@ -6644,12 +7264,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A7_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p60_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A7_p80_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A7_p80_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A7_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p80_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 7,
   "pct": 80,
   "extra": [
@@ -6678,12 +7332,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A7_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p100_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A8_p20_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A8_p20_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A8_p20_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p20_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 8,
   "pct": 20,
   "extra": [
@@ -6712,12 +7400,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A8_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p40_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A8_p60_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A8_p60_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A8_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p60_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 8,
   "pct": 60,
   "extra": [
@@ -6746,12 +7468,46 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab1_A8_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p80_i100",
+  "arm": "ab1",
+  "mode": "cl",
+  "attack": 8,
+  "pct": 80,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab1_A8_p100_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A8_p100_i100",
   "arm": "ab1",
   "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "extra": [
+   "--enable_lrad_obu=0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab1_A8_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p100_i100",
+  "arm": "ab1",
+  "mode": "cl",
   "attack": 8,
   "pct": 100,
   "extra": [
@@ -6772,7 +7528,7 @@
   "attack": 5,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6789,7 +7545,7 @@
   "attack": 5,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6806,7 +7562,7 @@
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6823,7 +7579,7 @@
   "attack": 5,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6840,7 +7596,7 @@
   "attack": 5,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6857,7 +7613,7 @@
   "attack": 5,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6874,7 +7630,7 @@
   "attack": 5,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6891,7 +7647,7 @@
   "attack": 5,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6908,7 +7664,7 @@
   "attack": 5,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6925,7 +7681,7 @@
   "attack": 5,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6942,7 +7698,7 @@
   "attack": 6,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6959,7 +7715,7 @@
   "attack": 6,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6976,7 +7732,7 @@
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -6993,7 +7749,7 @@
   "attack": 6,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7010,7 +7766,7 @@
   "attack": 6,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7027,7 +7783,7 @@
   "attack": 6,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7044,7 +7800,7 @@
   "attack": 6,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7061,7 +7817,7 @@
   "attack": 6,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7078,7 +7834,7 @@
   "attack": 6,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7095,7 +7851,7 @@
   "attack": 6,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7112,7 +7868,7 @@
   "attack": 7,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7129,7 +7885,7 @@
   "attack": 7,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7146,7 +7902,7 @@
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7163,7 +7919,7 @@
   "attack": 7,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7180,7 +7936,7 @@
   "attack": 7,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7197,7 +7953,7 @@
   "attack": 7,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7214,7 +7970,7 @@
   "attack": 7,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7231,7 +7987,7 @@
   "attack": 7,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7248,7 +8004,7 @@
   "attack": 7,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7265,7 +8021,7 @@
   "attack": 7,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7282,7 +8038,7 @@
   "attack": 8,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7299,7 +8055,7 @@
   "attack": 8,
   "pct": 20,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7316,7 +8072,7 @@
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7333,7 +8089,7 @@
   "attack": 8,
   "pct": 40,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7350,7 +8106,7 @@
   "attack": 8,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7367,7 +8123,7 @@
   "attack": 8,
   "pct": 60,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7384,7 +8140,7 @@
   "attack": 8,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7401,7 +8157,7 @@
   "attack": 8,
   "pct": 80,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7418,7 +8174,7 @@
   "attack": 8,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -7435,7 +8191,7 @@
   "attack": 8,
   "pct": 100,
   "extra": [
-   "--enable_stark_hop=0",
+   "--ab4_hop_direct=1",
    "--hf_forward_intensity=1.0",
    "--witness_f=1",
    "--witness_window=10"
@@ -9365,12 +10121,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A5_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p40_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A5_p60_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A5_p60_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A5_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p60_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 5,
   "pct": 60,
   "extra": [
@@ -9401,12 +10193,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A5_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p80_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 5,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A5_p100_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A5_p100_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A5_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A5_p100_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 5,
   "pct": 100,
   "extra": [
@@ -9437,12 +10265,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A6_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p40_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A6_p60_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A6_p60_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A6_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p60_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 6,
   "pct": 60,
   "extra": [
@@ -9473,12 +10337,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A6_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p80_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 6,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A6_p100_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A6_p100_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A6_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A6_p100_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 6,
   "pct": 100,
   "extra": [
@@ -9509,12 +10409,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A7_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p40_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A7_p60_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A7_p60_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A7_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p60_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 7,
   "pct": 60,
   "extra": [
@@ -9545,12 +10481,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A7_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p80_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 7,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A7_p100_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A7_p100_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A7_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A7_p100_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 7,
   "pct": 100,
   "extra": [
@@ -9581,12 +10553,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A8_p40_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p40_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A8_p60_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A8_p60_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A8_p60_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p60_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 8,
   "pct": 60,
   "extra": [
@@ -9617,12 +10625,48 @@
   "grp": "e1"
  },
  {
+  "tag": "vg_ab10_A8_p80_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p80_i100",
+  "arm": "ab10",
+  "mode": "cl",
+  "attack": 8,
+  "pct": 80,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
   "tag": "vg_ab10_A8_p100_do",
   "paper": "VANGUARD-HF",
   "exp": "ab",
   "cfg": "A8_p100_i100",
   "arm": "ab10",
   "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "extra": [
+   "--ab10_false_keys=1",
+   "--ab_compromise_model=1",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10"
+  ],
+  "grp": "e1"
+ },
+ {
+  "tag": "vg_ab10_A8_p100_cl",
+  "paper": "VANGUARD-HF",
+  "exp": "ab",
+  "cfg": "A8_p100_i100",
+  "arm": "ab10",
+  "mode": "cl",
   "attack": 8,
   "pct": 100,
   "extra": [
@@ -9921,5 +10965,2533 @@
    "--witness_window=10"
   ],
   "grp": "e1"
+ },
+ {
+  "tag": "vg_e1_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p20_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p20_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p20_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p20_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p20_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p20_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p20_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p20_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p20_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p20_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p20_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p20_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p20_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p20_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p20_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p20_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p20_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p20_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p20_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p20_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p20_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p20_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p20_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p20_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p40_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p40_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p40_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p40_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p40_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p40_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p40_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p40_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p40_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p40_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p40_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p40_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p40_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p40_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p40_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p40_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p40_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p40_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p40_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p40_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p40_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p40_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p40_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p40_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p60_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p60_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p60_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p60_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p60_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p60_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p60_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p60_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p60_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p60_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p60_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p60_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p60_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p60_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p60_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p60_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p60_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p60_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p60_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p60_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p60_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p60_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p60_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p60_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p80_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p80_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p80_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p80_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p80_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p80_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p80_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p80_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p80_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p80_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p80_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p80_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p80_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p80_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p80_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p80_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p80_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p80_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p80_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p80_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p80_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p80_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p80_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p80_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p100_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p100_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p100_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p100_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A5_p100_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A5_p100_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p100_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p100_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p100_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p100_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A6_p100_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A6_p100_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p100_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p100_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p100_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p100_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A7_p100_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A7_p100_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p100_i25_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p100_i25",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.25",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p100_i50_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p100_i50",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=0.5",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e1_A8_p100_i100_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e1",
+  "cfg": "A8_p100_i100",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e2_v10_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v10_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "vg_e2_v10_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v10_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "vg_e2_v10_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v10_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "vg_e2_v10_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v10_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "vg_e2_v10_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v10_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl"
+ },
+ {
+  "tag": "vg_e2_v40_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v40_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "vg_e2_v40_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v40_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "vg_e2_v40_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v40_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "vg_e2_v40_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v40_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "vg_e2_v40_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v40_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl"
+ },
+ {
+  "tag": "vg_e2_v70_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v70_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "vg_e2_v70_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v70_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "vg_e2_v70_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v70_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "vg_e2_v70_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v70_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "vg_e2_v70_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v70_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl"
+ },
+ {
+  "tag": "vg_e2_v100_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v100_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "vg_e2_v100_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v100_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "vg_e2_v100_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v100_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "vg_e2_v100_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v100_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "vg_e2_v100_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v100_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl"
+ },
+ {
+  "tag": "vg_e2_v130_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v130_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "vg_e2_v130_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v130_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "vg_e2_v130_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v130_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "vg_e2_v130_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v130_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "vg_e2_v130_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v130_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl"
+ },
+ {
+  "tag": "vg_e2_v150_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v150_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "vg_e2_v150_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v150_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "vg_e2_v150_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v150_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "vg_e2_v150_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v150_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "vg_e2_v150_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e2",
+  "cfg": "v150_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl"
+ },
+ {
+  "tag": "vg_e3_N100_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N100_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N100_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N100_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N100_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N100_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N100_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N100_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N100_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N100_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 100,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N160_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N160_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N160_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N160_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N160_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N160_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N160_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N160_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N160_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N160_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 160,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N220_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N220_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N220_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N220_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N220_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N220_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N220_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N220_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N220_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N220_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 220,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N280_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N280_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N280_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N280_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N280_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N280_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N280_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N280_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N280_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N280_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 280,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N340_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N340_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N340_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N340_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N340_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N340_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N340_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N340_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N340_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N340_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 340,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N400_benign_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N400_benign",
+  "arm": "light",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N400_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N400_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N400_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N400_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N400_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N400_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e3_N400_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e3",
+  "cfg": "N400_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ],
+  "N": 400,
+  "trace": "mobility_urban_N400_perm.tcl"
+ },
+ {
+  "tag": "vg_e4_aoei10_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei10_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei10_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei10_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei10_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei10_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei10_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei10_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.98",
+   "--hf_forward_intensity=0.05",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei28_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei28_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei28_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei28_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei28_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei28_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei28_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei28_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.764",
+   "--hf_forward_intensity=0.118",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei46_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei46_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei46_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei46_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei46_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei46_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei46_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei46_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.548",
+   "--hf_forward_intensity=0.226",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei64_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei64_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.332",
+   "--hf_forward_intensity=0.53",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei82_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei82_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.144",
+   "--hf_forward_intensity=0.82",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei100_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei100_A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei100_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei100_A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei100_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei100_A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e4_aoei100_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e4",
+  "cfg": "aoei100_A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_copy_div=0.0",
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e5_A5_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e5",
+  "cfg": "A5",
+  "arm": "light",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e5_A6_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e5",
+  "cfg": "A6",
+  "arm": "light",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e5_A7_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e5",
+  "cfg": "A7",
+  "arm": "light",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
+ },
+ {
+  "tag": "vg_e5_A8_light_do",
+  "paper": "VANGUARD-HF",
+  "exp": "e5",
+  "cfg": "A8",
+  "arm": "light",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "extra": [
+   "--hf_forward_intensity=1.0",
+   "--witness_f=1",
+   "--witness_window=10",
+   "--lightweight_mode=1"
+  ]
  }
 ]

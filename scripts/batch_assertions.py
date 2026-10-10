@@ -49,7 +49,7 @@ def score_run(m, n_veh=N_VEH, cycles=SIM, mask=None):
 # Thresholds are set ONCE on the default trace and never reset for speed, N or p (supervisor 2026-10-09). Pass the frozen values to check_batch.
 FROZEN_KEYS = ("u_thresh", "t_min", "s1_suppress")
 # cfg keys that may legitimately differ between the arms of one figure (the swept variable and the arm under ablation)
-SWEEP_KEYS = {"p", "attack", "seed", "maxspeed", "trace", "n_veh", "delay_ms", "tap", "sfto", "tap_margin", "sfto_theta", "enforcement", "quarantine", "lstm"}
+SWEEP_KEYS = {"p", "attack", "seed", "maxspeed", "trace", "n_veh", "delay_ms", "tap", "sfto", "tap_margin", "sfto_theta", "enforcement", "quarantine", "lstm", "lightweight", "ab4hop", "copy_div"}
 
 def series_cycles(tag):
     fs = glob.glob(str(RES / f"series_Attack*_{tag}.csv"))

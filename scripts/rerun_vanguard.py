@@ -11,7 +11,18 @@ import rerun_lib as rl
 
 HF = (5, 6, 7, 8); CP = (5, 7)
 P5 = [20, 40, 60, 80, 100]; INTENS = [0.25, 0.50, 1.0]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340, 400]
-TARGET = [0.10, 0.25, 0.75, 1.0]; DEF_P, DEF_I = 40, 1.0
+DEF_P, DEF_I = 40, 1.0
+SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 %; Exp 3 and Exp 5 stay at 40 %
+# Exp 4 (full AOEI, selectivity ratio AND copy destination divergence): the spec gives four anchors (AOEI, targeting ratio, d_div/d_max) =
+# (0.25, 0.10, 0.8), (0.50, 0.25, 0.5), (0.75, 0.75, 0.2), (1.0, 1.0, 0) and asks for six equally spaced AOEI values interpolated across them.
+# Piecewise-linear between anchors; below the first anchor the first segment is extended and clamped to ratio >= 0.05, d_div <= 1.
+ANCH = [(0.25, 0.10, 0.8), (0.50, 0.25, 0.5), (0.75, 0.75, 0.2), (1.0, 1.0, 0.0)]
+def aoei_point(a):
+    if a < ANCH[0][0]: seg = ANCH[:2]
+    else: seg = next(ANCH[i:i + 2] for i in range(3) if ANCH[i][0] <= a <= ANCH[i + 1][0])
+    (a0, r0, d0), (a1, r1, d1) = seg; t = (a - a0) / (a1 - a0)
+    return round(min(1.0, max(0.05, r0 + t * (r1 - r0))), 3), round(min(1.0, max(0.0, d0 + t * (d1 - d0))), 3)
+AOEI6 = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]
 WIT = ["--witness_f=1", "--witness_window=10"]
 
 def J(exp, cfg, arm, mode, attack, pct, inten=DEF_I, **kw):
@@ -34,13 +45,14 @@ def jobs():
     for s in SPEEDS:
         kw = dict(speed=s, trace=f"mobility_urban_v{s}.tcl")
         L += trio("e2", f"v{s}_benign", 0, 0, **kw)
-        for a in HF: L += trio("e2", f"v{s}_A{a}", a, DEF_P, **kw)
+        for a in HF: L += trio("e2", f"v{s}_A{a}", a, SPEED_P, **kw)
     for n in NS:
         kw = dict(N=n, trace="mobility_urban_N400_perm.tcl")
         L += trio("e3", f"N{n}_benign", 0, 0, **kw)
         for a in HF: L += trio("e3", f"N{n}_A{a}", a, DEF_P, **kw)
-    for t in TARGET:
-        for a in HF: L += trio("e4", f"t{int(t*100)}_A{a}", a, DEF_P, t)
+    for ao in AOEI6:
+        r, dd = aoei_point(ao)
+        for a in HF: L += trio("e4", f"aoei{int(round(ao*100))}_A{a}", a, DEF_P, r, extra=[f"--hf_copy_div={dd}"])
     for a in HF: L += trio("e5", f"A{a}", a, DEF_P)
     # ---- ablations. Full arm = the Exp1 intensity-100 runs ("A<a>_p<p>_i100"); CL full arm is its CL twin.
     def cfg1(a, p): return f"A{a}_p{p}_i100"
@@ -49,19 +61,23 @@ def jobs():
             for p in pens:
                 for m in modes:
                     j = J("ab", cfg1(a, p), name, m, a, p, extra=flags); j["tag"] = f"vg_{name}_A{a}_p{p}_{m}"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
-    abl("ab1", ["--enable_lrad_obu=0"], HF, P5, ("do",))
-    abl("ab4", ["--enable_stark_hop=0"], HF, P5, ("do", "cl"))
+    abl("ab1", ["--enable_lrad_obu=0"], HF, P5, ("do", "cl"))      # CL twins added 2026-10-11 (M4, M6)
+    abl("ab4", ["--ab4_hop_direct=1"], HF, P5, ("do", "cl"))      # 2026-10-11: direct policy lookup (spec), not a vacuous pass
     abl("ab6", ["--enable_witness_mechanism=0"], HF, P5, ("do",))
     abl("ab7", ["--enable_quarantine=0"], HF, P5, ("do", "cl"))
     abl("ab8", ["--ab8_single_rsu=1"], CP, P5, ("do", "cl"))
     abl("ab9", ["--ab9_no_isolation=1"], CP, [40, 60, 80, 100], ("do", "cl"))
     abl("ab12", ["--ab12_legitimize=1"], CP, [40, 60, 80, 100], ("do", "cl"))
-    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], HF, [40, 60, 80, 100], ("do",))
+    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], HF, [40, 60, 80, 100], ("do", "cl"))   # CL twins: M11
     for rot in (1, 0):
         for a in (5, 6, 7, 8):
             for p in (40, 100):
                 j = J("ab", cfg1(a, p), f"ab11rot{rot}", "cl", a, p, extra=["--ab11_reuse_probe=1", f"--enable_key_rotation={rot}"])
                 j["tag"] = f"vg_ab11rot{rot}_A{a}_p{p}_cl"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
+    # ---- Lightweight VANGUARD-HF: HMAC only, no active HF detection. One detection-only twin per full-arm detection-only run of Exp 1-5.
+    for j in [x for x in L if x["arm"] == "full" and x["mode"] == "do" and x["exp"] in ("e1", "e2", "e3", "e4", "e5")]:
+        k = dict(j); k["arm"] = "light"; k["tag"] = j["tag"].replace("_full_do", "_light_do"); k["extra"] = list(j["extra"]) + ["--lightweight_mode=1"]
+        L.append(k)
     return L
 
 def main():
