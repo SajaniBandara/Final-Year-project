@@ -73,7 +73,14 @@ def jobs():
     for j in [x for x in L if x["arm"] == "full" and x["mode"] == "do" and x["exp"] in ("e1", "e2", "e3", "e4", "e5")]:
         k = dict(j); k["arm"] = "light"; k["tag"] = j["tag"].replace("_full_do", "_light_do"); k["extra"] = list(j["extra"]) + ["--lightweight_mode=1"]
         L.append(k)
-    # AB13 (S1 only, A1; speeds 10,60,140 x delays 18,21,25 ms x static / adaptive threshold) is added by --ab13 once the static threshold is calibrated.
+    # ---- AB13 (S1 only, A1 CP): mobility-adjusted vs static threshold. Static cutoff = median of S1's own computed threshold over a benign run on the
+    # 60 km/h trace (calibrated once, 2026-10-11: 84,999 samples, median 24.578 ms, p5 12.4, p95 36.7). Speeds 10, 60, 140 km/h x injected delays
+    # 18, 21, 25 ms (the near-threshold band), each with the adaptive (full) and the static arm, detection only; M1/DR and M2 (TVR) per cell.
+    for sp in (10, 60, 140):
+        for d in (18, 21, 25):
+            for arm, extra in (("full", []), ("ab13", ["--s1_static_threshold=0.024578"])):
+                j = J("ab", f"v{sp}_d{d}", arm, "do", 1, DEF_P, speed=sp, trace=f"mobility_urban_v{sp}.tcl", delay=d, extra=extra)
+                j["tag"] = f"ph_ab13_v{sp}_d{d}_{'adaptive' if arm == 'full' else 'static'}_do"; j["exp"] = "ab"; j["grp"] = "ab13"; L.append(j)
     return L
 
 def main():
