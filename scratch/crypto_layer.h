@@ -642,6 +642,14 @@ static bool g_batch_passed = true;
 static bool g_batch_fallback = true;
 static bool g_hf_ctrl_penalty_per_copy = false;   // see routing.cc (active-HF eavesdropper path)
 static bool g_btmm_intended_only = false;   // see lrad.h (BTMM site inside D_RSU)
+// AB4 (VANGUARD-HF) substitute, supervisor spec: "replace b_hop with a direct routing policy table lookup at the RSU ... the same binary signal is
+// produced and fed into flag_S5-S8 and the LSTM feature; no privacy preservation (the RSU learns the next-hop identity directly)". The legacy
+// --enable_stark_hop=0 removed the signal (vacuous pass), which measures a different thing. This switch keeps the signal and drops proof cost.
+static bool     ab4_hop_direct        = false;
+static uint64_t g_m10_hop_exposed     = 0;      // next-hop identities revealed to a verifier (ZK proof: 0)
+// Lightweight configuration (SOTA experiments): OBU-mode only -- S1 and S2-partial with HMAC tags, no ML-DSA-87, no STARK, no LSTM, no witness,
+// no blockchain quarantine. Applied once after the command line is parsed (crypto_apply_lightweight()).
+static bool     g_lightweight_mode    = false;
 static std::set<uint32_t> g_batch_failed_senders;
 inline bool batch_ok_for_sender(uint32_t sender) {
     return g_batch_fallback ? (g_batch_failed_senders.count(sender) == 0) : g_batch_passed;
@@ -1351,6 +1359,7 @@ inline bool mldsa87_keygen(uint32_t node_index) {
 inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
                           uint32_t next_hop, uint32_t seq) {
     if (g_disable_crypto) return true; // crypto disabled via --disable_crypto
+    if (g_lightweight_mode) return true; // lightweight configuration: HMAC tags only, no ML-DSA-87 signature
     if (signer >= (uint32_t)total_size) return false;
     if (!g_node_keys[signer].keys_generated && !mldsa87_keygen(signer)) return false;
     OQS_SIG* sig = get_oqs_ctx();
@@ -1689,6 +1698,10 @@ inline bool stark_verify_hop(uint32_t current_hop, uint32_t signer, uint32_t pkt
     auto it = g_packet_crypto.find({signer, crypto_msg_key(pkt_id, flow_id)});
     if (it == g_packet_crypto.end() || it->second.signed_next_hop == (uint32_t)-1)
         return true;  // no signing record — can't verify, assume valid
+    if (ab4_hop_direct) {                          // AB4 substitute: direct policy-table lookup, same signal, no proof, next hop exposed
+        ++g_m10_hop_exposed;
+        return current_hop == it->second.signed_next_hop;
+    }
     auto _st0 = std::chrono::high_resolution_clock::now();
     bool hop_ok = (current_hop == it->second.signed_next_hop);
     if (!hop_ok) {
@@ -1938,7 +1951,7 @@ inline void trust_init_all() {
 }
 
 inline void trust_update_positive(uint32_t node) {
-    if (!enable_quarantine) return; // AB7-A: detection-only — trust never moves
+    // AB7 (supervisor spec): trust updates continue and are logged exactly as in the full system; only the quarantine decision is suppressed.
     if (node >= (uint32_t)total_size) return;
     double old_v = g_trust_score[node];
     double v = old_v + TRUST_DELTA_R;
@@ -1952,7 +1965,6 @@ inline void trust_update_positive(uint32_t node) {
 }
 
 inline void trust_update_negative(uint32_t node) {
-    if (!enable_quarantine) return; // AB7-A: detection-only — no SC.Quarantine
     if (node >= (uint32_t)total_size) return;
     double old_v = g_trust_score[node];
     double v = old_v - TRUST_DELTA_P;
@@ -1967,7 +1979,7 @@ inline void trust_update_negative(uint32_t node) {
                   << " (Δ_p=" << TRUST_DELTA_P
                   << " T_min=" << TRUST_T_MIN << ")"
                   << " t=" << ns3::Simulator::Now().GetSeconds() << "\n";
-    if (g_trust_score[node] < TRUST_T_MIN && !g_quarantined[node]) {
+    if (enable_quarantine && g_trust_score[node] < TRUST_T_MIN && !g_quarantined[node]) {   // AB7: T_v < T_min check suppressed when off
         g_quarantined[node] = true;
         t_quarantine[node]  = ns3::Simulator::Now().GetSeconds();
         t_quarantine_evt[node] = ns3::Simulator::Now().GetSeconds();
@@ -2747,6 +2759,12 @@ inline void ab11_probe_tick() {
 
 // ── CLI Parameter Registration ────────────────────────────────────────────────
 
+inline void crypto_apply_lightweight() {
+    if (!g_lightweight_mode) return;
+    enable_lrad_rsu = false;  enable_lstm_inference = false; enable_quarantine = false; enable_witness_mechanism = false;
+    enable_stark_delay = false; enable_stark_hop = false; enable_endorsement_requirement = false; enable_controller_failover = false;
+}
+
 inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("crypto_const",       "M7 timings from idle-host constants instead of wall-clock (default 1)", g_crypto_const);
     cmd.AddValue("trust_delta_r",      "Trust reward Δ_r",                   TRUST_DELTA_R);
@@ -2803,6 +2821,8 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("batch_fallback",                "paper eq:batch_fallback: penalise only senders whose own signature failed a batch (0 = every sender in the window)", g_batch_fallback);
     cmd.AddValue("btmm_intended_only",            "BTMM hop proof evaluated only at the intended next hop (lrad.h site)", g_btmm_intended_only);
     cmd.AddValue("hf_ctrl_penalty_per_copy",     "legacy: penalise the malicious RSU's controller for every fabricated copy (violates eq:ctrl_trust_update)", g_hf_ctrl_penalty_per_copy);
+    cmd.AddValue("ab4_hop_direct",                "AB4 (VANGUARD-HF) substitute: direct next-hop policy lookup instead of the STARK hop proof (same signal, no proof, next hop exposed, counted in m10_next_hop_exposed)", ab4_hop_direct);
+    cmd.AddValue("lightweight_mode",              "SOTA Lightweight configuration: OBU rule engine + HMAC-SHA3-512 only; no ML-DSA-87, STARK, LSTM, witness, endorsement, failover or quarantine", g_lightweight_mode);
     cmd.AddValue("enable_stark_hop",              "AB4: enable STARK hop-legitimacy proof π_hop",  enable_stark_hop);
     cmd.AddValue("enable_witness_mechanism",      "AB6: enable witness alert/BFT mechanism",       enable_witness_mechanism);
     cmd.AddValue("enable_quarantine",             "AB7: enable trust updates + SC.Quarantine",     enable_quarantine);

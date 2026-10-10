@@ -118284,7 +118284,7 @@ void write_security_metrics_csv()
 			 << " quarantined_nodes, quarantine_block_events,"
 			 << " solver_used, solver_calls, m10_raw_ts_exposed,"
 			 << " ab11_att0, ab11_att1, ab11_att2, ab11_att3, ab11_att4, ab11_att5plus,"
-			 << " ab11_acc0, ab11_acc1, ab11_acc2, ab11_acc3, ab11_acc4, ab11_acc5plus, build_commit, lmit_uncontained_n, lmit_inf, lmit_contained_quarantine_n, lmit_contained_revocation_n, lmit_lat_quarantine_ms, lmit_lat_revocation_ms, m6_crypto_ms, m6_total_ms\n";
+			 << " ab11_acc0, ab11_acc1, ab11_acc2, ab11_acc3, ab11_acc4, ab11_acc5plus, build_commit, lmit_uncontained_n, lmit_inf, lmit_contained_quarantine_n, lmit_contained_revocation_n, lmit_lat_quarantine_ms, lmit_lat_revocation_ms, m6_crypto_ms, m6_total_ms, m10_next_hop_exposed\n";
 	}
 
 	TcamCycleMetrics tcam_metrics{};
@@ -118429,6 +118429,7 @@ void write_security_metrics_csv()
 		 << ", " << (g_lmit_cr_n ? 1000.0 * g_lmit_cr_lat_s / g_lmit_cr_n : 0.0)
 		 << ", " << current_m6_crypto_s * 1000.0
 		 << ", " << (current_latency_routing + current_m6_crypto_s) * 1000.0
+		 << ", " << g_m10_hop_exposed
 		 << "\n";
 
 	fout.close();
@@ -143001,6 +143002,7 @@ int main(int argc, char *argv[])
                  "Fraction (0..1) of HIGH-priority packets the selective-delay attack "
                  "targets; 1.0=all (default), <1.0 subsamples deterministically per packet",
                  g_selective_target_ratio);
+    cmd.AddValue("hf_copy_div", "VANGUARD-HF Exp 4: copy destination divergence d_div as a fraction of d_max (0 = copy goes next to the authorized hop, 1 = farthest reachable); -1 = original selection", g_hf_copy_div);
     cmd.AddValue("hf_forward_intensity",
                  "Fraction (0..1) of eligible packets a hidden-forwarding attacker "
                  "(S5-S8) duplicates; 1.0=all (default). VANGUARD-HF Exp1/Exp4.",
@@ -143013,6 +143015,7 @@ int main(int argc, char *argv[])
                  attack_delay_pseudo_random);
 
     cmd.Parse (argc, argv);
+    crypto_apply_lightweight();   // --lightweight_mode: switch the heavy layers off before anything reads them
 
     // Per-RSU S4 threshold load (SFTO-style local calibration). CSV "node,thresh".
     if (!g_tcam_util_thresh_file.empty())
@@ -144987,7 +144990,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " t_min=" << TRUST_T_MIN << " enforcement=" << (enable_quarantine_enforcement ? 1 : 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
-					     << " delay_ms=" << attack_delay_ms;
+					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div;
 					ev_set_cfg(_cfg.str());
 				}
 				ev_init("/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/events" + g_sim_tag + ".csv", active_attack_variant);

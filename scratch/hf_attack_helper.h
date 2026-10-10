@@ -366,6 +366,42 @@ inline void hf_dp_inject_trampoline()
 // Forward declaration — hf_declare_malicious_rsus is defined below the trampolines
 inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack, bool is_cp, bool is_active);
 
+// ── Copy destination divergence knob (--hf_copy_div, VANGUARD-HF Exp 4 / AOEI) ─────────────────────────────────────────────────
+// d_div is the distance between where the unauthorized copy goes and the authorized next hop, as a fraction of d_max, the largest such
+// distance among the nodes the malicious forwarder could reach (candidates with a positive delta weight). f = 0 picks the candidate
+// closest to the authorized hop, f = 1 the farthest; in between the candidate whose distance is nearest f * d_max. -1 keeps the
+// original selection (highest delta weight), so every earlier run reproduces.
+static double g_hf_copy_div = -1.0;
+inline Vector hf_node_position(uint32_t n)
+{
+    Ptr<Node> nd = (n < N_Vehicles) ? Vehicle_Nodes.Get(n) : RSU_Nodes.Get(n - N_Vehicles);
+    Ptr<MobilityModel> mm = nd->GetObject<MobilityModel>();
+    return mm ? mm->GetPosition() : Vector(0, 0, 0);
+}
+inline uint32_t hf_pick_eavesdropper_by_div(const std::map<uint32_t, double>& cand, uint32_t authorized_hop, uint32_t fallback)
+{
+    if (g_hf_copy_div < 0.0 || cand.size() < 2) return fallback;
+    Vector ref = hf_node_position(authorized_hop);
+    std::vector<std::pair<uint32_t, double>> d;
+    double dmax = 0.0;
+    for (auto const& kv : cand)
+    {
+        if (kv.first == authorized_hop) continue;
+        double dist = CalculateDistance(hf_node_position(kv.first), ref);
+        d.push_back({kv.first, dist});
+        if (dist > dmax) dmax = dist;
+    }
+    if (d.empty()) return fallback;
+    const double target = g_hf_copy_div * dmax;
+    uint32_t best = d[0].first; double best_gap = 1e300;
+    for (auto const& e : d)
+    {
+        double gap = std::fabs(e.second - target);
+        if (gap < best_gap) { best_gap = gap; best = e.first; }
+    }
+    return best;
+}
+
 inline void hf_declare_malicious_rsus_trampoline()
 {
     hf_declare_malicious_rsus(g_declare_flow_id,
@@ -470,6 +506,7 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
             // Eavesdropper = vehicle with highest delta weight pointing TO this RSU
             uint32_t best_eaves = rsu - N_Vehicles; // fallback: same-index vehicle
             double   best_w     = 0.0;
+            std::map<uint32_t, double> eav_cand;   // --hf_copy_div: every vehicle with a positive weight toward this RSU
             for (uint32_t fid = 0; fid < 2 * (uint32_t)flows; fid++)
             {
                 for (uint32_t v = 0; v < N_Vehicles; v++)
@@ -477,7 +514,20 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
                     double w = (delta_at_controller_inst + fid)
                                    ->delta_fi_inst[v].delta_values[rsu];
                     if (w > best_w) { best_w = w; best_eaves = v; }
+                    if (w > 0.0 && w > eav_cand[v]) eav_cand[v] = w;
                 }
+            }
+            if (g_hf_copy_div >= 0.0)
+            {
+                uint32_t auth = (rsu + 1 < N_Vehicles + N_RSUs) ? rsu + 1 : N_Vehicles;   // authorized hop = strongest outgoing weight
+                double aw = 0.0;
+                for (uint32_t fid = 0; fid < 2 * (uint32_t)flows; fid++)
+                    for (uint32_t n = 0; n < (uint32_t)total_size; n++)
+                    {
+                        double w = (delta_at_controller_inst + fid)->delta_fi_inst[rsu].delta_values[n];
+                        if (w > aw) { aw = w; auth = n; }
+                    }
+                best_eaves = hf_pick_eavesdropper_by_div(eav_cand, auth, best_eaves);
             }
             node_to_eaves[rsu] = best_eaves;
 
@@ -554,6 +604,7 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
                 // receives the covert duplicate copy.
                 uint32_t best_eaves_v = (v + 1) % N_Vehicles; // fallback
                 double   best_ew_v    = 0.0;
+                std::map<uint32_t, double> eav_cand_v;
                 for (uint32_t fid = 0; fid < 2 * (uint32_t)flows; fid++)
                 {
                     for (uint32_t ev = 0; ev < N_Vehicles; ev++)
@@ -562,8 +613,10 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
                         double w = (delta_at_controller_inst + fid)
                                        ->delta_fi_inst[v].delta_values[ev];
                         if (w > best_ew_v) { best_ew_v = w; best_eaves_v = ev; }
+                        if (w > 0.0 && w > eav_cand_v[ev]) eav_cand_v[ev] = w;
                     }
                 }
+                best_eaves_v = hf_pick_eavesdropper_by_div(eav_cand_v, legit_hop_v, best_eaves_v);
                 node_to_eaves[v] = best_eaves_v;
 
                 std::cout << "[HF SCALE] VehicleRelay " << v
