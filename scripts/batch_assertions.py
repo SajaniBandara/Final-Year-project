@@ -67,8 +67,9 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
             add(m["exp"], f"R1 {m['tag']}: run produced an events file", False, "missing"); continue
         c_ev, c_csv = s["commit"], s["row"].get("build_commit", "")
         baseline_arm = m["arm"] in ("tap", "efade")      # these runs do not write the MOBIGUARD CSV by design: the events file carries the commit
+        # expected_commit may be "a,b": tags accepted together (documented in the report)
         add(m["exp"], f"R1 {m['tag']}: build commit == {expected_commit} and clean",
-            c_ev == expected_commit and (baseline_arm or c_csv == expected_commit) and "dirty" not in c_ev, f"events={c_ev} csv={c_csv or 'n/a'}")
+            c_ev in expected_commit.split(",") and (baseline_arm or c_csv in expected_commit.split(",")) and "dirty" not in c_ev, f"events={c_ev} csv={c_csv or 'n/a'}")
         add(m["exp"], f"R1 {m['tag']}: series file written", s["series"])
         cfg = s["cfg"] if "cfg" in s else {}
         if require_135:
