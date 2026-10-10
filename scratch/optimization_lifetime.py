@@ -147,9 +147,11 @@ try:
             m.dispose()   # ~5,000 models per call: free the native memory now (a rare interpreter corruption was seen in-simulation)
 
     if n_optimised == 0:
-        print('[SOLVER-ERROR] no node pair reached the optimiser (inactive=%d out_of_range=%d stationary=%d)'
+        # Legitimate early in a run (looped slow / parked traces at t~1 s: nobody active and in range yet): nothing to optimise, every pair
+        # was classed inactive / out of range / stationary above. Gurobi still loaded (the licence check ran at start-up, recorded in
+        # solver_used<tag>.txt); the count is written to solver_pairs<tag>.csv so a run that NEVER optimises a pair is visible there.
+        print('[SOLVER-NOTE] no node pair reached the optimiser (inactive=%d out_of_range=%d stationary=%d)'
               % (n_inactive_pairs, n_out_of_range, n_stationary), file=sys.stderr)
-        sys.exit(3)
 
     with open(OUTPUT_CSV, 'w', encoding='UTF8') as csvfile:
         writer = csv.writer(csvfile, delimiter=',', quotechar='"',
