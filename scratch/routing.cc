@@ -122688,7 +122688,11 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                                  LRADOBUFlags{}, Now().GetSeconds());
                         _active_hf_lrad_already_ran = true;
                         // §7.4 — Controller trust penalty for unauthorized FlowMod (eq:ctrl_trust)
-                        if (_s56_prev < (uint32_t)total_size && _s56_prev >= N_Vehicles) {
+                        // Paper (eq:ctrl_trust_update): a controller is penalised only on f+1 independent RSUs' conflict or delay evidence
+                        // (applied once per cycle in the controller-trust block), so one malicious RSU's copies can never revoke it. This
+                        // per-copy penalty did exactly that -- an honest controller was revoked about 0.2 s after attack onset in 101 of
+                        // 105 A5/A6 closed-loop runs (R8). --hf_ctrl_penalty_per_copy=1 restores it for the comparison only.
+                        if (g_hf_ctrl_penalty_per_copy && _s56_prev < (uint32_t)total_size && _s56_prev >= N_Vehicles) {
                             ctrl_trust_update_negative(rsu_controller_assignment[_s56_prev]);
                         }
                     }
