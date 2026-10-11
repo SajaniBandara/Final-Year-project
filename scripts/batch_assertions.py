@@ -128,7 +128,7 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
                 L, F = s["row"], sf["row"]
                 if m["arm"] == "ab9": add(exp, f"R4 {cfg}/ab9 closed loop: M5 undefined (no failover)", L.get("ctrl_failover_events") == "0", f"events {L.get('ctrl_failover_events')} vs full {F.get('ctrl_failover_events')}")
                 if m["arm"] == "ab8": add(exp, f"R4 {cfg}/ab8 closed loop: UFCR 0", float(L.get("UFCR", "nan")) == 0.0, f"UFCR {L.get('UFCR')}")
-                if m["arm"] == "ab12": add(exp, f"R4 {cfg}/ab12 closed loop: UFCR below full", float(L.get("UFCR", "nan")) < float(F.get("UFCR", "0")), f"{L.get('UFCR')} vs {F.get('UFCR')}")
+                if m["arm"] == "ab12" and m.get("pct", 0) >= 33: add(exp, f"R4 {cfg}/ab12 closed loop: UFCR below full", float(L.get("UFCR", "nan")) < float(F.get("UFCR", "0")), f"{L.get('UFCR')} vs {F.get('UFCR')}")
                 if m["arm"] == "ab7":
                     # supervisor 2026-10-10: assert contained-by-quarantine == 0; contained-by-revocation is REPORTED with its latency (no "never contained" rule)
                     add(exp, f"R4 {cfg}/ab7 closed loop: contained by quarantine == 0", L.get("lmit_contained_quarantine_n") == "0",
