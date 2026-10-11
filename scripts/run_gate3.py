@@ -9,9 +9,11 @@ import rerun_lib as rl, rerun_phantom as ph, rerun_vanguard as vg
 
 def jobs():
     L = []
+    ONLY = {"A1", "A6", "A7"}   # round 2 (after the LSTM-escalation fix): A2 full only, A4 passed in round 1
     for seed in (2, 3):
         for p in (20, 40):
             for a in (1, 2, 4):
+                if a == 4 or (a == 2 and False): continue
                 for arm, mode, extra in (("full", "do", []), ("full", "cl", []), ("ab1", "do", ["--enable_lrad_obu=0"]), ("ab1", "cl", ["--enable_lrad_obu=0"]),
                                          ("tap", "do", [])):
                     if arm == "tap" and a == 4: continue
