@@ -1,6 +1,6 @@
-# phantom: end-of-paper report (commit 9953b68)
+# phantom: end-of-paper report (commit 9953b68,39f3057,49ada58)
 
-## (i) failed assertions: 40 of 6089 checks
+## (i) failed assertions: 40 of 8375 checks
 
 - [e1] R3 A1_p20_d25/tap vs full: same TP+FN -- 302 vs 316 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.
 - [e1] R3 A1_p20_d55/tap vs full: same TP+FN -- 318 vs 313 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.

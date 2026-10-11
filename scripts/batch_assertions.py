@@ -101,7 +101,7 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
                 add(exp, f"R5 {m['tag']}: crypto is OFF only because this arm ablates it", cf.get("crypto") == "off", f"crypto={cf.get('crypto')}")
                 continue
             add(exp, f"R5 {m['tag']}: crypto is ON", cf.get("crypto") == "on", f"crypto={cf.get('crypto')}")
-            skip = SWEEP_KEYS | {"simTime"} | ({"lstm_model"} if m["arm"] in ("tap", "efade") else set())   # a baseline arm loads no LSTM model
+            skip = SWEEP_KEYS | {"simTime"} | ({"lstm_model"} if m["arm"] in ("tap", "efade", "light") else set())   # a baseline arm loads no LSTM model
             core = {k: v for k, v in cf.items() if k not in skip}
             if ref is None: ref = (m["tag"], core)
             else:
