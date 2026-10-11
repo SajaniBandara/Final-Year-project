@@ -61,9 +61,15 @@ def jobs():
     abl("ab4", ["--ab4_direct_compare=1"], (2,), P5, ("do", "cl"))
     abl("ab7", ["--enable_quarantine=0"], (1, 2, 3, 4), P5, ("do", "cl"))
     abl("ab8", ["--ab8_single_rsu=1"], (1, 3), P5, ("do", "cl"))
-    abl("ab9", ["--ab9_no_isolation=1"], (1, 3), [40, 60, 80, 100], ("do", "cl"))
-    abl("ab12", ["--ab12_legitimize=1"], (1, 3), [40, 60, 80, 100], ("do", "cl"))
-    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], (1, 2, 3), [40, 60, 80, 100], ("do", "cl"))   # CL twins: M11
+    abl("ab9", ["--ab9_no_isolation=1"], (1, 3), [20, 40, 60, 80, 100], ("do", "cl"))      # p = 20 added (= full arm by construction, below 33 %)
+    abl("ab12", ["--ab12_legitimize=1"], (1, 3), [20, 40, 60, 80, 100], ("do", "cl"))
+    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], (1, 2, 3), [20, 40, 60, 80, 100], ("do", "cl"))   # CL twins: M11
+    # p = 0 benign anchors of every ablated arm (M1 undefined, FPR and M6 defined)
+    for name, flags in (("ab1", ["--enable_lrad_obu=0"]), ("ab4", ["--ab4_direct_compare=1"]), ("ab7", ["--enable_quarantine=0"]),
+                        ("ab8", ["--ab8_single_rsu=1"]), ("ab9", ["--ab9_no_isolation=1"]), ("ab10", ["--ab10_false_keys=1"]),
+                        ("ab12", ["--ab12_legitimize=1"])):
+        for m in ("do", "cl"):
+            j = J("ab", "benign", name, m, 0, 0, extra=flags); j["tag"] = f"ph_{name}_benign_{m}"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
     for rot in (1, 0):
         for a in (1, 2, 3, 4):
             for p in (40, 100):
@@ -76,7 +82,7 @@ def jobs():
     # ---- AB13 (S1 only, A1 CP): mobility-adjusted vs static threshold. Static cutoff = median of S1's own computed threshold over a benign run on the
     # 60 km/h trace (calibrated once, 2026-10-11: 84,999 samples, median 24.578 ms, p5 12.4, p95 36.7). Speeds 10, 60, 140 km/h x injected delays
     # 18, 21, 25 ms (the near-threshold band), each with the adaptive (full) and the static arm, detection only; M1/DR and M2 (TVR) per cell.
-    for sp in (10, 60, 140):
+    for sp in (10, 40, 60, 70, 100, 130, 140, 150):      # the six instruction speeds plus the earlier 60 and 140 km/h anchors
         for d in (18, 21, 25):
             for arm, extra in (("full", []), ("ab13", ["--s1_static_threshold=0.024578"])):
                 j = J("ab", f"v{sp}_d{d}", arm, "do", 1, DEF_P, speed=sp, trace=f"mobility_urban_v{sp}.tcl", delay=d, extra=extra)

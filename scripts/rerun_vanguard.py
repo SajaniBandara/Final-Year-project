@@ -29,6 +29,10 @@ def J(exp, cfg, arm, mode, attack, pct, inten=DEF_I, **kw):
     tag = f"vg_{exp}_{cfg}_{arm}_{mode}".replace(".", "p")
     extra = list(kw.pop("extra", [])) + [f"--hf_forward_intensity={inten}"]
     if arm != "efade": extra += WIT
+    # Controller-compromise model (supervisor spec: "compromised automatically at p >= 33 % per the attacker allocation rule"). The ladder was set
+    # only by A1 and A3, so S5/S7 runs never compromised a controller and AB8-AB12 had nothing to act on. Applied to every arm of the HF
+    # control-plane variants alike, so the full arm and its ablations share one controller model. No effect on detection-only runs of the full arm.
+    if attack in (5, 7) and arm != "efade": extra += ["--ab_compromise_model=1"]
     return dict(tag=tag, paper="VANGUARD-HF", exp=exp, cfg=cfg, arm=arm, mode=mode, attack=attack, pct=pct, extra=extra, **kw)
 
 def trio(exp, cfg, attack, pct, inten=DEF_I, **kw):
@@ -66,9 +70,15 @@ def jobs():
     abl("ab6", ["--enable_witness_mechanism=0"], HF, P5, ("do",))
     abl("ab7", ["--enable_quarantine=0"], HF, P5, ("do", "cl"))
     abl("ab8", ["--ab8_single_rsu=1"], CP, P5, ("do", "cl"))
-    abl("ab9", ["--ab9_no_isolation=1"], CP, [40, 60, 80, 100], ("do", "cl"))
-    abl("ab12", ["--ab12_legitimize=1"], CP, [40, 60, 80, 100], ("do", "cl"))
-    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], HF, [40, 60, 80, 100], ("do", "cl"))   # CL twins: M11
+    abl("ab9", ["--ab9_no_isolation=1"], CP, [20, 40, 60, 80, 100], ("do", "cl"))      # p = 20 added: below the 33 % compromise point = full arm by construction
+    abl("ab12", ["--ab12_legitimize=1"], CP, [20, 40, 60, 80, 100], ("do", "cl"))
+    abl("ab10", ["--ab10_false_keys=1", "--ab_compromise_model=1"], HF, [20, 40, 60, 80, 100], ("do", "cl"))   # CL twins: M11
+    # p = 0 benign anchors of every ablated arm (M1 undefined, FPR and M6 defined)
+    for name, flags in (("ab1", ["--enable_lrad_obu=0"]), ("ab4", ["--ab4_hop_direct=1"]), ("ab6", ["--enable_witness_mechanism=0"]),
+                        ("ab7", ["--enable_quarantine=0"]), ("ab8", ["--ab8_single_rsu=1"]), ("ab9", ["--ab9_no_isolation=1"]),
+                        ("ab10", ["--ab10_false_keys=1"]), ("ab12", ["--ab12_legitimize=1"])):
+        for m in ("do", "cl"):
+            j = J("ab", "benign", name, m, 0, 0, extra=flags); j["tag"] = f"vg_{name}_benign_{m}"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
     for rot in (1, 0):
         for a in (5, 6, 7, 8):
             for p in (40, 100):
