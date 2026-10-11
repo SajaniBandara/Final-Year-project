@@ -93,7 +93,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("--count", action="store_true"); ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--run", action="store_true"); ap.add_argument("--commit", default=None); a = ap.parse_args(); L = jobs()
     tags = [j["tag"] for j in L]; assert len(tags) == len(set(tags)), "duplicate tags"
-    rl.save_manifest(L, REPO_MAN := Path(__file__).resolve().parent.parent / "docs" / "rerun" / "phantom_manifest.json")
+    rl.save_manifest(L, REPO_MAN := Path(__file__).resolve().parent.parent / "docs" / "phantom_exp23" / "rerun" / "phantom_manifest.json")
     if a.count:
         from collections import Counter
         print("PHANTOM jobs:", len(L), dict(Counter(j["exp"] for j in L)), dict(Counter(j["mode"] for j in L))); return
