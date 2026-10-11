@@ -1,0 +1,21 @@
+Hi sir, all four papers are now run and the package is ready (docs/PACKAGE_2026-10-11.md, audit pages in docs/audit/).
+
+Status (seed 1, 181 s, event scoring):
+- PHANTOM 723 runs: 40 of 9,111 assertions fail, all "same TP+FN" pairs, explained. Ablated beats full: 7 points, all AB1 (OBU stage false alarms). No flat series.
+- VANGUARD-HF 868 runs: 120 of 10,962, none open. Ablated beats full: AB1 A7 p20/p80, AB6 A7 p20/p40 (witness alarms on RSUs that never act).
+- Hydra 164 runs, no defence: neither < mobility < compromise at every p (pooled 0.04-0.31, 0.07-0.44, 0.12-0.60). "Both" is 0.01-0.02 below compromise only, so "both dominates" is not reproduced.
+- NEXUS 591 runs, Manhattan, pooled: Full macro M1 0.59-0.73; baselines 0.2 or below. N3: No-Crypto = Full (privacy cost only), No-LSTM 0.50-0.62, No-ZeroTrust M1 about equal but UFCR 100 -> 0 and failover 2 -> 0.
+
+Corrections made on the way (all documented): hidden-forwarding truth latched as in the paper (pooled M1 0.42 -> 0.51); witness f=1, W=10 s; controller penalty only on f+1 RSUs (an honest controller was being revoked in 101 of 105 A5/A6 runs); contained nodes no longer accused; AB4 hop substitute and AB7 trust semantics as specified; controller-compromise model on A5/A7 so AB8-AB12 act; batch failure falls back to per-signature identification.
+
+Rows where a baseline beats us (sent as asked): TAP on A1 (PHANTOM 0.875 vs 0.729; NEXUS 0.81-0.91 vs 0.37-0.66) and on A2 in NEXUS; SFTO ties on A3. Our DR is higher in all of them; M1 is limited by S1 false alarms.
+
+Manhattan extract is ready (real OSM Midtown, 2 x 2 km, 400 nested vehicles).
+
+Decisions I need from you:
+1. The hop-proof penalty inside D_RSU inflates honest quarantines but is also what contains A4 (26/44 -> 0 without it). Build an explicit D_RSU penalty or accept?
+2. Controller compromise point: your wording p >= 33 %, the paper's table 1/2/3/4 controllers at <33, >=33, >=66, 100. Which defines AB9, AB10, AB12?
+3. Local forwarding suspension is off in all runs; effect small (full-arm M1 0.735 -> 0.725 on seeds 2,3). Turn on (full rerun) or leave?
+4. Manhattan: head thresholds recalibrated on benign Manhattan runs (frozen LA gave FPR 0.168). Also recalibrate S1/TAP/SFTO there?
+5. NEXUS/Hydra: separate runs pooled (your 2026-10-08 ruling) vs the restated "simultaneous" text. Confirm.
+6. Publish eFADE (M1 about 0.03 in this simulator, refreshing its path is worse) and the Hydra "both" result as found?
