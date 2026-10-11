@@ -769,7 +769,9 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
         if (g_ev_diag && !suppress_detection && sender_node_id < (uint32_t)total_size)
         {   // attribution audit: who was accused, where it was seen, the measured delay against the threshold, and whether the accused really is an attacker
             std::ostringstream _d; _d << current_hop << ":" << std::fixed << std::setprecision(1) << effective_delay_s * 1000.0 << ":" << threshold * 1000.0 << ":"
-                                      << (is_malicious_node[0][sender_node_id] ? 1 : 0) << ":" << vehicle_id;
+                                      << (is_malicious_node[0][sender_node_id] ? 1 : 0) << ":" << vehicle_id << ":"
+                                      << (cp_poisoned_flowmod_delay[sender_node_id] > 0.0 ? 1 : 0) << ":"
+                                      << (long)std::floor(Simulator::Now().GetSeconds() - effective_delay_s);
             ev_misc(sender_node_id, "S1D", _d.str());
         }
         if (!g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size)
