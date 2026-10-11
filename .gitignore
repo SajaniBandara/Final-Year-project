@@ -103,3 +103,6 @@ sfto_pipeline/results/phantom_e180_*/
 !docs/hydra/*.csv
 !docs/nexus/*.csv
 !docs/hydra_breach.csv
+
+# Packages built for sending to the supervisor (regenerable; not tracked)
+docs/send/
