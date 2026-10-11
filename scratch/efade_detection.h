@@ -457,6 +457,7 @@ inline void fade_save_metrics()
               << std::endl;
 }
 
+static bool g_fade_refresh_path = false;
 inline void fade_detect_anomaly()
 {
     double now = Simulator::Now().GetSeconds();
@@ -465,6 +466,11 @@ inline void fade_detect_anomaly()
     // Paths built at t=1.080 may be incomplete if delta tables weren't
     // fully propagated yet; this ensures they get completed once routing
     // has stabilised (typically by the second or third epoch).
+    // --fade_refresh_path: FADE installs its measurement rules along the CURRENT path of each flow, so the monitored path is re-derived every
+    // epoch. Default (as run so far): configured at t = 1.08 s and once more at attack_start - 0.5 s, then fixed; the detector only observes
+    // the nodes that path contained at that time while vehicles and delta weights keep moving.
+    if (g_fade_refresh_path)
+        for (auto &fc : fade_flow_config) fc.second.configured = false;
     for (uint32_t fid = 0; fid < 2 * (uint32_t)flows; fid++)
         fade_configure_flow(fid);
 

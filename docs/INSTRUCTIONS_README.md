@@ -203,6 +203,43 @@ At the end of EACH paper print: (i) failed assertions; (ii) ablation points wher
 
 **Delete the 149 GB of old logs. Tell me when the Manhattan extract is ready; Hydra and NEXUS wait for it.**
 
+## STANDING SPECIFICATION: 4-paper split, ablations, SOTA experiments (supervisor, restated 2026-10-11; re-read before building or running any experiment)
+
+Supervisor message 2026-10-11: "Provide the 4 paper split SOTA and ablation experiment instructions again and fully verify whether experiments are properly implemented. Any code bug in the experiments gives wrong results." Verification documents: `EXPERIMENT_VERIFICATION_v2_2026-10-11.md` (current), `..._2026-10-10.md` (superseded).
+
+**Rule for every ablation (no exception):** the disabled mechanism is replaced by a passive substitute that produces output in the SAME FORMAT the full mechanism would have produced, so the downstream pipeline stays intact; only the QUALITY of the output changes. An ablation that breaks the pipeline is uninformative and must not be run.
+
+**Two fixes required before any experiment (both done):** (1) TCAM: legitimate flow-rule timeouts drawn 9-22 s (zone residence), attacker in the slow regime 3.2-40 pkt/s; (2) threshold = non-parametric 99th percentile of the benign error per RSU validation split (not z = 2.326).
+
+**Baselines, same three in both Elsevier papers:** B1 TAP, B2 SFTO-Guard, B3 FADE. N/A where out of scope. SOTA configurations in every experiment: Full and Lightweight (PHANTOM Lightweight = OBU only: S1 + S2-partial with mobility-adjusted thresholds, HMAC-SHA3-512, local forwarding suspension, no ML-DSA/STARK/LSTM/blockchain quarantine; VANGUARD-HF Lightweight = HMAC only, no active HF detection; NEXUS Lightweight = same as PHANTOM, S3-S8 no output).
+
+| | PHANTOM (S1-S4) | VANGUARD-HF (S5-S8) |
+|---|---|---|
+| Exp 1 | p {0,20..100} x {1.1, 2, 4} x Delta_max (Delta_max = 50 ms); M1, M2, M4, M6, M10, M11 | p {0..100} x forwarding intensity {25, 50, 100} %; M1, M3, M4, M6, M10, M11, M12 |
+| Exp 2 | speed {10, 40, 70, 100, 130, 150}, speedFactor 1.0, speedDev 0.0, **default p = 60 %** (supervisor 2026-10-11); M1 (mobility-stratified), M2, M4, M6 | same speeds, p = 60 %; M1, M3, M4, M6 |
+| Exp 3 | N {100, 160, 220, 280, 340, 400}, p = 40 %; M1, M2, M4, M6, M7 | same, S5-S8; M1, M3, M4, M6, M7 |
+| Exp 4 | AOEI {0.10, 0.28, 0.46, 0.64, 0.82, 1.0}, selectivity only; M1, M2, M4 | same AOEI, selectivity AND copy-destination divergence d_div (anchors (0.25, 10 %, 0.8), (0.5, 25 %, 0.5), (0.75, 75 %, 0.2), (1.0, 100 %, 0), interpolated); M1, M3, M4, M12 |
+| Exp 5 | per variant, default settings; M1, M2, M4, M6; B3 N/A | per variant; M1, M3, M4, M6; B1, B2 N/A, B3 partial (S5/S6) |
+
+**Ablations (x = p {0..100} unless stated; M = metrics):**
+- AB1 dual mode: OBU off, D_OBU = 0, RSU-only, local forwarding suspension off (M1, M4, M6).
+- AB2 federated vs centralised LSTM, same architecture, thresholds from each RSU's local validation split (M1, M10).
+- AB3 zero the pi_delay column (PHANTOM) / pi_hop column (VANGUARD) in training and inference; proof still gates the rules (M1 per variant).
+- AB4 PHANTOM: b_delay = wall-clock comparison; VANGUARD: b_hop = direct policy table lookup; same signal, no privacy (M1, M7, M10).
+- AB5 BRFA-v2 vs FedAvg, x = poisoned RSU fraction {0, .05, .10, .15, .20, .25} (M1, M8).
+- AB6 (VANGUARD only) witness penalty suppressed at the 2f+1 crossing; witnesses, receipt log and R_anom stay (M1 S7/S8, M3, M12).
+- AB7 trust updates and logging continue, only SC.Quarantine suppressed (M1, M4 = infinity, M6).
+- AB8 no endorsement quorum, f_unauth = 0 so S3/S5 never fire (M1, M4, M11).
+- AB9 single fixed controller, no trust score, no SC-Revoke, no failover; compromise at p >= 33 % (M1, M4, M5 = infinity, M11).
+- AB10 controller-issued keys; a compromised controller forces b_delay = b_hop = 1 (M1 S1/S2, M11).
+- AB11 no key rotation after RSU revocation, x = steps 0-5 after revocation, p = 40 (M1, M11).
+- AB12 controller write access; retroactive legitimisation, cancelled penalties (M1, M4, M11).
+- AB13 (PHANTOM only) static S1 threshold calibrated once on a benign 60 km/h run, x = speed {10, 40, 70, 100, 130, 150} (M1, M2).
+
+**NEXUS (system-level, all eight variants simultaneously, Manhattan, 5 seeds, 300 s in the original brief; supervisor 2026-10-08 later changed to separate runs pooled, single seed, 180 s):** N1 p sweep with all baselines out of scope; N2 N {100..400} at p = 40 %, M7 for NEXUS only; N3 four configurations: Full, No-Crypto (HMAC + direct comparisons in the ZKP positions), No-LSTM (per-feature global 99th percentile detector, uniform broadcast, TCAM gate kept), No-ZeroTrust (single controller, controller write access, controller-issued keys; report p < 33 % and p >= 33 % separately, M5 = infinity, M11 collapse).
+
+**Reading rules:** M1/DR/FPR from detection-only runs, everything else from closed loop; thresholds set once on the default trace; compare M1 across arms only when TP+FN is equal; quote honest-quarantine counts from closed-loop runs.
+
 ## Log (newest last)
 
 - 2026-10-08 17:10: Wrote this README. Archived and deleted the 210 contaminated MOBIGUARD CSVs (restarted cycle counters, 46 MB) to `~/ns3_g13/archive/contaminated_MOBIGUARD_20261008.tgz`. Archived and deleted stale score CSVs (`phantom_exp23/exp1..4_scores`, `exp3_scale_scores`, `exp5_table`, `exp_ci_180`; `vanguard_exp23/exp2,3_scores`, `exp5_table`) to `~/ns3_g13/archive/stale_score_csvs_20261008.tgz`. Clean 180 s ablation score files kept.

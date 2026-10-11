@@ -142922,6 +142922,7 @@ int main(int argc, char *argv[])
     cmd.AddValue("ev_log_util", "1 = log per RSU-cycle S4 occupancy, SFTO predicted occupancy and TAP max deviation into the events file (calibration)", g_ev_log_util);
     cmd.AddValue("tap_margin", "TAP baseline detection threshold |v-PPAT| (s); default 1e-6. Set to a benign timing percentile for the SOTA 'TAP (recalibrated)' line.", TAP_MARGIN);
     cmd.AddValue("sfto_theta", "SFTO-Guard occupancy threshold (fraction of capacity); default 0.90. Set to a benign occupancy percentile for the 'SFTO (recalibrated)' line.", SFTO_THETA);
+    cmd.AddValue("fade_refresh_path", "1 = eFADE re-derives the monitored path of every flow each epoch (FADE installs rules on the current path); 0 = path fixed after the t=1.08 s and attack_start-0.5 s configurations (as run so far)", g_fade_refresh_path);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);
     cmd.AddValue("tap_perpkt_dump", "1 = dump t,sender,fired per packet (un-latched) to tap_perpkt_dump<tag>.csv for fair per-window m1_local re-score vs Proposed.", g_tap_perpkt_dump);
@@ -144990,7 +144991,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " t_min=" << TRUST_T_MIN << " enforcement=" << (enable_quarantine_enforcement ? 1 : 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
-					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div;
+					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0);
 					ev_set_cfg(_cfg.str());
 				}
 				ev_init("/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/events" + g_sim_tag + ".csv", active_attack_variant);
