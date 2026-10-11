@@ -1,23 +1,37 @@
-Hi sir, all four papers are now run and the package is ready (docs/PACKAGE_2026-10-11.md, audit pages in docs/audit/).
+Hi sir, all of it is done and the package is ready (docs/PACKAGE_2026-10-11.md). Answers in your order.
 
-Status (seed 1, 181 s, event scoring):
+FIXES AND ANSWERS
+1. Speed assertion uses the window average. Done.
+2. AB7 asserts contained-by-quarantine = 0 and reports revocation with its latency (A1 p60: 0 by quarantine, 19 by revocation). Done.
+3. S4 blame only above the benign p99 (51 packet-ins per cycle), never an already blocked vehicle. Closed loop A3/A4, seeds 2 and 3: honest quarantined 0.0-3.6 %, attackers still contained, T_min 0.30 kept.
+4. Classification head, per-RSU benign quantile (alpha 0.01, floor 0.05), attack windows A1-A8 at p 20/40/60 on seeds 6-8. Pooled MCC on seeds 2,3: head 0.429, bar 0.272, so the head is the default. TAP margin unchanged, SFTO theta 0.59 -> 0.56, retagged.
+5-6. S1 baseline untouched; no N = 200 added, Exp 5 has its own runs.
+
+RUNS (seed 1, 181 s, event scoring; one full 181 s smoke per paper passed first)
 - PHANTOM 723 runs: 40 of 9,111 assertions fail, all "same TP+FN" pairs, explained. Ablated beats full: 7 points, all AB1 (OBU stage false alarms). No flat series.
-- VANGUARD-HF 868 runs: 120 of 10,962, none open. Ablated beats full: AB1 A7 p20/p80, AB6 A7 p20/p40 (witness alarms on RSUs that never act).
-- Hydra 164 runs, no defence: neither < mobility < compromise at every p (pooled 0.04-0.31, 0.07-0.44, 0.12-0.60). "Both" is 0.01-0.02 below compromise only, so "both dominates" is not reproduced.
-- NEXUS 591 runs, Manhattan, pooled: Full macro M1 0.59-0.73; baselines 0.2 or below. N3: No-Crypto = Full (privacy cost only), No-LSTM 0.50-0.62, No-ZeroTrust M1 about equal but UFCR 100 -> 0 and failover 2 -> 0.
+- VANGUARD-HF 868 runs: 120 of 10,962, none open. Ablated beats full: AB1 at A7 p20/p80 and AB6 at A7 p20/p40 (witness alarms on RSUs that never act). No flat series.
+- Hydra 164 runs, no defence: neither < mobility < compromise at every p (pooled 0.04-0.31, 0.07-0.44, 0.12-0.60). "Both" is 0.01-0.02 BELOW compromise only, so "both dominates" is not reproduced; reported as found.
+- NEXUS 591 runs, Manhattan, eight variants pooled: Full macro M1 0.59-0.73; baselines 0.2 or below. N3: No-Crypto = Full (the substitute keeps the signals; it costs privacy, 31,985 timestamps and 141,749 next hops exposed), No-LSTM 0.50-0.62, No-ZeroTrust M1 about equal but UFCR 100 -> 0, failover 2 -> 0, 179 of 179 FlowMods legitimised.
+- Offline AB2/AB3/AB5 on the head (3 training seeds): federated 0.374 vs centralised 0.360 (4,800 raw windows leave the RSUs); zeroing pi_delay 0.377 / pi_hop 0.371, no LSTM-input gain; BRFA-v2 degradation <= 0.045 up to rho 0.25, FedAvg diverges from rho 0.10.
 
-Corrections made on the way (all documented): hidden-forwarding truth latched as in the paper (pooled M1 0.42 -> 0.51); witness f=1, W=10 s; controller penalty only on f+1 RSUs (an honest controller was being revoked in 101 of 105 A5/A6 runs); contained nodes no longer accused; AB4 hop substitute and AB7 trust semantics as specified; controller-compromise model on A5/A7 so AB8-AB12 act; batch failure falls back to per-signature identification.
+AUDIT (one page per paper, each with its tables)
+a. S5-S8 are scored against the accused node (prev_sender mapped to its RSU), not the observer. The 9-17 % false alarms are on nodes that attack in that run. The real difference was the truth label: the paper latches it from the first action; the scorer used per-cycle action. Paper version kept (pooled M1 0.42 -> 0.51 on seeds 2,3).
+b. Witness f = 1, W = 10 s kept (>= the old f = 2, W = 11 on all four A7/A8 points). AB6 is wired: switching it off lowers S7/S8 M1 by 0.003-0.100.
+c. Eleven features and windows (S6 30 s, S7 10 s) are as written. Contained nodes were still being accused (A5 29, A6 38, A8 11 alarms after quarantine at p40): fixed in the simulator and the scorer. N3 substitutes and Hydra no-defence are built and run.
+d. TAP blacklists a node on the first packet whose |v - PPAT| exceeds the margin, with no evidence accumulation, so a ~1 % per-packet exceedance puts about a third of the nodes on its list.
+Other differences found and fixed on the way: batch failure now falls back to per-signature identification (paper eq:batch_fallback); an honest controller was being revoked 0.2 s after onset in 101 of 105 A5/A6 runs (penalty only on f+1 RSUs now); AB4 uses a direct policy lookup; AB7 keeps trust updating; the compromise model now applies to A5/A7 so AB8-AB12 act.
 
-Rows where a baseline beats us (sent as asked): TAP on A1 (PHANTOM 0.875 vs 0.729; NEXUS 0.81-0.91 vs 0.37-0.66) and on A2 in NEXUS; SFTO ties on A3. Our DR is higher in all of them; M1 is limited by S1 false alarms.
+ROWS WHERE A BASELINE BEATS US (as you asked)
+PHANTOM Exp 5, p40, M1: S1 TAP 0.875 vs ours 0.729; S3 SFTO 0.976 vs 0.973 (tie). On Manhattan (NEXUS N1) TAP also leads on S1 (0.81-0.91 vs 0.37-0.66) and S2 (0.77-0.81 vs 0.60-0.79). Our DR is higher in all of them (pooled 0.91 vs 0.20); our M1 is limited by S1 false alarms (FPR 0.05 vs 0.01). Not tuned.
 
-Manhattan extract is ready (real OSM Midtown, 2 x 2 km, 400 nested vehicles).
+LOGS AND MANHATTAN
+Old logs deleted (160.8 GB freed). Manhattan extract is ready: real OSM, Midtown, 2 x 2 km, 400 nested vehicles, plus 10 and 140 km/h traces (time-scaled; p95 18 and 211 km/h, disclosed). Hydra and NEXUS ran on it.
 
-Decisions I need from you:
-1. The hop-proof penalty inside D_RSU inflates honest quarantines but is also what contains A4 (26/44 -> 0 without it). Build an explicit D_RSU penalty or accept?
+DECISIONS I NEED FROM YOU
+1. The hop-proof penalty inside D_RSU inflates honest quarantines (27-35 % of vehicles in A5/A6 closed loop) but is also what contains A4 (26/44 -> 0 without it). Build an explicit D_RSU penalty, or accept?
 2. Controller compromise point: your wording p >= 33 %, the paper's table 1/2/3/4 controllers at <33, >=33, >=66, 100. Which defines AB9, AB10, AB12?
 3. Local forwarding suspension is off in all runs; effect small (full-arm M1 0.735 -> 0.725 on seeds 2,3). Turn on (full rerun) or leave?
-4. Manhattan: head thresholds recalibrated on benign Manhattan runs (frozen LA gave FPR 0.168). Also recalibrate S1/TAP/SFTO there?
-5. NEXUS/Hydra: separate runs pooled (your 2026-10-08 ruling) vs the restated "simultaneous" text. Confirm.
-6. Publish eFADE (M1 about 0.03 in this simulator, refreshing its path is worse) and the Hydra "both" result as found?
-
-Offline ablations (on the head, 3 training seeds): AB2 federated 0.374 +- 0.010 vs centralised 0.360 +- 0.012 (4,800 raw windows leave the RSUs); AB3 zeroing pi_delay 0.377, pi_hop 0.371, no measurable gain as an LSTM input; AB5 BRFA-v2 degradation <= 0.045 up to rho 0.25 while FedAvg diverges from rho 0.10.
+4. Manhattan: head thresholds recalibrated on benign Manhattan runs (the frozen LA ones gave FPR 0.168). Also recalibrate S1, TAP and SFTO there?
+5. NEXUS and Hydra are separate runs pooled (your 2026-10-08 ruling); the restated text says "simultaneously active". Confirm.
+6. OK to publish eFADE (M1 about 0.03 in this simulator; refreshing its path is worse) and Hydra "both" as found?
+7. Accept the simplified training scheme for the offline ablations (level 0.37 vs 0.429 tuned; only differences between arms are read)?
