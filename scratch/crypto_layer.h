@@ -1932,6 +1932,11 @@ inline BatchVerifyResult batch_verify_mldsa87(
         if (!mldsa87_verify(node, crypto_msg_key_pkt(pkt), nh,
                              crypto_msg_key_flow(pkt), /*is_batch_call=*/true)) {
             res.passed = false; g_batch_failed_senders.insert(node);
+            if (g_ev_diag && it_bv != g_packet_crypto.end() && node < (uint32_t)total_size) {   // attribution audit: whose signature failed the batch, and why it might
+                std::ostringstream _b; _b << ((passive_hf_malicious_nodes[node] || active_hf_malicious_nodes[node]) ? 1 : 0) << ":" << nh << ":"
+                                          << (long)((ns3::Simulator::Now().GetSeconds() - it_bv->second.sign_timestamp) * 1000.0) << ":" << (it_bv->second.sig_len);
+                ev_misc(node, "BATCHF", _b.str());
+            }
         }
         ++res.n_verified;
         res.elapsed_s += 0.001;

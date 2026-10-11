@@ -456,7 +456,10 @@ inline LRADRSUFlags lrad_rsu(
                       << " t=" << Simulator::Now().GetSeconds() << "s"
                       << " total_suppressed=" << g_lstm_gate_suppressed_count
                       << std::endl;
-        } else if (!tcam_covers_this_rsu) {
+        } else if (!tcam_covers_this_rsu && obu_orig_prev_sender == UINT32_MAX) {
+            // Escalated evaluations (obu_orig_prev_sender set) never carry the per-RSU LSTM signal: it describes this RSU's window, not the accused
+            // sender, and the packets that really crossed the RSU reach it through the direct path. Crediting it to every unconfirmed accusation
+            // made the LSTM the source of 130-170 false alarms per A1/A2 run while AB1 (no escalation) had 5 (gate 2026-10-12).
             flags.flag_LSTM = lstm_would_fire;
             flags.flag_LSTM_high_conf = lstm_would_fire &&
                 rsu_local_idx < g_lstm_high_confidence.size() &&
