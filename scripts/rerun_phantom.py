@@ -17,6 +17,9 @@ ENV = {}   # filled for AB13 (static threshold)
 def J(exp, cfg, arm, mode, attack, pct, **kw):
     tag = f"ph_{exp}_{cfg}_{arm}_{mode}".replace(".", "p")
     extra = list(kw.pop("extra", []))
+    # Supervisor 2026-10-12: the paper's compromise ladder (1,2,3,4 controllers at <33, 33, 66, 100) acts in EVERY arm of every variant, so the same attack
+    # is applied whichever mechanism is ablated. The 33 % gate is gone; A1/A3 carry the ladder natively, the flag extends it to A2/A4.
+    if attack != 0 and arm != "tap" and "--ab_compromise_model=1" not in extra: extra.append("--ab_compromise_model=1")
     if arm == "full" and attack in (3, 4) and mode == "do": extra.append("--enable_sfto=1")      # SFTO rides in the A3/A4 detection-only LRAD run
     return dict(tag=tag, paper="PHANTOM", exp=exp, cfg=cfg, arm=arm, mode=mode, attack=attack, pct=pct, extra=extra, **kw)
 
