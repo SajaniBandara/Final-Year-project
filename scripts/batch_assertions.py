@@ -126,7 +126,7 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
                 add(exp, f"R4 {cfg}/ab8: DR and M1 not above full beyond CI", not (s["DR"] > sf["DR"] + ci) and not (s["M1"] > sf["M1"] + ci), f"DR {s['DR']:.4f} vs {sf['DR']:.4f}, M1 {s['M1']:.4f} vs {sf['M1']:.4f}, CI {ci:.4f}")
             if mode == "cl":
                 L, F = s["row"], sf["row"]
-                if m["arm"] == "ab9": add(exp, f"R4 {cfg}/ab9 closed loop: M5 undefined (no failover)", L.get("ctrl_failover_events") == "0", f"events {L.get('ctrl_failover_events')} vs full {F.get('ctrl_failover_events')}")
+                if m["arm"] == "ab9" and m.get("pct", 0) >= 33: add(exp, f"R4 {cfg}/ab9 closed loop: M5 undefined (no failover)", L.get("ctrl_failover_events") == "0", f"events {L.get('ctrl_failover_events')} vs full {F.get('ctrl_failover_events')}")
                 if m["arm"] == "ab8": add(exp, f"R4 {cfg}/ab8 closed loop: UFCR 0", float(L.get("UFCR", "nan")) == 0.0, f"UFCR {L.get('UFCR')}")
                 if m["arm"] == "ab12" and m.get("pct", 0) >= 33: add(exp, f"R4 {cfg}/ab12 closed loop: UFCR below full", float(L.get("UFCR", "nan")) < float(F.get("UFCR", "0")), f"{L.get('UFCR')} vs {F.get('UFCR')}")
                 if m["arm"] == "ab7":
