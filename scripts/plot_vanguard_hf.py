@@ -40,9 +40,9 @@ def line_chart(xs, series, xlabel, ylabel, title, name, ylim=None, xticks=None, 
 METH = [("VANGUARD-HF", "VANGUARD-HF"), ("Lightweight", "Lightweight"), ("adapted eFADE", "adapted eFADE")]
 e1 = rd("vanguard_exp1.csv"); ps = [20, 40, 60, 80, 100]
 for it in (25, 50, 100):
-    line_chart(ps, [(lab, [num(r["macro_M1"]) for r in e1 if r["method"] == m and r["intensity_pct"] == str(it) and r["x"] == str(p)][0] if False else
-                     next((num(r["macro_M1"]) for r in e1 if r["method"] == m and r["intensity_pct"] == str(it) and r["x"] == str(p)), None) for p in ps]) for m, lab in METH],
-               "attack percentage p (%)", "macro M1 (S5-S8)", f"VANGUARD-HF Exp 1: forwarding intensity {it} %", f"vanguard_exp1_intensity{it}", ylim=(0, 0.8), xticks=ps)
+    ser = [(lab, [next((num(r["macro_M1"]) for r in e1 if r["method"] == m and r["intensity_pct"] == str(it) and r["x"] == str(p)), None) for p in ps])
+           for m, lab in METH]
+    line_chart(ps, ser, "attack percentage p (%)", "macro M1 (S5-S8)", f"VANGUARD-HF Exp 1: forwarding intensity {it} %", f"vanguard_exp1_intensity{it}", ylim=(0, 0.8), xticks=ps)
 def series(rows, xs, key="x"): return [(lab, [next((num(r["macro_M1"]) for r in rows if r["method"] == m and r[key] == str(x)), None) for x in xs]) for m, lab in METH]
 e2 = rd("vanguard_exp2.csv"); sp = [10, 40, 70, 100, 130, 150]
 line_chart(sp, series(e2, sp), "road speed limit (km/h)", "macro M1 (S5-S8)", "VANGUARD-HF Exp 2: vehicular speed, p = 60 %", "vanguard_exp2_speed", ylim=(0, 0.8), xticks=sp)
