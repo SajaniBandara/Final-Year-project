@@ -387,3 +387,25 @@ Supervisor message 2026-10-11: "Provide the 4 paper split SOTA and ablation expe
 - 2026-10-11 (18:10): **Offline AB2, AB3, AB5 DONE on the head** (`docs/AB_OFFLINE_2026-10-11.md`, 48 + 12 runs, 3 training seeds): federated 0.374 +- 0.010 vs centralised 0.360 +- 0.012 (4,800 raw windows leave the RSUs); zeroing pi_delay 0.377, pi_hop 0.371 (no measurable LSTM-input gain); BRFA-v2 M8 0.004-0.045 up to rho 0.25, FedAvg diverges at rho >= 0.10 (3 of 3 seeds). Hydra and NEXUS result figures are in `docs/hydra/figures` and `docs/nexus/figures` (`scripts/plot_hydra_nexus.py`).
 - 2026-10-11 (19:00): **VANGUARD-HF has its own folder `docs/vanguard_hf/`** (tex, audit, manifest, reports, exp1-5 and ablation tables, figures, README, legacy 60 s outputs). Exp 4 AOEI 0.10 point re-run: the interpolation had extrapolated the targeting ratio to 0.05, which selected zero flows (no attack, M1 undefined); clamped at the specification's lowest level 0.10, now 49 / 404 / 51 / 273 actions for S5-S8, M1 0.46 / 0.55 / 0.52 / 0.59. Folder layout: `docs/hydra/`, `docs/nexus/`, `docs/vanguard_hf/`; PHANTOM stays in `docs/rerun/` and `docs/audit/`.
 - 2026-10-11 (19:40): **PHANTOM keeps `docs/phantom_exp23/`**; everything that was outside is now inside it in sub-folders (`paper/`, `audit/`, `rerun/`, `older_figures/`, `older_results/`) plus `current_rerun/` with the rerun's tables and figures (`phantom_exp1-5.csv`, `phantom_ablations.csv`, `phantom_ab13.csv`, six figures). The paper's existing figure paths keep working through a graphicspath. First reading of the new tables: S1 TAP beats PHANTOM at every p (0.83-0.90 vs 0.68-0.80); S3 SFTO ties then collapses at p = 100; S4 PHANTOM 0.87-0.94 vs SFTO 0.72-0.74; AB13: mobility adjustment helps only at 10 km/h (18 and 21 ms), the static cutoff is equal or better at >= 130 km/h for 18 ms.
+
+## Supervisor reply 2026-10-12 (BINDING; supersedes the decisions list of 2026-10-11): "Not a go yet", one root cause suspected
+Open points named: TAP beats us on S1; AB1 and AB6 beat the full system; HF closed loop quarantines 27-35 % of vehicles; NEXUS FPR up to 17 %. Hypothesis: **under attack the blame lands on the node that saw or sent the packet, not on the node that did it** (evidence: our FPR 1 % benign but 5 % under A1, TAP stays at 1 %).
+
+**ANSWERS**
+1. Build the explicit D_RSU penalty on the ACCUSED node, not the packet sender. Pass: honest quarantined <= 5 % in closed loop A1-A8 on seeds 2,3, and containment in A2, A4, A6 no lower than today.
+2. The paper's ladder (1, 2, 3, 4 controllers at <33, 33, 66, 100). Same attack in every arm. Remove the 33 % gate so AB9, AB10, AB12 act wherever a controller is compromised.
+3. Turn local suspension ON, ties go to the paper. Same rebuild.
+4. Yes: calibrate S1, U_thresh, TAP and SFTO on benign Manhattan seeds 2,3 with the same rules as LA (TAP and SFTO matched to LRAD's benign rate there). Seed 1 never decides.
+5. Confirmed: separate runs, pooled. Remove "simultaneously active" from the text.
+6. Hydra: publish as found with a per-variant table so saturated cells show. eFADE: first show it fires on a case it was built for, then publish as adapted FADE with the adaptation described; if it does not fire, fix the adaptation. Do not weaken any baseline.
+7. Accept the offline ablations. Equal budgets in all arms, absolute level disclosed. AB3 is a tie (0.377 and 0.371 vs 0.374): report as a tie.
+
+**FIXES, same rebuild**
+a. S1/S2 false alarms (A1 p40: FP 404 vs 5 in AB1). List who was accused, who delayed, whether the RSU confirmed. The paper scores the RSU decision D_RSU after RSU.Confirm, credited to the node that delayed. Make the code do that.
+b. A7/A8 witness alarms: credit the node that emitted the copy, not the RSU that logged it.
+c. TAP and eFADE ride inside the full run like SFTO, so TP+FN match by construction. If that cannot be done, say why first.
+d. UFCR is n/a for data-plane variants and uses the same variants in the full and ablated arms. At p = 100 there are no benign nodes: show DR only (removes the SFTO cell with FPR 1.0 and M1 0.0).
+e. Two checks, send the answers: N = 340 benign PDR drops to 54 % between 71 % and 79 %; in HF Exp 1 and Exp 4 the intensity and AOEI lines barely move: send attack actions per setting; if they do not scale the knob is not wired.
+f. HF and NEXUS tables: add the other metrics (HF: M3, M4, M6, M12; NEXUS: M4, M6, M7, M11) from the closed-loop runs.
+
+**RERUN**: gate first, seeds 2 and 3: A1, A2, A4, A6, A7 at p20 and p40, detection only and closed loop. Pass: S1 false alarms close to AB1's; AB1 and AB6 not above full by more than 0.01; honest quarantined <= 5 %; containment held. Then tag once and relaunch PHANTOM, HF and NEXUS (Hydra stays). Do not touch TAP or SFTO. If one still beats us, send the row.
