@@ -96,7 +96,7 @@ faithful adaptation, not tuning. Decision needed before eFADE rows are quoted.
 | NEXUS No-Crypto | HMAC for all nodes with ML-DSA/STARK off and both direct comparisons on: the two substitutes exist (`--ab4_direct_compare`, `--ab4_hop_direct`), the "no ML-DSA but keys kept" switch does not |
 | NEXUS No-LSTM | the per-feature p99 detector with uniform broadcast and the TCAM gate; today `--enable_lstm_inference=0` only removes the LSTM |
 | NEXUS No-ZeroTrust | assemblable: `--ab9_no_isolation --ab10_false_keys --ab12_legitimize --ab_compromise_model` |
-| Offline AB2, AB3, AB5 | the existing scripts train and score the reconstruction path; the final detector is the classification head |
+| Offline AB2, AB3, AB5 | DONE 2026-10-11 on the head: see `AB_OFFLINE_2026-10-11.md` |
 | Manhattan | trace ready (`nexus/MANHATTAN_TRACE_2026-10-11.md`); the LA-frozen head gives FPR 0.168 there |
 
 ## 5. Data observations that must not be read as results yet

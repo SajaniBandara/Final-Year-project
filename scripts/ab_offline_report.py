@@ -29,6 +29,7 @@ for rho in (0.0, 0.05, 0.10, 0.15, 0.20, 0.25):
     for agg in ("brfa", "fedavg"):
         d = R.get(("poison", agg, rho), [])
         if d:
-            m, s = ms([x["val"]["pooled_A1A2A5-8+benign"]["MCC"] for x in d]); cells.append(f"{agg} {m:.3f}+-{s:.3f} (delta {base[agg]-m:+.3f})")
+            m, s = ms([x["val"]["pooled_A1A2A5-8+benign"]["MCC"] for x in d]); col = sum(1 for x in d if x.get("collapsed"))
+            cells.append(f"{agg} {m:.3f}+-{s:.3f} (delta {base[agg]-m:+.3f}" + (f", diverged in {col} of {len(d)} seeds" if col else "") + ")")
     out.append(f"  rho {rho:.2f}: " + " | ".join(cells))
 txt = "\n".join(out); print(txt); (REPO / "docs" / "ab_offline_results.txt").write_text(txt + "\n")

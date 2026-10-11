@@ -19,3 +19,5 @@ Decisions I need from you:
 4. Manhattan: head thresholds recalibrated on benign Manhattan runs (frozen LA gave FPR 0.168). Also recalibrate S1/TAP/SFTO there?
 5. NEXUS/Hydra: separate runs pooled (your 2026-10-08 ruling) vs the restated "simultaneous" text. Confirm.
 6. Publish eFADE (M1 about 0.03 in this simulator, refreshing its path is worse) and the Hydra "both" result as found?
+
+Offline ablations (on the head, 3 training seeds): AB2 federated 0.374 +- 0.010 vs centralised 0.360 +- 0.012 (4,800 raw windows leave the RSUs); AB3 zeroing pi_delay 0.377, pi_hop 0.371, no measurable gain as an LSTM input; AB5 BRFA-v2 degradation <= 0.045 up to rho 0.25 while FedAvg diverges from rho 0.10.

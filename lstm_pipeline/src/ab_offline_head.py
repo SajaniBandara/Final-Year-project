@@ -58,13 +58,22 @@ def train_autoencoder(D, arm, agg, rho, seed):
         model.load_state_dict({k: v.to(DEV) for k, v in fa.unflatten_weights(flat, {a: b.detach().cpu() for a, b in model.state_dict().items()}).items()})
     return model, 0
 
+def collapsed_result():
+    """The aggregated model diverged (non-finite weights): it produces no usable score, so the detector flags nothing (MCC 0, DR 0, FPR 0)."""
+    z = dict(MCC=0.0, DR=0.0, FPR=0.0)
+    return {s: {k: dict(z) for k in ["pooled_A1A2A5-8+benign", "pooled_all8+benign"] + [f"A{a}" for a in range(1, 9)]} for s in ("val", "test")}
+
 def head_and_eval(model, D):
+    if not all(bool(torch.isfinite(p).all()) for p in model.state_dict().values() if p.dtype.is_floating_point):
+        r = collapsed_result(); r["collapsed"] = True; return r
     model.eval()
     for p in model.parameters(): p.requires_grad = False
     for p in model.fc_cls.parameters(): p.requires_grad = True
     tr = D["train"]; y = torch.from_numpy(tr["y"]).to(DEV); pos = float(tr["y"].mean()); w = torch.tensor([(1 - pos) / max(pos, 1e-6)], device=DEV)
     Xtr = torch.from_numpy(tr["X"])
     with torch.no_grad(): Z = torch.cat([model.encode(Xtr[i:i + 2048].to(DEV)) for i in range(0, len(Xtr), 2048)])
+    if not bool(torch.isfinite(Z).all()):
+        r = collapsed_result(); r['collapsed'] = True; return r
     opt = torch.optim.Adam(model.fc_cls.parameters(), lr=1e-3); lf = nn.BCELoss(reduction="none"); n = len(y)
     for ep in range(40):
         perm = torch.randperm(n, device=DEV)
