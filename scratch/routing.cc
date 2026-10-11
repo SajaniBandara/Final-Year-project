@@ -142935,6 +142935,7 @@ int main(int argc, char *argv[])
     cmd.AddValue("cls_theta_file", "per-RSU classification-head thresholds JSON (recalibrated on another trace's benign validation runs); empty = Los Angeles file", g_cls_theta_file);
     cmd.AddValue("nolstm_mode", "NEXUS N3 No-LSTM: per-feature global benign 99th-percentile detector replaces the LSTM (needs --feature_p99_file)", g_nolstm_mode);
     cmd.AddValue("feature_p99_file", "JSON {\"p99\": [11 numbers]} for --nolstm_mode", g_feat_p99_file);
+    cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);
     cmd.AddValue("tap_perpkt_dump", "1 = dump t,sender,fired per packet (un-latched) to tap_perpkt_dump<tag>.csv for fair per-window m1_local re-score vs Proposed.", g_tap_perpkt_dump);

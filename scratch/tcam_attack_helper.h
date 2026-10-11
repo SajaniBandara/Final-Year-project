@@ -1,3 +1,4 @@
+#include <set>
 #ifndef TCAM_ATTACK_HELPER_H
 #define TCAM_ATTACK_HELPER_H
 
@@ -13,6 +14,7 @@ extern int      active_attack_variant;
 extern uint32_t N_RSUs;
 extern uint32_t N_Vehicles;
 extern int      num_attackers;
+static std::set<uint32_t> g_s4_true_attackers;   // ground truth for the attribution audit (--ev_diag): sources that injected malicious installs
 extern double   attack_rate_pps;
 extern double   cp_attack_intensity;   // % of RSUs targeted per CP tick (0-100)
                                         // NOTE: NOT the "attack percentage" used in the
@@ -837,6 +839,7 @@ inline void tcam_install_malicious(uint32_t node_id, uint32_t target_rsu_node_id
         // phase S4 must detect.
         g_packetin_count[target_rsu_node_id]++;
         g_packetin_by_source[target_rsu_node_id][node_id]++;   // Issue 6 fix: per-source attribution
+        g_s4_true_attackers.insert(node_id);
         std::cout << "[TCAM REJECT] TABLE_FULL node=" << target_rsu_node_id
                   << " fake_fid=" << fake_fid
                   << " count=" << g_tcam_rule_count[target_rsu_node_id]
@@ -904,6 +907,7 @@ inline void tcam_install_malicious(uint32_t node_id, uint32_t target_rsu_node_id
     g_tcam_rule_count[target_rsu_node_id]++;
     g_packetin_count[target_rsu_node_id]++;  // attacker's unique-5-tuple packet missed -> PACKET_IN (eq:sig_s4 λ_PI)
     g_packetin_by_source[target_rsu_node_id][node_id]++;   // Issue 6 fix: per-source attribution
+    g_s4_true_attackers.insert(node_id);
 
     // A malicious FlowMod IS a FlowMod install, so it must count in λ_FM / λ_obs
     // (eq:sig_s3: λ_FM = FlowMod rate from the controller = legit + malicious).
