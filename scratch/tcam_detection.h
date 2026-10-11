@@ -49,6 +49,7 @@ inline uint32_t s4_attribute_attacker(uint32_t rsu_node_id)
         uint32_t prev  = prev_by_src.count(src) ? prev_by_src[src] : 0;
         int      delta = (cur >= prev) ? (int)(cur - prev) : 0;
         if (delta > top_any) top_any = delta;                      // the quantity whose benign p99 sets the bar (blocked or not)
+        if (g_ev_diag && delta >= 2) { std::ostringstream _d; _d << src << ":" << delta << ":" << (g_s4_true_attackers.count(src) ? 1 : 0); ev_misc(rsu_node_id, "S4SRC", _d.str()); }
         if (src < (uint32_t)total_size && quarantine_blocks(src)) continue;   // never a vehicle that is already blocked
         if (delta > best_delta) { best_delta = delta; best_v = src; }
     }

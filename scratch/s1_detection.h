@@ -766,6 +766,12 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
         // latch above — the same asymmetry, for the same reason, as
         // g_disable_s3_s4 in tcam_detection.h.
         const int S1_HOME_VARIANT = 0;   // Attack 1, per main.tex Signature S1
+        if (g_ev_diag && !suppress_detection && sender_node_id < (uint32_t)total_size)
+        {   // attribution audit: who was accused, where it was seen, the measured delay against the threshold, and whether the accused really is an attacker
+            std::ostringstream _d; _d << current_hop << ":" << std::fixed << std::setprecision(1) << effective_delay_s * 1000.0 << ":" << threshold * 1000.0 << ":"
+                                      << (is_malicious_node[0][sender_node_id] ? 1 : 0) << ":" << vehicle_id;
+            ev_misc(sender_node_id, "S1D", _d.str());
+        }
         if (!g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size)
             ev_alarm_attributed(sender_node_id, DSRC_RULE_S1, 1);   // raw decision, before the first-detection latch below
         if (!g_disable_s1_s2 && !suppress_detection &&

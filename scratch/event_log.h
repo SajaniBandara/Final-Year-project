@@ -51,6 +51,7 @@ static std::map<uint32_t, std::vector<std::array<std::string,3>>> g_ev_misc;   /
 // and TAP's largest |v - PPAT| (s) seen on packets from that RSU (or a vehicle it covers). They let U_thresh, SFTO's theta and
 // TAP's margin be swept OFFLINE from one benign and one attack run.
 static bool g_ev_log_util = false;
+static bool g_ev_diag = false;   // --ev_diag=1: per-alarm / per-source diagnostic rows (S1D, S4SRC) for the attribution audit (large; off in reported runs)
 struct EvUV { double util = -1.0, sfto = -2.0, tapdev = -1.0, top = -1.0; };
 static std::map<std::pair<uint32_t,int32_t>, EvUV> g_ev_uv;
 static bool g_ev_trust_qua = true;   // false in TAP / FADE-only runs: MOBIGUARD trust machinery is not the baseline's mitigation
