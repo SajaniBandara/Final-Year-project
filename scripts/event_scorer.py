@@ -92,6 +92,7 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
         # detection-only run the quarantine is only a trust state and the node keeps attacking, so it stays latched to the end of the run;
         # in a closed-loop run quarantine ends the attack, so it is latched until quarantine. Seeds 2,3 A5-A8: pooled M1 0.51 vs 0.42 per-action.
         hf_label = "latched_to_end" if str(ev.get("cfg", {}).get("enforcement", "0")) == "0" else "latched"
+    contained_cut = str(ev.get("cfg", {}).get("enforcement", "0")) == "1"
     nodes = range(n_veh, n_veh + n_rsu)
     rows = []
     per = [dict(c=c, scored=0, TP=0, FP=0, FN=0, TN=0) for c in range(T)]
@@ -113,6 +114,9 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
         for (c, w, mask) in ev["alm"].get(n, []):
             if alarm_mask is not None and not (mask & alarm_mask):
                 continue          # score only the chosen detector(s), e.g. SFTO alone
+            if contained_cut and n in ev["qua"] and c > ev["qua"][n] and (mask & ~BASELINE_BITS & 0xFFFFFFFF) and not (mask & BASELINE_BITS):
+                continue          # contained nodes are no longer accused: MOBIGUARD alarms after the node's quarantine cycle are not scored
+                                  # (the simulator applies the same rule from 37e3589 on; this makes older closed-loop runs consistent)
             win = range(max(0, c - w + 1), c + 1)
             if any(x in acts for x in win):
                 covered.update(win)

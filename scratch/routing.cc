@@ -115608,7 +115608,11 @@ inline void ev_alarm_attributed(uint32_t raw_node, uint32_t src_bit, int window_
 {
 	uint32_t sn = (raw_node < N_Vehicles) ? hf_gt_attribution_node(raw_node) : raw_node;
 	ev_fire(src_bit);
-	if (sn != UINT32_MAX && sn >= N_Vehicles && sn < N_Vehicles + N_RSUs) ev_alarm(sn, src_bit, window_cycles);
+	// Contained nodes are no longer accused (supervisor 2026-10-10, audit c): once a node (or the RSU a vehicle is attributed to) is quarantined with
+	// enforcement on, MOBIGUARD's own detectors raise no further alarm against it. The raw firing above is still counted. Baselines (TAP, SFTO,
+	// FADE) keep their own accounting. No effect in detection-only runs (quarantine_blocks is false there).
+	const bool contained = (src_bit < EV_SRC_TAP) && (quarantine_blocks(raw_node) || (sn != UINT32_MAX && quarantine_blocks(sn)));
+	if (!contained && sn != UINT32_MAX && sn >= N_Vehicles && sn < N_Vehicles + N_RSUs) ev_alarm(sn, src_bit, window_cycles);
 }
 
 inline bool node_flagged_any(uint32_t n)
