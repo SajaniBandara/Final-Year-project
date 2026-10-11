@@ -25,7 +25,7 @@ def cmd(j):
     if j["attack"] != 0: c.append(f"--attack_number={j['attack']}")
     if j.get("trace"): c.append(f"--mobility_trace_file={MOB / j['trace']}")
     if j["arm"] == "tap": c += ["--enable_tap=1", "--enable_lrad_obu=0", "--enable_lrad_rsu=0"]
-    elif j["arm"] == "efade": c += ["--enable_lrad_obu=0", "--enable_lrad_rsu=0"]
+    elif j["arm"] in ("efade", "nodef"): c += ["--enable_lrad_obu=0", "--enable_lrad_rsu=0"]     # nodef: Hydra, no defence engine at all
     else: c += LSTM_FLAGS
     if j["mode"] == "cl": c.append("--enable_quarantine_enforcement=1")
     if j.get("ablates_crypto"): c.append("--disable_crypto=1")

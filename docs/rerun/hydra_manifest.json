@@ -1,0 +1,3200 @@
+[
+ {
+  "tag": "hy_neither_benign",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A0_p0",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A1_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A1_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A1_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A1_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A1_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A1_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A1_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A1_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A1_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A1_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A2_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A2_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A2_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A2_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A2_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A2_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A2_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A2_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A2_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A2_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A3_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A3_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A3_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A3_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A3_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A3_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A3_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A3_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A3_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A3_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A4_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A4_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A4_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A4_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A4_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A4_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A4_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A4_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A4_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A4_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A5_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A5_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A5_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A5_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A5_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A5_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A5_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A5_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A5_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A5_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A6_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A6_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A6_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A6_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A6_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A6_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A6_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A6_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A6_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A6_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A7_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A7_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A7_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A7_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A7_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A7_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A7_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A7_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A7_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A7_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A8_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A8_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A8_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A8_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A8_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A8_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A8_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A8_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_neither_A8_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "neither_A8_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "neither"
+ },
+ {
+  "tag": "hy_mobility_benign",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A0_p0",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A1_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A1_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A1_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A1_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A1_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A1_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A1_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A1_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A1_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A1_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A2_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A2_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A2_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A2_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A2_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A2_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A2_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A2_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A2_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A2_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A3_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A3_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A3_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A3_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A3_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A3_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A3_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A3_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A3_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A3_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A4_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A4_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A4_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A4_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A4_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A4_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A4_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A4_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A4_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A4_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A5_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A5_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A5_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A5_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A5_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A5_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A5_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A5_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A5_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A5_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A6_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A6_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A6_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A6_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A6_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A6_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A6_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A6_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A6_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A6_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A7_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A7_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A7_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A7_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A7_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A7_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A7_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A7_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A7_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A7_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A8_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A8_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A8_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A8_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A8_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A8_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A8_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A8_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_mobility_A8_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "mobility_A8_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=0",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0"
+  ],
+  "hydra_cfg": "mobility"
+ },
+ {
+  "tag": "hy_compromise_benign",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A0_p0",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A1_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A1_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A1_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A1_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A1_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A1_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A1_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A1_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A1_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A1_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A2_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A2_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A2_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A2_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A2_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A2_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A2_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A2_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A2_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A2_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A3_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A3_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A3_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A3_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A3_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A3_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A3_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A3_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A3_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A3_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A4_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A4_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A4_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A4_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A4_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A4_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A4_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A4_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A4_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A4_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A5_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A5_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A5_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A5_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A5_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A5_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A5_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A5_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A5_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A5_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A6_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A6_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A6_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A6_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A6_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A6_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A6_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A6_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A6_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A6_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A7_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A7_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A7_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A7_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A7_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A7_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A7_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A7_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A7_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A7_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A8_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A8_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A8_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A8_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A8_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A8_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A8_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A8_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_compromise_A8_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "compromise_A8_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "speed": 10,
+  "trace": "mobility_manhattan_v10.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=10",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "compromise"
+ },
+ {
+  "tag": "hy_both_benign",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A0_p0",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A1_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A1_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A1_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A1_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A1_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A1_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A1_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A1_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A1_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A1_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 1,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A2_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A2_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A2_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A2_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A2_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A2_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A2_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A2_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A2_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A2_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 2,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A3_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A3_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A3_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A3_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A3_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A3_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A3_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A3_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A3_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A3_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 3,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A4_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A4_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A4_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A4_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A4_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A4_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A4_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A4_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A4_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A4_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 4,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A5_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A5_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A5_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A5_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A5_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A5_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A5_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A5_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A5_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A5_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 5,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A6_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A6_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A6_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A6_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A6_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A6_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A6_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A6_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A6_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A6_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 6,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A7_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A7_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A7_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A7_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A7_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A7_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A7_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A7_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A7_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A7_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 7,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A8_p20",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A8_p20",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 20,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A8_p40",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A8_p40",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 40,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A8_p60",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A8_p60",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 60,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A8_p80",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A8_p80",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 80,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ },
+ {
+  "tag": "hy_both_A8_p100",
+  "paper": "Hydra",
+  "exp": "hy",
+  "cfg": "both_A8_p100",
+  "arm": "nodef",
+  "mode": "do",
+  "attack": 8,
+  "pct": 100,
+  "speed": 140,
+  "trace": "mobility_manhattan_v140.tcl",
+  "extra": [
+   "--hydra_dwell=1",
+   "--hydra_compromise=1",
+   "--hydra_speed_kmh=140",
+   "--enable_quarantine=0",
+   "--ab_compromise_model=1"
+  ],
+  "hydra_cfg": "both"
+ }
+]
