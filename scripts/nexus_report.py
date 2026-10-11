@@ -45,7 +45,11 @@ def table(exp, cfgs, label, methods, n_of=lambda c: 200):
     return rows
 def write(name, rows):
     with open(REPO / "docs" / name, "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        keys = []
+        for r in rows:
+            for k in r:
+                if k not in keys: keys.append(k)
+        w = csv.DictWriter(f, fieldnames=keys); w.writeheader(); w.writerows(rows)
     print(name, len(rows), "rows")
 def main():
     M = ["full", "light", "tap", "sfto", "efade"]
