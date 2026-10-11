@@ -15,13 +15,13 @@ DEF_P, DEF_I = 40, 1.0
 SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 %; Exp 3 and Exp 5 stay at 40 %
 # Exp 4 (full AOEI, selectivity ratio AND copy destination divergence): the spec gives four anchors (AOEI, targeting ratio, d_div/d_max) =
 # (0.25, 0.10, 0.8), (0.50, 0.25, 0.5), (0.75, 0.75, 0.2), (1.0, 1.0, 0) and asks for six equally spaced AOEI values interpolated across them.
-# Piecewise-linear between anchors; below the first anchor the first segment is extended and clamped to ratio >= 0.05, d_div <= 1.
+# Piecewise-linear between anchors; below the first anchor the first segment is extended and clamped to ratio >= 0.10 (the lowest targeting level in the specification; 0.05 selected zero flows and produced no attack), d_div <= 1.
 ANCH = [(0.25, 0.10, 0.8), (0.50, 0.25, 0.5), (0.75, 0.75, 0.2), (1.0, 1.0, 0.0)]
 def aoei_point(a):
     if a < ANCH[0][0]: seg = ANCH[:2]
     else: seg = next(ANCH[i:i + 2] for i in range(3) if ANCH[i][0] <= a <= ANCH[i + 1][0])
     (a0, r0, d0), (a1, r1, d1) = seg; t = (a - a0) / (a1 - a0)
-    return round(min(1.0, max(0.05, r0 + t * (r1 - r0))), 3), round(min(1.0, max(0.0, d0 + t * (d1 - d0))), 3)
+    return round(min(1.0, max(0.10, r0 + t * (r1 - r0))), 3), round(min(1.0, max(0.0, d0 + t * (d1 - d0))), 3)
 AOEI6 = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]
 WIT = ["--witness_f=1", "--witness_window=10"]
 
@@ -94,7 +94,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("--count", action="store_true"); ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--run", action="store_true"); ap.add_argument("--commit", default=None); ap.add_argument("--workers", type=int, default=12); a = ap.parse_args(); L = jobs()
     tags = [j["tag"] for j in L]; assert len(tags) == len(set(tags)), "duplicate tags"
-    rl.save_manifest(L, Path(__file__).resolve().parent.parent / "docs" / "rerun" / "vanguard_manifest.json")
+    rl.save_manifest(L, Path(__file__).resolve().parent.parent / "docs" / "vanguard_hf" / "vanguard_manifest.json")
     if a.count:
         from collections import Counter
         print("VANGUARD-HF jobs:", len(L), dict(Counter(j["exp"] for j in L)), dict(Counter(j["mode"] for j in L)), dict(Counter(j["arm"] for j in L))); return

@@ -4,7 +4,7 @@ score_vanguard_exp23.py — VANGUARD-HF Exp 2 (speed) & Exp 3 (scale). VANGUARD
 detection MCC/FPR via m1_local per tag (variants A5-A8); FADE baseline MCC via
 its avg_MCC column; M3 = unauthorized copy rate (avg_UCR) and end-to-end latency
 from the MOBIGUARD CSV. Exp 2 additionally reports active (S5,S6) vs passive
-(S7,S8) macros. Writes docs/vanguard_exp23/exp{2,3}_scores.csv.
+(S7,S8) macros. Writes docs/vanguard_hf/legacy_60s_exp23/exp{2,3}_scores.csv.
 """
 import csv, re, subprocess, sys
 from pathlib import Path
@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 NS3 = Path.home() / "ns3_g13/ns-allinone-3.35/ns-3.35"
 RES = NS3 / "results_routing"
-OUT = REPO / "docs/vanguard_exp23"
+OUT = REPO / "docs/vanguard_hf/legacy_60s_exp23"
 M1 = REPO / "scripts/m1_local.py"
 SPEEDS = [10, 60, 100, 140]
 SCALES = [100, 150, 200]

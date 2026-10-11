@@ -1,6 +1,6 @@
 # Audit page: VANGUARD-HF (paper says / code does / same or different)
 
-Written for: the supervisor. Tags 9953b68, 39f3057, 49ada58, 37e3589; 181 s, seed 1; tables `docs/rerun/vanguard_report.md`.
+Written for: the supervisor. Tags 9953b68, 39f3057, 49ada58, 37e3589; 181 s, seed 1; tables in this folder (`vanguard_report.md`, `vanguard_exp*.csv`, `vanguard_ablations.csv`).
 
 | # | Item | Paper says | Code does | Verdict | Action and evidence |
 |---|---|---|---|---|---|

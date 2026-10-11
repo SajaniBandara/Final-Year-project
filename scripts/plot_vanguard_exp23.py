@@ -6,7 +6,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-D = Path(__file__).resolve().parent.parent / "docs/vanguard_exp23"
+D = Path(__file__).resolve().parent.parent / "docs/vanguard_hf/legacy_60s_exp23"
 
 
 def load(path, key):

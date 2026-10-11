@@ -25,7 +25,7 @@ def summarise(m, n_veh):
 
 def main():
     paper, commit = sys.argv[1], sys.argv[2]
-    ddir = REPO / "docs" / (paper if paper in ("hydra", "nexus") else "rerun")      # Hydra and NEXUS keep their files in their own folders
+    ddir = REPO / "docs" / ({"hydra": "hydra", "nexus": "nexus", "vanguard": "vanguard_hf"}.get(paper, "rerun"))      # Hydra and NEXUS keep their files in their own folders
     man = json.loads((ddir / f"{paper}_manifest.json").read_text())
     expl = {}
     ef = ddir / f"{paper}_explanations.json"
