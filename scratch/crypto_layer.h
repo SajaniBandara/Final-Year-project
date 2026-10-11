@@ -127,8 +127,8 @@ double   CONST_VERIFY_US       = 40.65;    // one ML-DSA-87 verification [us]. A
                                            // and used unchanged on every machine. M6 second column = hops verified x (VERIFY + STARK).
 double   T_SYNC_INTERVAL    = 1.0;
 uint32_t BATCH_SIZE         = 15;
-double   WITNESS_WINDOW     = 11.0;  // sensitivity-optimum 2026-09-14: 60s A7 avg_MCC 0.722->0.765 (was 10.0; 30s gave 9)
-uint32_t WITNESS_F          = 2;    // sensitivity-optimum 2026-09-14: 60s A7 avg_MCC 0.722->0.773, FPR 2.85%->0.73% (was 1)
+double   WITNESS_WINDOW     = 10.0;  // 2026-10-11: paper value (both papers: W = 10 s); the 2026-09-14 sensitivity optimum was 11.0  // sensitivity-optimum 2026-09-14: 60s A7 avg_MCC 0.722->0.765 (was 10.0; 30s gave 9)
+uint32_t WITNESS_F          = 1;    // 2026-10-11: paper value (both papers: f = 1, quorum 3); the 2026-09-14 sensitivity optimum was 2    // sensitivity-optimum 2026-09-14: 60s A7 avg_MCC 0.722->0.773, FPR 2.85%->0.73% (was 1)
 double   g_tcam_util_thresh = 0.37;   // FROZEN 2026-10-09: paper rule (best MCC at FPR <= 1 %) on validation seeds 2,3, benign + A3 + A4: 0.37 (MCC 0.873, FPR 0.85 %); the old 0.20 gave FPR 3.3 %
 // (previous value 0.20:  // sensitivity-optimum 2026-09-14 (was 0.216667; A4 30s avg_MCC best at 0.20) // S4 TCAM occupancy gate U_thresh; CLI --tcam_util_thresh (sensitivity-swept 2026-09-14)
 double   VOL_RATE_THRESH    = 5.0;
