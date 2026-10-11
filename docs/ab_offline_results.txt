@@ -1,0 +1,14 @@
+AB2 federated vs centralised (pooled MCC A1,A2,A5-A8 + benign; 3 seeds)
+  federated (BRFA-v2)    val 0.374 +- 0.010  test 0.374 +- 0.011  DR 0.210 +- 0.010 FPR 0.008 +- 0.000  raw rows leaving RSUs 0
+  centralised            val 0.360 +- 0.012  test 0.370 +- 0.021  DR 0.200 +- 0.011 FPR 0.008 +- 0.000  raw rows leaving RSUs 4800
+AB3 zeroed proof column (pooled MCC; per-variant MCC val)
+  full (11 features)       pooled val 0.374 +- 0.010 | A1 0.37 A2 0.51 A3 0.92 A4 0.69 A5 0.14 A6 0.44 A7 0.16 A8 0.30
+  pi_delay zeroed (col 3)  pooled val 0.377 +- 0.014 | A1 0.36 A2 0.51 A3 0.91 A4 0.69 A5 0.15 A6 0.44 A7 0.16 A8 0.30
+  pi_hop zeroed (col 4)    pooled val 0.371 +- 0.007 | A1 0.37 A2 0.53 A3 0.91 A4 0.70 A5 0.12 A6 0.42 A7 0.13 A8 0.29
+AB5 poisoned fraction (50x-scaled submissions), pooled val MCC and Delta_poison = MCC(0) - MCC(rho)
+  rho 0.00: brfa 0.374+-0.010 (delta +0.000) | fedavg 0.382+-0.009 (delta +0.000)
+  rho 0.05: brfa 0.370+-0.006 (delta +0.004) | fedavg -0.027+-0.106 (delta +0.410)
+  rho 0.10: brfa 0.373+-0.015 (delta +0.001)
+  rho 0.15: brfa 0.346+-0.008 (delta +0.028)
+  rho 0.20: brfa 0.351+-0.014 (delta +0.023)
+  rho 0.25: brfa 0.329+-0.008 (delta +0.045)
