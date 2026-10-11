@@ -152,69 +152,6 @@
   "seed": 2
  },
  {
-  "tag": "ph_g3_A4_p20_s2_full_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s2",
-  "arm": "full",
-  "mode": "do",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1",
-   "--enable_sfto=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p20_s2_full_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s2",
-  "arm": "full",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p20_s2_ab1_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s2",
-  "arm": "ab1",
-  "mode": "do",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p20_s2_ab1_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s2",
-  "arm": "ab1",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 2
- },
- {
   "tag": "vg_g3_A6_p20_s2_full_do",
   "paper": "VANGUARD-HF",
   "exp": "g3",
@@ -587,69 +524,6 @@
   "pct": 40,
   "extra": [
    "--ev_diag=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p40_s2_full_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s2",
-  "arm": "full",
-  "mode": "do",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1",
-   "--enable_sfto=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p40_s2_full_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s2",
-  "arm": "full",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p40_s2_ab1_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s2",
-  "arm": "ab1",
-  "mode": "do",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 2
- },
- {
-  "tag": "ph_g3_A4_p40_s2_ab1_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s2",
-  "arm": "ab1",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
   ],
   "seed": 2
  },
@@ -1030,69 +904,6 @@
   "seed": 3
  },
  {
-  "tag": "ph_g3_A4_p20_s3_full_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s3",
-  "arm": "full",
-  "mode": "do",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1",
-   "--enable_sfto=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p20_s3_full_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s3",
-  "arm": "full",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p20_s3_ab1_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s3",
-  "arm": "ab1",
-  "mode": "do",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p20_s3_ab1_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p20_s3",
-  "arm": "ab1",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 20,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 3
- },
- {
   "tag": "vg_g3_A6_p20_s3_full_do",
   "paper": "VANGUARD-HF",
   "exp": "g3",
@@ -1465,69 +1276,6 @@
   "pct": 40,
   "extra": [
    "--ev_diag=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p40_s3_full_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s3",
-  "arm": "full",
-  "mode": "do",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1",
-   "--enable_sfto=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p40_s3_full_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s3",
-  "arm": "full",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p40_s3_ab1_do",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s3",
-  "arm": "ab1",
-  "mode": "do",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
-  ],
-  "seed": 3
- },
- {
-  "tag": "ph_g3_A4_p40_s3_ab1_cl",
-  "paper": "PHANTOM",
-  "exp": "g3",
-  "cfg": "A4_p40_s3",
-  "arm": "ab1",
-  "mode": "cl",
-  "attack": 4,
-  "pct": 40,
-  "extra": [
-   "--enable_lrad_obu=0",
-   "--ev_diag=1",
-   "--ab_compromise_model=1"
   ],
   "seed": 3
  },
