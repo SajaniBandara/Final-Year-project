@@ -32,6 +32,8 @@
 // =========================================================================
 
 #include <map>
+#include <set>
+#include <sstream>
 #include <vector>
 #include <cstring>  // memcmp, memcpy
 #include "ns3/simulator.h"
@@ -646,6 +648,17 @@ inline LRADRSUFlags lrad_rsu(
         if (have_crypto && !g_disable_btmm_trust && !lstm_only_soft && _btmm_is_verifier)
             btmm(prev_sender, it->second.sig_valid && batch_ok_for_sender(prev_sender),
                  it->second.stark_hop_ok, !flags.flag_S2f);
+        // Explicit D_RSU penalty on the ACCUSED (supervisor 2026-10-12): an escalated packet's hop proof was verified by the vehicle that
+        // reported it, not by this RSU, so the BTMM site above (intended-verifier gate) does not charge it. When the RSU's own decision
+        // (S2f, S5..S8, LSTM head) confirms an accusation, the penalty goes to prev_sender == the accused, once per confirming packet.
+        if (obu_orig_prev_sender != UINT32_MAX && !lstm_only_soft && !g_disable_btmm_trust &&
+            (flags.flag_S2f || flags.flag_S5 || flags.flag_S6 || flags.flag_S7 || flags.flag_S8) && !flags.flag_S5 /* S5 has its own explicit penalty below */)
+        {
+            g_current_trust_source = DSRC_BTMM_PACKET;
+            g_trust_cause_mask = flags.flag_S2f ? (uint32_t)TC_DELAY : (uint32_t)TC_HOP;
+            trust_update_negative(prev_sender);
+            g_current_trust_source = DSRC_NONE;
+        }
         if (flags.flag_S2f) bc_write_detection_event(rsu, prev_sender, 2, t_now);
         if (flags.flag_S5) {
             bc_write_detection_event(rsu, prev_sender, 5, t_now);
@@ -743,9 +756,36 @@ inline void process_escalation_at_rsu(uint32_t rsu_id)
 {
     auto& queue = g_escalation_queue[rsu_id];
     for (auto& ev : queue) {
-        lrad_rsu(rsu_id, ev.vehicle_id, ev.pkt_id, ev.flow_id,
+        // RSU.Confirm accuses the node that SENT the flagged packet (ev.orig_prev_sender), never the vehicle that reported it
+        // (supervisor 2026-10-12: "the blame lands on the node that saw the packet, not on the node that did it"). The reporter is
+        // still the key that releases its own HOLD_FORWARD below.
+        const uint32_t _accused = (ev.orig_prev_sender != UINT32_MAX) ? ev.orig_prev_sender : ev.vehicle_id;
+        lrad_rsu(rsu_id, _accused, ev.pkt_id, ev.flow_id,
                  ev.obu_flags, ns3::Simulator::Now().GetSeconds(),
                  ev.orig_prev_sender);
+        // S1 confirmation: the alarm is scored against the accused sender once g_s1_confirm_k DISTINCT reporters accuse it in one cycle.
+        if (g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
+            ev.orig_prev_sender != UINT32_MAX && ev.orig_prev_sender < (uint32_t)total_size)
+        {
+            static int64_t s_cyc = -1;
+            static std::map<uint32_t, std::set<uint32_t> > s_rep;   // accused -> distinct reporters this cycle
+            static std::set<uint32_t> s_done;                        // accused already alarmed this cycle
+            const int64_t cyc = (int64_t)ev_cycle();
+            if (cyc != s_cyc) { s_cyc = cyc; s_rep.clear(); s_done.clear(); }
+            auto& R = s_rep[ev.orig_prev_sender];
+            R.insert(ev.vehicle_id);
+            if ((int)R.size() >= g_s1_confirm_k && !s_done.count(ev.orig_prev_sender))
+            {
+                s_done.insert(ev.orig_prev_sender);
+                ev_alarm_attributed(ev.orig_prev_sender, DSRC_RULE_S1, 1);
+                if (g_ev_diag) {
+                    std::ostringstream _d;
+                    _d << rsu_id << ":" << R.size() << ":" << (is_malicious_node[0][ev.orig_prev_sender] ? 1 : 0)
+                       << ":" << (cp_poisoned_flowmod_delay[ev.orig_prev_sender] > 0.0 ? 1 : 0);
+                    ev_misc(ev.orig_prev_sender, "S1C", _d.str());
+                }
+            }
+        }
         // RSU.Confirm(v,r) — full-mode analysis for this escalation is complete,
         // so eq:local_quarantine's hold on the vehicle is released. This is the
         // release arm of "until RSU.Confirm(v,r) ∨ t > t_detect + T_hold"; the

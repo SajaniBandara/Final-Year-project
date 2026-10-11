@@ -289,7 +289,7 @@ bool enable_quarantine_enforcement = false; // --enable_quarantine_enforcement
 // without anyone choosing to. Off reproduces every run to date; --enable_local_
 // quarantine=1 gives the spec-faithful arm, and the pair is exactly the
 // with/without comparison the thesis needs to justify the mechanism.
-bool   enable_local_quarantine     = false;
+bool   enable_local_quarantine     = true;
 // T_hold is NOT given a numeric value anywhere in main.tex — the symbol table
 // (main.tex:1274) defines it only as "maximum duration for OBU local forwarding
 // suspension pending RSU confirmation" (see also main.tex:2371, 2377).
@@ -418,7 +418,7 @@ uint64_t g_m10_raw_ts_exposed    = 0; // AB4: raw (t_recv,t_fwd) pairs revealed 
 uint32_t g_ab10_invalid_proofs   = 0; // proofs that fail honest verification (anywhere)
 uint32_t g_ab10_forged_accepted  = 0; // of those, accepted because of controller-issued false keys
 uint32_t g_ufcr_legitimized      = 0; // unauthorized FlowMods retroactively legitimised (AB12)
-inline bool ab_cap_active() { return attack_percentage >= 33; }
+inline bool ab_cap_active() { return attack_percentage > 0; }   // supervisor 2026-10-12: the 33% gate is removed, the ladder acts wherever a controller is compromised
 inline bool ab9_isolation_blocked() { return ab9_no_isolation && ab_cap_active(); }
 inline uint32_t hf_gt_attribution_node(uint32_t node);
 // True when proofs verified at `verifier` (RSU, or the RSU covering a vehicle) are verified
@@ -641,7 +641,7 @@ static bool g_batch_passed = true;
 // behaviour (every sender verified while the global flag is false is penalised).
 static bool g_batch_fallback = true;
 static bool g_hf_ctrl_penalty_per_copy = false;   // see routing.cc (active-HF eavesdropper path)
-static bool g_btmm_intended_only = false;   // see lrad.h (BTMM site inside D_RSU)
+static bool g_btmm_intended_only = true;   // see lrad.h (BTMM site inside D_RSU)
 // AB4 (VANGUARD-HF) substitute, supervisor spec: "replace b_hop with a direct routing policy table lookup at the RSU ... the same binary signal is
 // produced and fed into flag_S5-S8 and the LSTM feature; no privacy preservation (the RSU learns the next-hop identity directly)". The legacy
 // --enable_stark_hop=0 removed the signal (vacuous pass), which measures a different thing. This switch keeps the signal and drops proof cost.

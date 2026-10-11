@@ -122350,6 +122350,7 @@ void send_hidden_copy(uint32_t flow_id, uint32_t packet_id, uint32_t from_node,
     hidden_tag.SetflowId(flow_id);
     hidden_tag.SetpacketId(packet_id);
     hidden_tag.Setprevious_senderId(from_node);
+    g_hf_copy_emitter[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = from_node;
     hidden_tag.Setintended_recipient(spy_node_id);   // S5 addressing fix: copy is addressed to the spy
     hidden_tag.Setprevious_timestamp(MicroSeconds(Now().GetMicroSeconds()));
     hidden_tag.Setoriginal_timestamp(original_timestamp);
@@ -122880,6 +122881,9 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 						// correctly suppress the alert rather than attribute it to
 						// a covering node that doesn't exist at this instant, same
 						// as the hf_send_gt sites do.
+						{   auto _ce = g_hf_copy_emitter.find(((uint64_t)fid << 32) | (uint64_t)packet_ID);
+						    if (_ce != g_hf_copy_emitter.end()) _w_prev = _ce->second;   // credit the node that emitted the copy, not the node that forwarded what this witness saw
+						}
 						uint32_t _da_target = hf_gt_attribution_node(_w_prev);
 						// DIAGNOSTIC (2026-08-06, extended 2026-08-25 with da_target):
 						// characterise eq:dup_alert_cond's false positives before
@@ -124856,6 +124860,7 @@ void send_hidden_duplicate(uint32_t malicious_rsu_index,
     dup_tag.SetpacketId(packet_id);
     dup_tag.SetchannelId(channel);
     dup_tag.Setprevious_senderId(malicious_rsu_index);
+    g_hf_copy_emitter[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = malicious_rsu_index;
     dup_tag.Setintended_recipient(eavesdropper_index); // S5 addressing fix: duplicate is addressed to d'
     dup_tag.Setprevious_timestamp(MicroSeconds(Now().GetMicroSeconds()));
     dup_tag.Setoriginal_timestamp(original_timestamp);
@@ -142935,7 +142940,8 @@ int main(int argc, char *argv[])
     cmd.AddValue("cls_theta_file", "per-RSU classification-head thresholds JSON (recalibrated on another trace's benign validation runs); empty = Los Angeles file", g_cls_theta_file);
     cmd.AddValue("nolstm_mode", "NEXUS N3 No-LSTM: per-feature global benign 99th-percentile detector replaces the LSTM (needs --feature_p99_file)", g_nolstm_mode);
     cmd.AddValue("feature_p99_file", "JSON {\"p99\": [11 numbers]} for --nolstm_mode", g_feat_p99_file);
-    cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
+    cmd.AddValue("s1_confirm_k", "S1 alarm scored after RSU.Confirm: distinct reporting vehicles per cycle accusing the same sender (1 = legacy, OBU decision scored directly)", g_s1_confirm_k);
+	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);
     cmd.AddValue("tap_perpkt_dump", "1 = dump t,sender,fired per packet (un-latched) to tap_perpkt_dump<tag>.csv for fair per-window m1_local re-score vs Proposed.", g_tap_perpkt_dump);

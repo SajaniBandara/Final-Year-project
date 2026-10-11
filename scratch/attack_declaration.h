@@ -278,12 +278,12 @@ inline void declare_attackers()
         }
     }
 
-    else if (ab_compromise_model && attack_percentage >= 33 && active_attack_variant != 2
+    else if (ab_compromise_model && attack_percentage > 0 && active_attack_variant != 2
              && N_Controllers > 1)
     {
-        // Same step ladder as Attack 1 (p>=33 -> 2, p>=66 -> 3, p==100 -> all), always leaving
+        // Same step ladder as Attack 1 (p<33 -> 1, p>=33 -> 2, p>=66 -> 3, p==100 -> all), always leaving
         // one controller honest below 100%. Variant 2 (Attack 3) builds its own ladder in routing.cc.
-        uint32_t step = (attack_percentage < 66) ? 2u : 3u;
+        uint32_t step = (attack_percentage < 33) ? 1u : (attack_percentage < 66) ? 2u : 3u;   // the paper's ladder: 1, 2, 3, 4 controllers at <33, 33, 66, 100
         uint32_t max_compromisable = (attack_percentage == 100) ? N_Controllers : N_Controllers - 1;
         uint32_t n_comp = (step * max_compromisable) / 3;
         if (n_comp > max_compromisable) n_comp = max_compromisable;

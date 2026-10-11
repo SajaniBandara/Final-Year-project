@@ -774,7 +774,7 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
                                       << (long)std::floor(Simulator::Now().GetSeconds() - effective_delay_s);
             ev_misc(sender_node_id, "S1D", _d.str());
         }
-        if (!g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size)
+        if (!g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size && g_s1_confirm_k <= 1)
             ev_alarm_attributed(sender_node_id, DSRC_RULE_S1, 1);   // raw decision, before the first-detection latch below
         if (!g_disable_s1_s2 && !suppress_detection &&
             sender_node_id < (uint32_t)total_size &&

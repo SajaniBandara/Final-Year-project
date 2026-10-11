@@ -51,6 +51,12 @@ static std::map<uint32_t, std::vector<std::array<std::string,3>>> g_ev_misc;   /
 // and TAP's largest |v - PPAT| (s) seen on packets from that RSU (or a vehicle it covers). They let U_thresh, SFTO's theta and
 // TAP's margin be swept OFFLINE from one benign and one attack run.
 static bool g_ev_log_util = false;
+// RSU.Confirm for S1 (supervisor 2026-10-12): an OBU's S1 decision is only an escalation trigger. The alarm is scored against the ACCUSED sender once
+// this many DISTINCT reporting vehicles accuse it within one routing cycle (f+1 with f=1). 1 = legacy (OBU decision scored directly).
+static int  g_s1_confirm_k = 2;
+// Emitter of each hidden copy (flow<<32|packet) so a duplication alert is credited to the node that SENT the copy, not to whichever node forwarded
+// the packet the witness happened to see second.
+static std::map<uint64_t, uint32_t> g_hf_copy_emitter;
 static bool g_ev_diag = false;   // --ev_diag=1: per-alarm / per-source diagnostic rows (S1D, S4SRC) for the attribution audit (large; off in reported runs)
 struct EvUV { double util = -1.0, sfto = -2.0, tapdev = -1.0, top = -1.0; };
 static std::map<std::pair<uint32_t,int32_t>, EvUV> g_ev_uv;
