@@ -1,11 +1,11 @@
 # Audit page: NEXUS (paper says / code does / same or different)
 
-Written for: the supervisor. Tag af57ce3, Manhattan, 181 s, seed 1; tables `docs/nexus_n1.csv`, `nexus_n2.csv`, `nexus_n3.csv` (produced by `scripts/nexus_report.py` once the 591 runs finish).
+Written for: the supervisor. Tag af57ce3, Manhattan, 181 s, seed 1; tables `nexus_n1.csv`, `nexus_n2.csv`, `nexus_n3.csv` (this folder) (produced by `scripts/nexus_report.py` once the 591 runs finish).
 
 | # | Item | Paper / plan says | Code does | Verdict | Note |
 |---|---|---|---|---|---|
 | 1 | All eight variants "simultaneously active" | one run with all variants | supervisor 2026-10-08: variants simulated separately and pooled (macro MCC over the eight plus per variant); an out-of-scope baseline = zero detection | DIFFERENT by ruling | confirm the ruling still stands, the restated text says simultaneous |
-| 2 | Mobility trace | Manhattan OSM | real OSM, Midtown 2.0 x 2.0 km, 400 nested vehicles, departures 0-44 s | SAME | `MANHATTAN_TRACE_2026-10-11.md` |
+| 2 | Mobility trace | Manhattan OSM | real OSM, Midtown 2.0 x 2.0 km, 400 nested vehicles, departures 0-44 s | SAME | `MANHATTAN_TRACE_2026-10-11.md` (this folder) |
 | 3 | Seeds and duration | 5 seeds, 300 s | one seed, 181 s (supervisor directive 2026-10-08) | DIFFERENT by directive | |
 | 4 | LSTM thresholds on a new city | per-RSU benign validation split | head thresholds recalibrated on benign Manhattan runs seeds 2,3 (`cls_theta_manhattan.json`, median 0.339); model and all other thresholds as frozen on Los Angeles | SAME rule, applied to the new trace | the frozen LA thresholds gave FPR 0.168 |
 | 5 | N3 No-Crypto | HMAC for all nodes; b_delay and b_hop by direct comparison, same pipeline positions | `--nocrypto_mode`: HMAC-SHA3-512 tag over the same digest replaces ML-DSA sign/verify, plus `--ab4_direct_compare`, `--ab4_hop_direct` | SAME | witness-alert signatures stay ML-DSA |

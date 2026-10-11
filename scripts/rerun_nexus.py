@@ -46,7 +46,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("--count", action="store_true"); ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--run", action="store_true"); ap.add_argument("--commit", default=None); ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args(); L = jobs(); assert len({j["tag"] for j in L}) == len(L)
-    rl.save_manifest(L, REPO / "docs" / "rerun" / "nexus_manifest.json")
+    rl.save_manifest(L, REPO / "docs" / "nexus" / "nexus_manifest.json")
     if a.count:
         from collections import Counter
         print("NEXUS jobs:", len(L), dict(Counter(j["exp"] for j in L)), dict(Counter(j["arm"] for j in L))); return

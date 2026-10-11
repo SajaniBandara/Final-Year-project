@@ -25,9 +25,10 @@ def summarise(m, n_veh):
 
 def main():
     paper, commit = sys.argv[1], sys.argv[2]
-    man = json.loads((REPO / "docs" / "rerun" / f"{paper}_manifest.json").read_text())
+    ddir = REPO / "docs" / (paper if paper in ("hydra", "nexus") else "rerun")      # Hydra and NEXUS keep their files in their own folders
+    man = json.loads((ddir / f"{paper}_manifest.json").read_text())
     expl = {}
-    ef = REPO / "docs" / "rerun" / f"{paper}_explanations.json"
+    ef = ddir / f"{paper}_explanations.json"
     if ef.exists(): expl = json.loads(ef.read_text())
     out_lines = [f"# {paper}: end-of-paper report (commit {commit})", ""]
     # ---- (i) assertions
@@ -91,5 +92,5 @@ def main():
         if max(vals) - min(vals) < ci:
             nflat += 1; k = "flat:" + ":".join(key); out_lines.append(f"- {key}: M1 range {max(vals) - min(vals):.4f} < CI {ci:.4f} over {len(pts)} points -- {'**OPEN**' if k not in expl else expl[k]}")
     if not nflat: out_lines.append("- none")
-    txt = "\n".join(out_lines); (REPO / "docs" / "rerun" / f"{paper}_report.md").write_text(txt); print(txt)
+    txt = "\n".join(out_lines); (ddir / f"{paper}_report.md").write_text(txt); print(txt)
 if __name__ == "__main__": main()

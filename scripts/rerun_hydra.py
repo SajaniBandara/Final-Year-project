@@ -28,7 +28,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("--count", action="store_true"); ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--run", action="store_true"); ap.add_argument("--commit", default=None); ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args(); L = jobs(); assert len({j["tag"] for j in L}) == len(L)
-    rl.save_manifest(L, Path(__file__).resolve().parent.parent / "docs" / "rerun" / "hydra_manifest.json")
+    rl.save_manifest(L, Path(__file__).resolve().parent.parent / "docs" / "hydra" / "hydra_manifest.json")
     if a.count: print("Hydra jobs:", len(L)); return
     if a.smoke: rl.run_jobs([j for j in L if j["tag"] == "hy_both_A8_p40"], a.commit, workers=1); return
     if a.run: rl.run_jobs(L, a.commit, workers=a.workers)

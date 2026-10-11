@@ -2,7 +2,7 @@
 """nexus_report.py -- NEXUS pooled tables (each variant is a separate run; macro MCC over the eight plus per variant).
 M1/DR/FPR come from the detection-only runs. A method out of scope for a variant (TAP outside A1/A2, SFTO outside A3/A4, eFADE outside A5-A8) is
 scored with ZERO alarms on the same variant's full-arm event log (so TP+FN is identical) -- supervisor 2026-10-08, "out-of-scope baseline = zero detection".
-Lightweight: its own runs. N3 'Full' is the N1 full arm at the same p.   usage: nexus_report.py -> docs/nexus_n1.csv, nexus_n2.csv, nexus_n3.csv"""
+Lightweight: its own runs. N3 'Full' is the N1 full arm at the same p.   usage: nexus_report.py -> docs/nexus/nexus_n1.csv, nexus_n2.csv, nexus_n3.csv"""
 import csv, glob, json, math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -44,7 +44,7 @@ def table(exp, cfgs, label, methods, n_of=lambda c: 200):
             rows.append(r)
     return rows
 def write(name, rows):
-    with open(REPO / "docs" / name, "w", newline="") as f:
+    with open(REPO / "docs" / "nexus" / name, "w", newline="") as f:
         keys = []
         for r in rows:
             for k in r:

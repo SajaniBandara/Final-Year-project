@@ -1,0 +1,3 @@
+trace,target_kmh,time_scale_k,mean_kmh,mean_moving_kmh,p95_kmh,max_kmh,moving_share
+mobility_manhattan_v10.tcl,10,0.303,8.5,10.8,18.2,36.7,0.782
+mobility_manhattan_v140.tcl,140,4.238,110.5,135.5,210.7,513.4,0.815

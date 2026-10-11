@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """make_manhattan_speeds.py -- Manhattan speed traces for Hydra (low 10 km/h and high 140 km/h mobility arms), supervisor 2026-10-10.
 Method: time scaling of one long base run (see METHOD below); the measured mean moving speed of each trace equals its label.
-Inputs : sumo_sim/manhattan/manhattan.net.xml.  Outputs: ~/ns3_g13/mobility/mobility_manhattan_v<S>.tcl, docs/manhattan_speed_traces.csv"""
+Inputs : sumo_sim/manhattan/manhattan.net.xml.  Outputs: ~/ns3_g13/mobility/mobility_manhattan_v<S>.tcl, docs/hydra/manhattan_speed_traces.csv"""
 import csv, random, subprocess, sys, xml.etree.ElementTree as ET
 from pathlib import Path
 sys.path.insert(0, "/home/sdvn_hidden_attacks/.pyenv/versions/3.10.14/lib/python3.10/site-packages/sumo/tools")
@@ -80,5 +80,5 @@ for tgt in TARGETS:
                      mean_moving_kmh=round(3.6 * sum(mv) / len(mv), 1), p95_kmh=round(3.6 * spd[int(.95 * len(spd))], 1), max_kmh=round(3.6 * spd[-1], 1),
                      moving_share=round(len(mv) / len(spd), 3)))
     print(rows[-1], flush=True)
-with open(REPO / "docs" / "manhattan_speed_traces.csv", "w", newline="") as f:
+with open(REPO / "docs" / "hydra" / "manhattan_speed_traces.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); [w.writerow(r) for r in rows]

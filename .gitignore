@@ -98,3 +98,8 @@ scratch/build_tag.h
 lstm_pipeline/runs/
 # Pre-freeze (2026-10-08) PHANTOM SFTO sweep outputs, superseded by the 9953b68 rerun; kept on disk, not tracked
 sfto_pipeline/results/phantom_e180_*/
+
+# Hydra and NEXUS result tables are tracked (the blanket *.csv rule is for raw simulator output)
+!docs/hydra/*.csv
+!docs/nexus/*.csv
+!docs/hydra_breach.csv

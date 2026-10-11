@@ -1,6 +1,6 @@
 # Audit page: Hydra (paper says / code does / same or different)
 
-Written for: the supervisor. Tag af57ce3, Manhattan (real OSM extract), 181 s, seed 1, no defence, 164 runs; table `docs/hydra_breach.csv`.
+Written for: the supervisor. Tag af57ce3, Manhattan (real OSM extract), 181 s, seed 1, no defence, 164 runs; table `hydra_breach.csv` (this folder).
 
 | # | Item | Letter says | Code does | Verdict | Note |
 |---|---|---|---|---|---|

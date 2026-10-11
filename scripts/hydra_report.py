@@ -6,7 +6,7 @@ Breach rate of a variant = share of its targeted packets whose promise was broke
                                eavesdrop counter (ucr_all_copies) is NOT used: it also counts ambient overhearing (1,564 distinct packets against 105
                                copies sent in the A6 low-speed run), so it saturates and says nothing about the attack.
 Pooled = macro mean over the eight variants (and the benign anchor's false-breach level is printed beside it). No defence is active in any run.
-usage: hydra_report.py   -> docs/hydra_breach.csv"""
+usage: hydra_report.py   -> docs/hydra/hydra_breach.csv"""
 import csv, glob, json
 from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
@@ -25,7 +25,7 @@ def breach(tag, a, warm=45):
         else:      num += float(p[ix["ucr_duplicates"]]); den += float(p[ix["allseen_pkts"]])
     return min(1.0, num / den) if (den and a >= 5) else (num / den if den else float("nan"))
 def main():
-    man = json.loads((REPO / "docs" / "rerun" / "hydra_manifest.json").read_text())
+    man = json.loads((REPO / "docs" / "hydra" / "hydra_manifest.json").read_text())
     out = []
     for cfg in ("neither", "mobility", "compromise", "both"):
         b = [j for j in man if j["hydra_cfg"] == cfg and j["attack"] == 0]
@@ -40,7 +40,7 @@ def main():
             row["pooled_macro"] = round(sum(vals) / len(vals), 4) if len(vals) == 8 else None
             row["benign_tvr"] = None if benign is None else round(benign, 4)
             out.append(row)
-    with open(REPO / "docs" / "hydra_breach.csv", "w", newline="") as f:
+    with open(REPO / "docs" / "hydra" / "hydra_breach.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0])); w.writeheader(); w.writerows(out)
     for r in out: print(r)
 if __name__ == "__main__": main()
