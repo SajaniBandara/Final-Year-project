@@ -118830,7 +118830,7 @@ void calculate_performance_evaluation_metrics()
 			     << "cycle,m7_signed_pkts,m7_crypto_bytes,m7_batch_calls,m7_batch_pkts,m7_batch_us,m7_consensus_n,m7_consensus_us,m7_stark_n,m7_stark_us,"
 			     << "m10_raw_ts,m11_attempts,m11_blocked,m11_legitimised,witness_tp,witness_fp,witness_fn,witness_precision,witness_recall,"
 			     << "ucr_undetected_copies,ucr_duplicates,ucr_all_copies,quarantined_nodes,revoked_controllers,"
-			     << "lat_delivered,lat_sum_ms,m6_crypto_sum_ms\n";
+			     << "lat_delivered,lat_sum_ms,m6_crypto_sum_ms,tvr_violated,tvr_crit,allseen_pkts\n";
 		}
 		auto d = [](double cur, double& prev) { double x = cur - prev; prev = cur; return x; };
 		uint32_t _qn = 0; for (int _i = 0; _i < total_size; ++_i) if (g_quarantined[_i]) ++_qn;
@@ -118846,7 +118846,10 @@ void calculate_performance_evaluation_metrics()
 		     << current_WAP_precision << "," << current_WAP_recall << ","
 		     << d((double)g_ucr_undetected_counter, p_ud) << "," << d((double)g_total_copies_scheduled, p_cp) << "," << d((double)fade_eavesdrop_counter, p_ev) << ","
 		     << _qn << "," << _rc << ","
-		     << d((double)g_lat_deliv_cum, p_ld) << "," << 1000.0 * d(g_lat_sum_cum_s, p_ls) << "," << 1000.0 * d(g_m6_crypto_sum_cum_s, p_lc) << "\n";
+		     << d((double)g_lat_deliv_cum, p_ld) << "," << 1000.0 * d(g_lat_sum_cum_s, p_ls) << "," << 1000.0 * d(g_m6_crypto_sum_cum_s, p_lc) << ","
+		     << ([&]{ static double p_tv = 0; return d((double)g_tvr_violated, p_tv); })() << ","
+		     << ([&]{ static double p_tc = 0; return d((double)g_tvr_crit_total, p_tc); })() << ","
+		     << ([&]{ static double p_as = 0; return d((double)fade_allseen_counter, p_as); })() << "\n";
 		_ser.flush();
 	}
 	// Event log, A3/A4 state label: attacker-injected TCAM entries currently held per RSU.
@@ -122015,7 +122018,8 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
 							hf_delta_entry_active(flow_id, current_hop, hf_resolve_eavesdropper(current_hop)) &&
 							pd_all_inst[flow_id].pd_inst[hop].attempts[arguments.channel][packet_id] == 0 &&
 							hf_packet_forwarded(flow_id, packet_id) &&
-							GetBooleanWithProbability(attack_percentage, current_hop))
+							GetBooleanWithProbability(attack_percentage, current_hop) &&
+							hydra_window_try(current_hop))   // Hydra dwell window: A6/A8 act once per zone residence (inert unless --hydra_dwell=1)
 						{
 						    // HF-2: fire only on the first attempt (== 0) so a retransmit does
 						    // not emit multiple duplicate copies per packet — matches the
@@ -122122,7 +122126,8 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
 							hf_delta_entry_active(flow_id, current_hop, hf_resolve_eavesdropper(current_hop)) &&
 							pd_all_inst[flow_id].pd_inst[hop].attempts[arguments.channel][packet_id] == 0 &&
 							hf_packet_forwarded(flow_id, packet_id) &&
-							GetBooleanWithProbability(attack_percentage, current_hop))
+							GetBooleanWithProbability(attack_percentage, current_hop) &&
+							hydra_window_try(current_hop))   // Hydra dwell window: A6/A8 act once per zone residence (inert unless --hydra_dwell=1)
 						{
                             cout << attack_tag() << " ③ Malicious RSU (node " << current_hop
                                  << ") intercepted packet ID " << packet_id
@@ -142923,6 +142928,9 @@ int main(int argc, char *argv[])
     cmd.AddValue("tap_margin", "TAP baseline detection threshold |v-PPAT| (s); default 1e-6. Set to a benign timing percentile for the SOTA 'TAP (recalibrated)' line.", TAP_MARGIN);
     cmd.AddValue("sfto_theta", "SFTO-Guard occupancy threshold (fraction of capacity); default 0.90. Set to a benign occupancy percentile for the 'SFTO (recalibrated)' line.", SFTO_THETA);
     cmd.AddValue("fade_refresh_path", "1 = eFADE re-derives the monitored path of every flow each epoch (FADE installs rules on the current path); 0 = path fixed after the t=1.08 s and attack_start-0.5 s configurations (as run so far)", g_fade_refresh_path);
+    cmd.AddValue("cls_theta_file", "per-RSU classification-head thresholds JSON (recalibrated on another trace's benign validation runs); empty = Los Angeles file", g_cls_theta_file);
+    cmd.AddValue("nolstm_mode", "NEXUS N3 No-LSTM: per-feature global benign 99th-percentile detector replaces the LSTM (needs --feature_p99_file)", g_nolstm_mode);
+    cmd.AddValue("feature_p99_file", "JSON {\"p99\": [11 numbers]} for --nolstm_mode", g_feat_p99_file);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);
     cmd.AddValue("tap_perpkt_dump", "1 = dump t,sender,fired per packet (un-latched) to tap_perpkt_dump<tag>.csv for fair per-window m1_local re-score vs Proposed.", g_tap_perpkt_dump);
@@ -144991,7 +144999,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " t_min=" << TRUST_T_MIN << " enforcement=" << (enable_quarantine_enforcement ? 1 : 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
-					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0);
+					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0);
 					ev_set_cfg(_cfg.str());
 				}
 				ev_init("/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/events" + g_sim_tag + ".csv", active_attack_variant);

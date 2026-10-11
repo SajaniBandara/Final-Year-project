@@ -555,8 +555,27 @@ inline std::string lstm_hf_theta_json_path()
 // absent or unparsed hf_theta.json degrades to today's behavior exactly.
 float g_hf_theta_value = -1.0f;
 
+// --cls_theta_file: per-RSU head thresholds recalibrated on another scenario's benign validation runs (paper rule: each RSU's own benign
+// validation split, applied per mobility trace). Empty = the Los Angeles file below.
+static std::string g_cls_theta_file;
+// --nolstm_mode (NEXUS N3 No-LSTM): the sequence model is replaced by a per-feature global benign 99th-percentile detector that produces the same
+// binary flag in the same place. Thresholds from --feature_p99_file ({"p99":[11 numbers]}, in the log1p-transformed feature space).
+static bool g_nolstm_mode = false;
+static std::string g_feat_p99_file;
+static std::vector<float> g_feat_p99;
+inline void lstm_load_feat_p99()
+{
+    if (!g_feat_p99.empty() || g_feat_p99_file.empty()) return;
+    std::ifstream f(g_feat_p99_file); std::string t((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+    size_t a = t.find('['), b = t.find(']', a);
+    if (a == std::string::npos || b == std::string::npos) return;
+    std::stringstream ss(t.substr(a + 1, b - a - 1)); std::string tok;
+    while (std::getline(ss, tok, ',')) g_feat_p99.push_back((float)std::atof(tok.c_str()));
+}
+
 inline std::string lstm_cls_theta_json_path()
 {
+    if (!g_cls_theta_file.empty()) return g_cls_theta_file;
     std::string dir = "/home/sdvn_hidden_attacks/ns3_g13/g13_project_repo/Final-Year-project/";
     const char* home = std::getenv("HOME");
     if (home) dir = std::string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
@@ -1231,7 +1250,7 @@ inline void lstm_log_rsu_cycle(uint32_t r,
 
         if ((int)win.size() == LSTM_WINDOW)
         {
-            float score = mglstm::lstm_forward_and_score(g_lstm_model, win);
+            float score = g_nolstm_mode ? 0.0f : mglstm::lstm_forward_and_score(g_lstm_model, win);
             float theta_used = 0.0f;
             const bool use_cls = enable_lstm_cls && g_lstm_model.has_cls;
             // active_attack_variant 4-7 == attack_number 5-8 (HF variants).
@@ -1241,7 +1260,15 @@ inline void lstm_log_rsu_cycle(uint32_t r,
             bool is_hf_variant = active_attack_variant >= 4 && active_attack_variant <= 7;
             float hf_override = (enable_hf_theta && is_hf_variant) ? g_hf_theta_value : -1.0f;
             bool  d_lstm;
-            if (use_cls)
+            if (g_nolstm_mode)
+            {
+                // No-LSTM substitute: flagged if ANY single feature of the current cycle exceeds its global benign 99th percentile.
+                lstm_load_feat_p99();
+                bool ex = false;
+                for (size_t fi = 0; fi < raw_feat.size() && fi < g_feat_p99.size(); ++fi) if (raw_feat[fi] > g_feat_p99[fi]) ex = true;
+                d_lstm = ex; score = ex ? 1.0f : 0.0f; theta_used = 0.5f;
+            }
+            else if (use_cls)
             {
                 // One encoder pass, read out through fc_cls instead of the
                 // decoder: P(attack) vs the per-RSU cut-off. eq:theta_adapt's

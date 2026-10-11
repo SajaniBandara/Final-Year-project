@@ -153,6 +153,7 @@ inline double calculate_unified_selective_delay(
         // rather than at function entry so the covering-RSU lookup is paid only
         // on packets an attack would actually fire on.
         if (std_delay_quarantine_blocks(current_hop)) return 0.0;
+        if (!hydra_window_try(current_hop)) return 0.0;   // Hydra dwell window (inert unless --hydra_dwell=1)
 
         double actual_delay = sample_attack_injection_delay();
 
@@ -220,6 +221,7 @@ inline bool schedule_unified_selective_delay_attack(
         // own `if (!attacked)` immediate-send path, which is exactly the
         // "attack denied, traffic unaffected" semantics the other guards use.
         if (std_delay_quarantine_blocks(source)) return false;
+        if (!hydra_window_try(source)) return false;   // Hydra dwell window (inert unless --hydra_dwell=1)
 
         double actual_delay = sample_attack_injection_delay();
 

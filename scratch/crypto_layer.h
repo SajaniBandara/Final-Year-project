@@ -650,6 +650,33 @@ static uint64_t g_m10_hop_exposed     = 0;      // next-hop identities revealed 
 // Lightweight configuration (SOTA experiments): OBU-mode only -- S1 and S2-partial with HMAC tags, no ML-DSA-87, no STARK, no LSTM, no witness,
 // no blockchain quarantine. Applied once after the command line is parsed (crypto_apply_lightweight()).
 static bool     g_lightweight_mode    = false;
+// NEXUS N3 "No-Crypto" configuration: ML-DSA-87 signing and batch verification are replaced by HMAC-SHA3-512 for every node (a verifier derives the
+// signer's key; the tag covers the same digest, so a fabricated copy still fails exactly as it fails ML-DSA), and b_delay / b_hop come from direct
+// comparisons (--ab4_direct_compare, --ab4_hop_direct), feeding the same rule and LSTM positions. Set by --nocrypto_mode=1.
+static bool     g_nocrypto_hmac       = false;
+// Hydra dwell window (Algorithm "Data Plane Procedure"): a data-plane attacker (A2, A6, A8) acts on at most ONE targeted packet per zone residence,
+// i.e. once every L/s seconds (lambda(s) = s/L opportunities per second, window omega = 2R/s, L = 2R for the 250 m RSU grid). A compromised
+// controller supplies the state outright, so --hydra_compromise=1 removes the restriction. Control-plane variants never race a window.
+// Speed s is the configured trace speed (--hydra_speed_kmh), the same on every node.
+static bool   g_hydra_dwell       = false;
+static bool   g_hydra_compromise  = false;
+static double g_hydra_speed_kmh   = 60.0;
+static double g_hydra_zone_len_m  = 250.0;
+static double g_hydra_next_ok[total_size] = {};
+static uint64_t g_hydra_window_denied = 0, g_hydra_window_used = 0;
+inline bool hydra_window_try(uint32_t node)
+{
+    if (!g_hydra_dwell || g_hydra_compromise) return true;
+    if (!(active_attack_variant == 1 || active_attack_variant == 3 || active_attack_variant == 5 || active_attack_variant == 7)) return true;
+    if (node >= (uint32_t)total_size) return true;
+    const double now = ns3::Simulator::Now().GetSeconds();
+    if (now < g_hydra_next_ok[node]) { ++g_hydra_window_denied; return false; }
+    const double s_ms = g_hydra_speed_kmh / 3.6;
+    g_hydra_next_ok[node] = now + g_hydra_zone_len_m / (s_ms > 0.1 ? s_ms : 0.1);
+    ++g_hydra_window_used;
+    return true;
+}
+static bool     g_nocrypto_mode       = false;
 static std::set<uint32_t> g_batch_failed_senders;
 inline bool batch_ok_for_sender(uint32_t sender) {
     return g_batch_fallback ? (g_batch_failed_senders.count(sender) == 0) : g_batch_passed;
@@ -1356,6 +1383,22 @@ inline bool mldsa87_keygen(uint32_t node_index) {
 
 // ── ML-DSA-87 Signing — eq:mldsa_sign ────────────────────────────────────────
 
+// HMAC-SHA3-512 stand-in for the signature in the No-Crypto configuration. The key is derived from the node's key material so that only the
+// holder (and the verifier, which models the pre-shared key table) can produce a tag over a given digest.
+inline void nc_hmac_key(uint32_t node, uint8_t out[64]) {
+    uint8_t seed[40]; memset(seed, 0, sizeof(seed)); memcpy(seed, &node, 4);
+    memcpy(seed + 4, g_node_keys[node].sk, 32);
+    sha3_512_hash(seed, sizeof(seed), out);
+}
+inline bool sig_verify_any(OQS_SIG* sig, uint32_t signer, const uint8_t digest[64], const uint8_t* s, size_t slen) {
+    if (g_nocrypto_hmac) {
+        uint8_t k[64], tag[64]; nc_hmac_key(signer, k);
+        if (slen != 64 || !hmac_sha3_512(k, 64, digest, 64, tag)) return false;
+        return memcmp(tag, s, 64) == 0;
+    }
+    return OQS_SIG_verify(sig, digest, 64, s, slen, g_node_keys[signer].pk) == OQS_SUCCESS;
+}
+
 inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
                           uint32_t next_hop, uint32_t seq) {
     if (g_disable_crypto) return true; // crypto disabled via --disable_crypto
@@ -1393,8 +1436,15 @@ inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
     PacketCryptoMeta& meta = g_packet_crypto[{signer, msg_id}];
     memcpy(meta.msg_digest, digest, 64);
     meta.sig_len = OQS_SIG_ml_dsa_87_length_signature;
-    if (OQS_SIG_sign(sig, meta.sig, &meta.sig_len,
-                     digest, 64, g_node_keys[signer].sk) != OQS_SUCCESS) {
+    bool _sign_ok;
+    if (g_nocrypto_hmac) {                         // No-Crypto: 64-byte HMAC-SHA3-512 tag over the same digest
+        uint8_t k[64]; nc_hmac_key(signer, k);
+        _sign_ok = hmac_sha3_512(k, 64, digest, 64, meta.sig);
+        meta.sig_len = 64;
+    } else {
+        _sign_ok = OQS_SIG_sign(sig, meta.sig, &meta.sig_len, digest, 64, g_node_keys[signer].sk) == OQS_SUCCESS;
+    }
+    if (!_sign_ok) {
         meta.sig_len = 0;
         std::cerr << "[CRYPTO-ERROR] mldsa87_sign: OQS_SIG_sign failed node=" << signer
                   << " pkt=" << pkt_id << "\n";
@@ -1508,9 +1558,7 @@ inline bool mldsa87_verify(uint32_t claimed_signer, uint32_t pkt_id,
     if (!sha3_512_hash(sign_buf, MLDSA_SIGN_BUF, digest))
         return false;
 
-    bool ok = OQS_SIG_verify(sig, digest, 64,
-                              it->second.sig, it->second.sig_len,
-                              g_node_keys[claimed_signer].pk) == OQS_SUCCESS;
+    bool ok = sig_verify_any(sig, claimed_signer, digest, it->second.sig, it->second.sig_len);
     it->second.sig_valid = ok;
     g_verify_attempts++;
     if (ok) g_verify_passed++;
@@ -1619,9 +1667,7 @@ inline bool mldsa87_verify_copy_content(uint32_t claimed_signer, uint32_t pkt_id
     OQS_SIG* sig = get_oqs_ctx();
     if (!sig) return false;
 
-    bool ok = OQS_SIG_verify(sig, digest, 64,
-                              it->second.sig, it->second.sig_len,
-                              g_node_keys[claimed_signer].pk) == OQS_SUCCESS;
+    bool ok = sig_verify_any(sig, claimed_signer, digest, it->second.sig, it->second.sig_len);
 
     if (CRYPTO_DEBUG_LOG) {
         std::cout << "[PKT-CRYPTO] ── VERIFY-COPY-CONTENT (HF) ────────────────────────\n"
@@ -2760,6 +2806,7 @@ inline void ab11_probe_tick() {
 // ── CLI Parameter Registration ────────────────────────────────────────────────
 
 inline void crypto_apply_lightweight() {
+    if (g_nocrypto_mode) { g_nocrypto_hmac = true; ab4_direct_compare = true; ab4_hop_direct = true; }
     if (!g_lightweight_mode) return;
     enable_lrad_rsu = false;  enable_lstm_inference = false; enable_quarantine = false; enable_witness_mechanism = false;
     enable_stark_delay = false; enable_stark_hop = false; enable_endorsement_requirement = false; enable_controller_failover = false;
@@ -2824,6 +2871,10 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("btmm_intended_only",            "BTMM hop proof evaluated only at the intended next hop (lrad.h site)", g_btmm_intended_only);
     cmd.AddValue("hf_ctrl_penalty_per_copy",     "legacy: penalise the malicious RSU's controller for every fabricated copy (violates eq:ctrl_trust_update)", g_hf_ctrl_penalty_per_copy);
     cmd.AddValue("ab4_hop_direct",                "AB4 (VANGUARD-HF) substitute: direct next-hop policy lookup instead of the STARK hop proof (same signal, no proof, next hop exposed, counted in m10_next_hop_exposed)", ab4_hop_direct);
+    cmd.AddValue("hydra_dwell",                   "Hydra: data-plane attackers (A2, A6, A8) act at most once per zone residence L/s", g_hydra_dwell);
+    cmd.AddValue("hydra_compromise",              "Hydra: controller compromised, the dwell window disappears", g_hydra_compromise);
+    cmd.AddValue("hydra_speed_kmh",               "Hydra: speed s for the dwell window (trace speed)", g_hydra_speed_kmh);
+    cmd.AddValue("nocrypto_mode",                 "NEXUS N3 No-Crypto: HMAC-SHA3-512 replaces ML-DSA-87 signing/verification for all nodes; b_delay and b_hop by direct comparison", g_nocrypto_mode);
     cmd.AddValue("lightweight_mode",              "SOTA Lightweight configuration: OBU rule engine + HMAC-SHA3-512 only; no ML-DSA-87, STARK, LSTM, witness, endorsement, failover or quarantine", g_lightweight_mode);
     cmd.AddValue("enable_stark_hop",              "AB4: enable STARK hop-legitimacy proof π_hop",  enable_stark_hop);
     cmd.AddValue("enable_witness_mechanism",      "AB6: enable witness alert/BFT mechanism",       enable_witness_mechanism);
