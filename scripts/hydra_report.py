@@ -2,7 +2,9 @@
 """hydra_report.py -- Hydra attack-effectiveness table: pooled breach rate per configuration and penetration.
 Breach rate of a variant = share of its targeted packets whose promise was broken, measured on the run's own series file after the 45 s warm-up:
   deadline variants A1-A4   : tvr_violated / tvr_crit      (safety-critical RSU-hop observations delivered later than Delta_max)
-  destination variants A5-A8: ucr_all_copies / allseen_pkts (distinct packets that reached an unauthorised destination / distinct packets observed)
+  destination variants A5-A8: ucr_duplicates / allseen_pkts, capped at 1 (unauthorised copies the attacker sent / distinct packets observed). The
+                               eavesdrop counter (ucr_all_copies) is NOT used: it also counts ambient overhearing (1,564 distinct packets against 105
+                               copies sent in the A6 low-speed run), so it saturates and says nothing about the attack.
 Pooled = macro mean over the eight variants (and the benign anchor's false-breach level is printed beside it). No defence is active in any run.
 usage: hydra_report.py   -> docs/hydra_breach.csv"""
 import csv, glob, json
@@ -20,8 +22,8 @@ def breach(tag, a, warm=45):
         p = l.strip().split(",")
         if int(p[0]) < warm: continue
         if a <= 4: num += float(p[ix["tvr_violated"]]); den += float(p[ix["tvr_crit"]])
-        else:      num += float(p[ix["ucr_all_copies"]]); den += float(p[ix["allseen_pkts"]])
-    return num / den if den else float("nan")
+        else:      num += float(p[ix["ucr_duplicates"]]); den += float(p[ix["allseen_pkts"]])
+    return min(1.0, num / den) if (den and a >= 5) else (num / den if den else float("nan"))
 def main():
     man = json.loads((REPO / "docs" / "rerun" / "hydra_manifest.json").read_text())
     out = []
