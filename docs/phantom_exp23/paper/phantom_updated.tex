@@ -430,8 +430,8 @@ traffic specifically, under a threat model that extends zero trust to the
 controller rather than assuming it is the one entity in the network immune
 from compromise. The companion paper VANGUARD HF addresses the second,
 disjoint attack class this project considers, hidden forwarding, under the
-same architecture \cite{VanguardHF2026}; the joint evaluation of both classes
-active simultaneously is reported separately in NEXUS \cite{Nexus2026}.
+same architecture \cite{VanguardHF2026}; the pooled evaluation of both classes, each
+variant simulated in its own run, is reported separately in NEXUS \cite{Nexus2026}.
 
 
 \section{System Model and Attack Formalization}
@@ -2035,7 +2035,7 @@ Two companion papers extend this evaluation: VANGUARD HF develops the
 hidden forwarding signatures, the full federated classifier, and the
 witness mechanism this paper's own pipeline includes only in abbreviated
 form \cite{VanguardHF2026}, and NEXUS reports both attack classes evaluated
-jointly under simultaneous attack \cite{Nexus2026}. Future work includes
+in separate runs and pooled \cite{Nexus2026}. Future work includes
 resolving the mobility baseline's speed dependence with a dedicated
 calibration pass once Experiment 2 reports its result, replacing the
 covering roadside unit proxy used to contain a compromised vehicle with a

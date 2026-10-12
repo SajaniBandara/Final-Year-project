@@ -11,6 +11,9 @@ import event_scorer as es
 
 RES = Path.home() / "ns3_g13/ns-allinone-3.35/ns-3.35/results_routing"
 OUT = Path(__file__).resolve().parent.parent / "docs" / "calibration"
+import os as _os
+PFX = _os.environ.get("CAL_PREFIX", "cal")
+if _os.environ.get("CAL_OUT"): OUT = Path(_os.environ["CAL_OUT"]); OUT.mkdir(parents=True, exist_ok=True)
 SEEDS, NV, NR, T, W = (2, 3), 200, 64, 180, int(es.WARMUP_S)
 
 def load(tag):
@@ -26,7 +29,7 @@ def state_positive(ev, n):
 def s1_row(sup):
     """S1 / S4 false-alarm rates on benign, A1 detection, false quarantines, S1 alarms per 15 s bin."""
     r = dict(setting=("jitter suppression ON" if sup else "jitter suppression OFF"))
-    ben = [load(f"cal_s1{sup}_A0_s{s}") for s in SEEDS]; a1 = [load(f"cal_s1{sup}_A1_s{s}") for s in SEEDS]
+    ben = [load(f"{PFX}_s1{sup}_A0_s{s}") for s in SEEDS]; a1 = [load(f"{PFX}_s1{sup}_A1_s{s}") for s in SEEDS]
     if any(e is None for e in ben + a1): return None
     for name, bit in (("S1", 0), ("S4", 3)):
         fire = dec = nc = 0
@@ -55,7 +58,7 @@ def s1_row(sup):
 def utresh():
     runs = []
     for s in SEEDS:
-        for tag, att in ((f"cal_s10_A0_s{s}", 0), (f"cal_A3_s{s}", 3), (f"cal_A4_s{s}", 4)):
+        for tag, att in ((f"{PFX}_s10_A0_s{s}", 0), (f"{PFX}_A3_s{s}", 3), (f"{PFX}_A4_s{s}", 4)):
             ev = load(tag)
             if ev is None: return None
             runs.append((ev, att))
@@ -94,13 +97,13 @@ def lrad_benign_fpr(ben, uthr):
     return nc / (NR * (T - W) * len(ben))
 
 def stage2(sup, uthr=0.37):
-    ben = [load(f"cal_s1{sup}_A0_s{s}") for s in SEEDS]
+    ben = [load(f"{PFX}_s1{sup}_A0_s{s}") for s in SEEDS]
     target = lrad_benign_fpr(ben, uthr)
     res = dict(target_LRAD_FPR_per_nodecycle=target, s1_setting=sup, U_thresh=uthr, LRAD_FPR_at_old_U_thresh_0_20=lrad_benign_fpr(ben, 0.20))
     s4 = sum(1 for ev in ben for (c, n), u in ev["uv"].items() if c >= W and NV <= n < NV + NR and u[0] > uthr)
     res["S4_at_uthr_per_nodecycle"] = s4 / (NR * (T - W) * len(ben))
     # TAP margin
-    tap = [load(f"cal_tap_A0_s{s}") for s in SEEDS]
+    tap = [load(f"{PFX}_tap_A0_s{s}") for s in SEEDS]
     if all(tap):
         grid = [10 ** (e / 40.0) for e in range(-320, 41)]   # 1e-8 .. 10 s, 40 steps per decade
         rows = []
@@ -111,7 +114,7 @@ def stage2(sup, uthr=0.37):
         res["TAP"] = dict(margin_s=m_best[0], FPR=m_best[1], default_margin_s=1e-6, FPR_at_default=min(rows, key=lambda r: abs(r[0] - 1e-6))[1],
                           max_dev_s=max((u[2] for ev in tap for u in ev["uv"].values()), default=None))
     # SFTO theta
-    sf = [load(f"cal_s10_A0_s{s}") for s in SEEDS]
+    sf = [load(f"{PFX}_s10_A0_s{s}") for s in SEEDS]
     if all(sf):
         rows = []
         for th in [round(0.01 * i, 3) for i in range(1, 100)]:
@@ -121,7 +124,7 @@ def stage2(sup, uthr=0.37):
         res["SFTO"] = dict(theta=th_best[0], FPR=th_best[1], default_theta=0.90, FPR_at_default=next(r for r in rows if abs(r[0] - 0.90) < 1e-9)[1],
                            max_achievable_FPR=max(r[1] for r in rows))
     # eFADE (no threshold knob)
-    fb = [load(f"cal_fade_A0_s{s}") for s in SEEDS]
+    fb = [load(f"{PFX}_fade_A0_s{s}") for s in SEEDS]
     if all(fb):
         sc = [es.score(ev, NV, NR, T, es.WARMUP_S, False, 1 << 16)[1] for ev in fb]
         res["eFADE"] = dict(FPR_benign=sum(s["FP"] for s in sc) / sum(s["FP"] + s["TN"] for s in sc), tunable=False)

@@ -73,7 +73,7 @@
 		evidence trust channel closes a gap in endorsement only scoring,
 		penalizing a timing manipulating controller even when every flow rule
 		it issues is authorized. Evaluated with all eight variants active
-		simultaneously on a Manhattan trace, NEXUS sustains macro Matthews
+		with the eight variants simulated separately and pooled on a Manhattan trace, NEXUS sustains macro Matthews
 		correlation coefficient \TBD\ against \TBD\ for the strongest baseline
 		at \TBD\ percent penetration, while every baseline shows the coverage
 		collapse this joint setting is designed to expose; end to end latency
@@ -145,9 +145,9 @@
 	experiments of Section~\ref{results} answer directly.
 	\begin{itemize}
 		\item \textbf{RQ1:} Does a framework built for joint detection sustain
-		macro averaged detection quality as simultaneous, multi class attack
-		penetration increases, where single class defenses evaluated under
-		the same joint traffic are expected to fail even on the class each
+		macro averaged detection quality, pooled over the eight separately
+		simulated attack variants, as attack penetration increases, where single class defenses evaluated under
+		the same pooled eight variant evaluation are expected to fail even on the class each
 		was designed for?
 		\item \textbf{RQ2:} Do the post quantum cryptographic layer and the
 		blockchain consensus pipeline it depends on sustain end to end
@@ -841,7 +841,7 @@
 	selective delay, SFTO Guard for slow flow table exhaustion, and FADE for
 	forwarding anomaly detection, none of which were designed to operate
 	against more than one attack class at a time. Every baseline is
-	evaluated under the identical joint, eight variant traffic used to
+	evaluated under the identical pooled, eight variant evaluation used to
 	evaluate NEXUS itself, which is what exposes the joint detection gap
 	reported in Section~\ref{results}.
 	
@@ -861,7 +861,7 @@
 			\hline
 			Data / control plane & IEEE 802.11p DSRC / Ethernet CSMA \\
 			\hline
-			Attack configuration & 8 variants active simultaneously, penetration swept per experiment, 5 seeds \\
+			Attack configuration & 8 variants simulated separately and pooled, penetration swept per experiment, 5 seeds \\
 			\hline
 			Detection architecture & Dual mode rule engine (OBU/RSU) plus federated classifier head, gated off for S3/S4 \\
 			\hline
@@ -921,10 +921,10 @@
 	% action rather than only being recorded. None of this affects the
 	% experimental description below, only whether it can be run yet.
 	
-	\subsection{Joint Concurrent Multi Class Detection Under Varying Attack Penetration}\label{subsec:n1}
+	\subsection{Pooled Multi Class Detection Under Varying Attack Penetration}\label{subsec:n1}
 	
-	All eight attack variants are active simultaneously at every penetration
-	level $p \in \{0,20,40,60,80,100\}\%$, which is the central
+	All eight attack variants are simulated, each in its own run, at every
+	penetration level $p \in \{0,20,40,60,80,100\}\%$, which is the central
 	differentiator from the companion papers, both of which evaluate a
 	single attack class at a time. Figure~\ref{fig:n1_mcc} reports macro
 	MCC against penetration for NEXUS and the three baselines.
@@ -935,23 +935,22 @@
 				Figure placeholder: macro MCC versus attack penetration, four lines
 				(NEXUS, TAP, SFTO Guard, FADE), $p \in \{0,20,40,60,80,100\}\%$.
 		\end{minipage}}
-		\caption{Detection Quality Under Joint Attack Penetration}
+		\caption{Detection Quality Under Attack Penetration, Pooled over Eight Variants}
 		\label{fig:n1_mcc}
 	\end{figure}
 	Every baseline is structurally blind to attack classes outside its own
 	design scope: TAP produces no signal against any hidden forwarding
 	variant, SFTO Guard produces no signal outside slow flow table
 	exhaustion, and FADE produces no signal against selective time delay.
-	Under a joint, eight variant attack, this blindness is not merely a
-	missed detection on the unseen classes, it also degrades detection on
-	the classes each baseline was designed for, since FADE's flow
-	conservation baseline is itself perturbed by concurrent selective delay,
-	and TAP's timing baseline is perturbed by concurrent flow table
-	contention. Macro MCC for every baseline is therefore expected to fall
-	well below its single class figure reported in the companion papers,
-	while NEXUS, whose eight signatures and federated classifier run
-	concurrently by design, is expected to hold macro MCC closer to its own
-	single class figures as penetration rises.
+	Pooled over the eight separately simulated variants, this blindness
+	appears as missed detection on the classes a baseline was not built for:
+	each baseline scores near zero on the variants outside its scope, and its
+	pooled macro MCC is therefore expected to fall well below its single class
+	figure reported in the companion papers. NEXUS, whose eight signatures
+	and federated classifier cover all eight variants by design, is expected
+	to keep its pooled macro MCC close to its own single class figures as
+	penetration rises. Because the variants are simulated separately, no
+	interaction between attack classes is claimed.
 	
 	Figure~\ref{fig:n1_tvr_ucr} reports the threshold violation rate and
 	unauthorized copy rate on the same penetration axis.
@@ -962,13 +961,13 @@
 				Figure placeholder: TVR and UCR versus attack penetration, dual
 				axis, NEXUS and the three baselines.
 		\end{minipage}}
-		\caption{Threshold Violation and Unauthorized Copy Under Joint Attack}
+		\caption{Threshold Violation and Unauthorized Copy Under Attack, Pooled over Eight Variants}
 		\label{fig:n1_tvr_ucr}
 	\end{figure}
 	Unauthorized copy rate is expected to separate NEXUS most clearly from
 	FADE specifically, since a hidden forwarding baseline evaluated while
-	timing attacks are simultaneously active must still classify duplication
-	correctly under a degraded timing baseline, whereas NEXUS's hidden
+	timing attacks are present in the pooled evaluation must still classify
+	duplication correctly under a degraded timing baseline, whereas NEXUS's hidden
 	forwarding signatures and witness layer of
 	Section~\ref{subsec:witness} do not depend on any timing observable at
 	all. At $p{=}\TBD\%$, macro MCC for NEXUS is $\TBD$ against $\TBD$ for
@@ -976,10 +975,10 @@
 	$\TBD\%$ against $\TBD\%$ for FADE.
 	
 	
-	\subsection{Scalability and Cryptographic Overhead Under Concurrent Attacks}\label{subsec:n2}
+	\subsection{Scalability and Cryptographic Overhead Under Attack}\label{subsec:n2}
 	
 	Network scale is varied as $N_v \in \{100,200,300,400\}$ vehicles at a
-	fixed $40\%$ joint penetration, holding the roadside unit grid and
+	fixed $40\%$ penetration, holding the roadside unit grid and
 	controller count constant. Figure~\ref{fig:n2_scale} reports end to end
 	latency against the three baselines together with the two cryptographic
 	overhead terms that only NEXUS incurs.
@@ -1018,7 +1017,7 @@
 	federated classifier and its aggregation; and No Zero Trust, replacing
 	the multi controller architecture of Section~\ref{subsec:ctrl_trust}
 	with a single, permanently trusted controller. All four run under the
-	joint, eight variant attack at $40\%$ penetration.
+	pooled, eight variant evaluation at $40\%$ penetration.
 	\begin{figure}[!t]
 		\centering
 		\fbox{\begin{minipage}[c][4.2cm]{0.92\linewidth}
@@ -1111,8 +1110,8 @@
 	The central strength demonstrated in Section~\ref{results} is joint
 	coverage: every signature, the cryptographic layer, and the federated
 	classifier operate concurrently by construction, so detection of one
-	attack class is not disrupted by the simultaneous presence of the
-	other, which Experiment N1 is designed specifically to expose as a
+	attack class is not disrupted by the presence of the
+	other in the pooled evaluation, which Experiment N1 is designed specifically to expose as a
 	failure mode in every baseline. The delay evidence channel of
 	Equation~\eqref{eq:ctrl_trust_update} closes a documented gap in
 	endorsement only controller trust, and post quantum attestation is
@@ -1187,8 +1186,7 @@
 	cryptographic layer with a controller inclusive trust channel, a
 	federated classifier trained without centralising raw traffic, and a
 	witness layer covering what cryptographic and volumetric evidence
-	structurally cannot. Under joint, simultaneous attack across all eight
-	variants, NEXUS is shown in Section~\ref{results} to sustain macro MCC
+	structurally cannot. Over the eight variants, simulated separately and pooled,, NEXUS is shown in Section~\ref{results} to sustain macro MCC
 	of $\TBD$ against $\TBD$ for the strongest single class baseline at
 	the same penetration, while every baseline exhibits the coverage
 	collapse this paper set out to demonstrate. The main limitation is
