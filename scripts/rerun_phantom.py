@@ -96,7 +96,7 @@ def jobs():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("--count", action="store_true"); ap.add_argument("--smoke", action="store_true")
-    ap.add_argument("--run", action="store_true"); ap.add_argument("--commit", default=None); a = ap.parse_args(); L = jobs()
+    ap.add_argument("--run", action="store_true"); ap.add_argument("--commit", default=None); ap.add_argument("--workers", type=int, default=12); a = ap.parse_args(); L = jobs()
     tags = [j["tag"] for j in L]; assert len(tags) == len(set(tags)), "duplicate tags"
     rl.save_manifest(L, REPO_MAN := Path(__file__).resolve().parent.parent / "docs" / "phantom_exp23" / "rerun" / "phantom_manifest.json")
     if a.count:
@@ -104,5 +104,5 @@ def main():
         print("PHANTOM jobs:", len(L), dict(Counter(j["exp"] for j in L)), dict(Counter(j["mode"] for j in L))); return
     if a.smoke:
         sm = [j for j in L if j["tag"] == "ph_e5_A1_full_do"]; rl.run_jobs(sm, a.commit, workers=1); return
-    if a.run: rl.run_jobs(L, a.commit)
+    if a.run: rl.run_jobs(L, a.commit, workers=a.workers)
 if __name__ == "__main__": main()
