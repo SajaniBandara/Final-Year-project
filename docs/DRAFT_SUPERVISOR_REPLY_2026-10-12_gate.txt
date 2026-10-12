@@ -1,0 +1,33 @@
+Sir, you were right: the blame was landing on the node that saw or carried the packet. It was three places, not one. Gate on seeds 2 and 3 is below; the final runs are now going on the gated build (tag d8196c7).
+
+What was wrong and what changed
+1. RSU.Confirm accused the reporting vehicle. It now accuses the sender of the flagged packet; S1 is only an escalation trigger and the alarm is scored on the accused once 2 distinct reporters agree in a cycle. S2f, S6, S7, S8 charge the accused directly (BTMM used to reward a valid-crypto copy).
+2. The per-RSU LSTM was credited to whichever node forwarded through an anomalous RSU. This was the 404 false alarms in A1 p40 (S1 itself was 0-2). An LSTM alarm now counts only for a node a rule signature accused within the window.
+3. Key rotation re-keys every node (32 rotations in one A6 run); records signed before a rotation failed the next batch check and were charged to honest signers. That was all of the honest HF quarantines (27-35 %). Stale-epoch records are no longer part of the batch.
+4. A7/A8 witness alerts credit the node that emitted the copy. Ladder 1,2,3,4 at <33, 33, 66, 100 applies in every arm, no 33 % gate. Local suspension is on.
+5. TAP and eFADE now ride inside the full run like SFTO: same positives, TP+FN equal by construction (checked: A1 p40 397, A2 p40 1,448; MOBIGUARD numbers unchanged).
+
+Gate, seeds 2 and 3, A1 A2 A4 A6 A7, p20 and p40, detection only and closed loop
+- S1 false alarms 0-3 per run (AB1: 0-3).
+- A1 full M1 0.98-0.99 vs AB1 0.92-0.95; A2 0.92-0.95 vs 0.44-0.51; A4 tied with AB1 within 0.004. TAP stays below us on A1 and A2.
+- Honest vehicles quarantined in closed loop: A1, A2, A4 0 %; A6 1.5-4 %; A7 0 %. Pass (limit 5 %).
+- Containment (contained / attackers): A1 78-81 %, A2 58-72 %, A4 48-59 %, none below today's seed-1 runs. A6 45-67 % against 80 % today; the 80 % came with 78-91 honest quarantines per run, so I report 45-67 % as the real figure.
+
+Rows where a baseline still beats us (not tuned, sending the rows)
+- A6 AB1 above full by 0.011-0.023 in 3 of 4 cells (p20 s2 0.480 vs 0.457, p20 s3 0.546 vs 0.526, p40 s2 0.539 vs 0.528); full is above by 0.020 in the fourth. Pooled over the four cells the difference is 0.008. The arms follow different traces (4,579 vs 4,848 positives) because local suspension changes the attack.
+- A7 AB1 above full in 1 of 4 cells (p20 s3, 0.657 vs 0.638); full above by 0.036 in another.
+
+Answers to your two checks
+- HF intensity and AOEI: the knob is wired. Attack actions at intensity 0.25/0.5/1.0: A5 57/112/362, A6 491/1,024/3,783, A7 62/111/382, A8 315/640/2,557. AOEI 0.10-0.46 is one plateau (A5 49/49/55); detection barely moves because a node needs only a few actions to be flagged.
+- N = 340 benign PDR: cur_PDR moves in 10 % steps (about 10 flows per cycle), so one flow set moves the average by several points; it is the traffic generator on that trace, same for LRAD and TAP.
+
+eFADE: with the adaptation (judge the nodes that actually carried the flow) it fires on the data-plane duplication it was built for (A6 DR 0.26, A8 0.14 per action, FPR 2 %). It does not see control-plane copies (A5, A7: 0 of 56-59 actions). Published as adapted FADE with that description, no tuning.
+
+Running now, tag d8196c7
+- PHANTOM (645 jobs) then VANGUARD-HF (719 jobs), 12 workers, then NEXUS. Hydra stays as run.
+- Manhattan calibration of S1, U_thresh, TAP and SFTO on benign seeds 2 and 3 is running (same rules as LA); NEXUS starts after it.
+- "Simultaneously active" is removed from the NEXUS, PHANTOM and VANGUARD texts: separate runs, pooled.
+
+Not done yet
+- UFCR n/a for data-plane variants and DR only at p = 100 in the tables; M3, M4, M6, M12 (HF) and M4, M6, M7, M11 (NEXUS) from the closed-loop runs. These are report changes, done when the runs finish.
+- Per-variant Hydra table is in the doc; no rerun.
