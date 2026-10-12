@@ -458,6 +458,10 @@ inline void fade_save_metrics()
 }
 
 static bool g_fade_refresh_path = false;
+// --fade_actual_path (supervisor 2026-10-12, eFADE adaptation): FADE's rules sit on the path the flow takes NOW. The configured path is a snapshot that
+// goes stale as vehicles move and delta weights change, so the node set judged each epoch is the set of nodes that actually received or forwarded the
+// flow in that epoch (the counters the measurement rules would have read), not the snapshot. Same count-conservation test, same epoch.
+static bool g_fade_actual_path = true;
 inline void fade_detect_anomaly()
 {
     double now = Simulator::Now().GetSeconds();
@@ -555,10 +559,19 @@ inline void fade_detect_anomaly()
         uint32_t fid2 = flow_entry.first;
         if (!flow_entry.second.configured) continue;
         FadeFlowConfig const &cfg2 = flow_entry.second;
-        for (uint32_t i = 0; i < cfg2.path_len; i++)
+        std::vector<uint32_t> _nodes;
+        if (g_fade_actual_path) {
+            std::set<uint32_t> u;
+            auto fw = fade_forwarded_count.find(fid2); if (fw != fade_forwarded_count.end()) for (auto &kv : fw->second) u.insert(kv.first);
+            auto rc = fade_received_count.find(fid2);  if (rc != fade_received_count.end())  for (auto &kv : rc->second) u.insert(kv.first);
+            _nodes.assign(u.begin(), u.end());
+        } else {
+            for (uint32_t i = 0; i < cfg2.path_len; i++) _nodes.push_back(cfg2.path_nodes[i]);
+        }
+        for (uint32_t node : _nodes)
         {
-            uint32_t node = cfg2.path_nodes[i];
             if (node == cfg2.source) continue;
+            if (node >= (uint32_t)total_size) continue;
             bool node_malicious = active_hf_malicious_nodes[node] || passive_hf_malicious_nodes[node];
 
             auto it_fid = fade_forwarded_count.find(fid2);

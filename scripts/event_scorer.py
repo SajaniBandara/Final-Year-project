@@ -85,7 +85,8 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
         # Witness quorum alarms (2f+1 distinct verified alerts) count in the S7/S8 score (supervisor 2026-10-10, audit b): A7/A8 only.
         # Elsewhere a witness-only alarm is not an alarm unless asked for.
         lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF      # MOBIGUARD's own score never contains a baseline's alarms (SFTO rides in the A3/A4 LRAD run)
-        if str(ev.get("cfg", {}).get("tap", "0")) == "1": alarm_mask = 1 << 14             # a TAP run is scored on TAP alone
+        c_ = ev.get("cfg", {})
+        if str(c_.get("tap", "0")) == "1" and str(c_.get("lrad_obu", "0")) == "0": alarm_mask = 1 << 14   # an isolated TAP run (LRAD off) is scored on TAP alone; TAP riding in a full run is scored by mask
         else: alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
     if hf_label == "auto":
         # VANGUARD-HF paper convention (audit a, 2026-10-10): hidden-forwarding truth is latched from the node's first attack action. In a

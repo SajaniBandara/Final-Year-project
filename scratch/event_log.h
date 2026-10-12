@@ -58,6 +58,7 @@ static int  g_s1_confirm_k = 2;
 // the packet the witness happened to see second.
 static std::map<uint64_t, uint32_t> g_hf_copy_emitter;
 static bool g_lstm_corroborate = true;   // see ev_alarm_attributed (routing.cc)
+static bool g_ride_baselines = false;
 static bool g_ev_diag = false;   // --ev_diag=1: per-alarm / per-source diagnostic rows (S1D, S4SRC) for the attribution audit (large; off in reported runs)
 struct EvUV { double util = -1.0, sfto = -2.0, tapdev = -1.0, top = -1.0; };
 static std::map<std::pair<uint32_t,int32_t>, EvUV> g_ev_uv;

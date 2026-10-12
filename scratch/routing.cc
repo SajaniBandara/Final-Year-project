@@ -142952,6 +142952,8 @@ int main(int argc, char *argv[])
     cmd.AddValue("feature_p99_file", "JSON {\"p99\": [11 numbers]} for --nolstm_mode", g_feat_p99_file);
     cmd.AddValue("s1_confirm_k", "S1 alarm scored after RSU.Confirm: distinct reporting vehicles per cycle accusing the same sender (1 = legacy, OBU decision scored directly)", g_s1_confirm_k);
 	cmd.AddValue("lstm_corroborate", "credit an LSTM alarm to a node only if a rule signature accused it within the window (1) or to any sender through the anomalous RSU (0)", g_lstm_corroborate);
+	cmd.AddValue("ride_baselines", "1 = eFADE runs inside the full MOBIGUARD run (TAP and SFTO already can): the baselines are scored from the same event log by their own alarm bit, so TP+FN match by construction", g_ride_baselines);
+	cmd.AddValue("fade_actual_path", "1 = eFADE judges the nodes that actually received/forwarded each flow in the epoch (default); 0 = the configured path snapshot", g_fade_actual_path);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);
@@ -145020,6 +145022,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " s1_suppress=" << (s1_suppress_handoff_fp ? 1 : 0) << " u_thresh=" << g_tcam_util_thresh
 					     << " t_min=" << TRUST_T_MIN << " enforcement=" << (enable_quarantine_enforcement ? 1 : 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
+					     << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
 					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0);
 					ev_set_cfg(_cfg.str());
@@ -145533,7 +145536,7 @@ if (architecture == 3 && N_Vehicles > 0)
 // anomalies, which timing/TCAM attacks do not create).
 fade_detection_active = ((active_attack_variant >= 4 && active_attack_variant <= 7)
                        || (g_fade_force && active_attack_variant >= 0))
-                       && !enable_lrad_obu && !enable_lrad_rsu;
+                       && (g_ride_baselines || (!enable_lrad_obu && !enable_lrad_rsu));
 std::system("mkdir -p results_routing");
 fade_csv.open("results_routing/fade_results" + g_sim_tag + ".csv");
 fade_csv << "FlowID,"
