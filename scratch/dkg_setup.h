@@ -93,7 +93,8 @@ inline void dkg_run_ceremony() {
 
 // Triggered by eq:key_rotation_trigger when T_{r_j} < T_min
 inline void dkg_rotate_keys(uint32_t revoked_rsu_node_index) {
-    if (g_disable_crypto) return; // crypto disabled via --disable_crypto -- no keys to rotate
+    if (g_disable_crypto) return;
+    ++g_key_epoch; // crypto disabled via --disable_crypto -- no keys to rotate
     std::vector<uint8_t> combined;
     uint32_t rekeyed = 0;
     for (uint32_t r = 0; r < N_RSUs; ++r) {

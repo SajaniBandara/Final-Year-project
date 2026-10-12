@@ -530,9 +530,11 @@ struct NodeKeyMaterial {
 };
 NodeKeyMaterial g_node_keys[total_size]; // sized to total_size
 
+static uint32_t g_key_epoch = 0;   // incremented by dkg_rotate_keys()
 struct PacketCryptoMeta {
     uint8_t  sig[OQS_SIG_ml_dsa_87_length_signature];
     size_t   sig_len          = 0;
+    uint32_t key_epoch        = 0;   // DKG rotation epoch the signature was made under (a rotation re-keys everyone; older records are stale, not forged)
     uint8_t  msg_digest[64]   = {};
     uint8_t  hmac_tag[64]     = {};
     double   sign_timestamp   = 0.0;
@@ -1451,6 +1453,7 @@ inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
         return false;
     }
     meta.sign_timestamp  = ts;
+    meta.key_epoch       = g_key_epoch;
     meta.signed_next_hop = next_hop;
     meta.signed_zone_id  = zone;
     meta.nonce           = fresh_nonce;
@@ -2295,7 +2298,10 @@ inline void crypto_batch_verify_tick() {
     std::vector<std::pair<uint32_t,uint32_t>> pending;
     double window = ns3::Simulator::Now().GetSeconds() - 0.050;
     for (auto& [key, meta] : g_packet_crypto)
-        if (meta.sign_timestamp >= window) pending.push_back(key);
+        // A rotation re-keys every node, so a record signed under an earlier epoch can no longer verify under the new key. That is a stale record, not
+        // a forged one: it is not part of the batch and must not be charged to its (honest) signer (gate 2026-10-12: 32 rotations in one A6 run, every
+        // honest batch failure traced to a record signed before a rotation).
+        if (meta.sign_timestamp >= window && meta.key_epoch == g_key_epoch) pending.push_back(key);
     if (!pending.empty()) {
         if (CRYPTO_DEBUG_LOG)
             std::cout << "[BATCH-TICK] t=" << ns3::Simulator::Now().GetSeconds()
