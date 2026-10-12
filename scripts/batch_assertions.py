@@ -95,6 +95,8 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
         if runs.get(m["tag"]) is not None: figs[m["exp"]].append(m)
     for exp, ms in figs.items():
         ref = None
+        _r = next((m for m in ms if m["arm"] not in ("ab1", "light") and not m.get("ablates_crypto")), None)   # the reference is an arm that does not ablate a switch itself
+        if _r is not None: ref = (_r["tag"], {k: v for k, v in runs[_r["tag"]]["cfg"].items() if k not in (SWEEP_KEYS | {"simTime", "tap", "sfto", "ride"} | ({"lstm_model"} if _r["arm"] in ("tap", "efade", "light") else set()))})
         for m in ms:
             cf = runs[m["tag"]]["cfg"]
             if m.get("ablates_crypto"):                          # AB4 and N3 'No Crypto' are the only arms allowed to turn crypto off

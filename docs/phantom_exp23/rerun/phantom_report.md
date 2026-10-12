@@ -1,516 +1,69 @@
 # phantom: end-of-paper report (commit d8196c7)
 
-## (i) failed assertions: 509 of 8097 checks
+## (i) failed assertions: 62 of 8103 checks
 
-- [e1] R1 ph_e1_A1_p20_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p20_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p20_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p20_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p20_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p20_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p20_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p20_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p40_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p40_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p40_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p40_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p40_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p40_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p40_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p40_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p60_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p60_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p60_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p60_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p60_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p60_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p60_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p60_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p80_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p80_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p80_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p80_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p80_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p80_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p80_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p80_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p100_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p100_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p100_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A1_p100_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p100_d25_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p100_d55_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p100_d100_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R1 ph_e1_A2_p100_d200_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e1] R5 ph_e1_benign_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p20_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p20_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p20_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p20_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p20_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p20_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p20_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p20_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A3_p20_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A4_p20_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p40_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p40_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p40_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p40_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p40_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p40_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p40_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p40_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A3_p40_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A4_p40_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p60_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p60_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p60_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p60_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p60_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p60_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p60_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p60_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A3_p60_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A4_p60_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p80_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p80_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p80_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p80_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p80_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p80_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p80_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p80_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A3_p80_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A4_p80_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p100_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p100_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p100_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A1_p100_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p100_d25_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p100_d55_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p100_d100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A2_p100_d200_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A3_p100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R5 ph_e1_A4_p100_light_do: configuration equals ph_e1_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e1] R3 A2_p20_d200/light vs full: same TP+FN -- 977 vs 983 -- **OPEN**
-- [e1] R3 A2_p40_d55/light vs full: same TP+FN -- 1565 vs 1528 -- **OPEN**
-- [e1] R3 A2_p40_d200/light vs full: same TP+FN -- 1570 vs 1506 -- **OPEN**
-- [e1] R3 A2_p60_d55/light vs full: same TP+FN -- 1928 vs 1895 -- **OPEN**
-- [e1] R3 A2_p60_d100/light vs full: same TP+FN -- 1954 vs 1973 -- **OPEN**
-- [e1] R3 A2_p60_d200/light vs full: same TP+FN -- 1981 vs 1968 -- **OPEN**
-- [e1] R3 A2_p80_d100/light vs full: same TP+FN -- 2086 vs 2166 -- **OPEN**
-- [e1] R3 A2_p80_d200/light vs full: same TP+FN -- 2152 vs 2203 -- **OPEN**
-- [e1] R3 A2_p100_d55/light vs full: same TP+FN -- 2358 vs 2363 -- **OPEN**
-- [e1] R3 A2_p100_d100/light vs full: same TP+FN -- 2255 vs 2270 -- **OPEN**
-- [e1] R3 A2_p100_d200/light vs full: same TP+FN -- 2428 vs 2371 -- **OPEN**
-- [e2] R1 ph_e2_v10_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v10_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v40_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v40_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v70_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v70_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v100_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v100_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v130_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v130_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v150_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R1 ph_e2_v150_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e2] R5 ph_e2_v10_benign_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v10_A1_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v10_A2_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v10_A3_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v10_A4_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v40_benign_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v40_A1_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v40_A2_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v40_A3_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v40_A4_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v70_benign_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v70_A1_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v70_A2_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v70_A3_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v70_A4_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v100_benign_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v100_A1_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v100_A2_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v100_A3_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v100_A4_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v130_benign_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v130_A1_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v130_A2_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v130_A3_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v130_A4_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v150_benign_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v150_A1_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v150_A2_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v150_A3_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R5 ph_e2_v150_A4_light_do: configuration equals ph_e2_v10_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e2] R3 v10_A2/light vs full: same TP+FN -- 1890 vs 1950 -- **OPEN**
-- [e2] R3 v40_A2/light vs full: same TP+FN -- 1554 vs 1558 -- **OPEN**
-- [e2] R3 v70_A2/light vs full: same TP+FN -- 1481 vs 1411 -- **OPEN**
-- [e2] R3 v100_A2/light vs full: same TP+FN -- 1467 vs 1532 -- **OPEN**
-- [e2] R3 v150_A2/light vs full: same TP+FN -- 1599 vs 1576 -- **OPEN**
-- [e3] R1 ph_e3_N100_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N100_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N160_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N160_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N220_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N220_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N280_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N280_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N340_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N340_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N400_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R1 ph_e3_N400_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e3] R5 ph_e3_N100_benign_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N100_A1_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N100_A2_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N100_A3_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N100_A4_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N160_benign_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N160_A1_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N160_A2_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N160_A3_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N160_A4_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N220_benign_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N220_A1_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N220_A2_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N220_A3_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N220_A4_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N280_benign_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N280_A1_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N280_A2_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N280_A3_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N280_A4_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N340_benign_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N340_A1_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N340_A2_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N340_A3_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N340_A4_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N400_benign_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N400_A1_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N400_A2_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N400_A3_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R5 ph_e3_N400_A4_light_do: configuration equals ph_e3_N100_benign_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e3] R3 N160_A2/light vs full: same TP+FN -- 597 vs 602 -- **OPEN**
-- [e3] R3 N220_A2/light vs full: same TP+FN -- 1109 vs 1146 -- **OPEN**
-- [e4] R1 ph_e4_r0p1_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p1_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p28_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p28_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p46_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p46_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p64_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p64_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p82_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r0p82_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r1p0_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R1 ph_e4_r1p0_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e4] R5 ph_e4_r0p1_A1_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p1_A2_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p28_A1_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p28_A2_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p46_A1_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p46_A2_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p64_A1_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p64_A2_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p82_A1_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r0p82_A2_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r1p0_A1_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_r1p0_A2_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_A3_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R5 ph_e4_A4_light_do: configuration equals ph_e4_r0p1_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e4] R3 r0.1_A2/light vs full: same TP+FN -- 682 vs 706 -- **OPEN**
-- [e4] R3 r0.46_A2/light vs full: same TP+FN -- 1325 vs 1439 -- **OPEN**
-- [e4] R3 r0.64_A2/light vs full: same TP+FN -- 1518 vs 1517 -- **OPEN**
-- [e4] R3 r0.82_A2/light vs full: same TP+FN -- 1511 vs 1468 -- **OPEN**
-- [e5] R1 ph_e5_A1_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e5] R1 ph_e5_A2_full_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [e5] R5 ph_e5_A1_light_do: configuration equals ph_e5_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e5] R5 ph_e5_A2_light_do: configuration equals ph_e5_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e5] R5 ph_e5_A3_light_do: configuration equals ph_e5_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [e5] R5 ph_e5_A4_light_do: configuration equals ph_e5_A1_full_do apart from the swept variables -- differences {'lrad_rsu': ('1', '0')} -- **OPEN**
-- [ab] R1 ph_ab13_v10_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v10_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v10_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v40_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v40_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v40_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v60_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v60_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v60_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v70_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v70_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v70_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v100_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v100_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v100_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v130_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v130_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v130_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v140_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v140_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v140_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v150_d18_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v150_d21_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R1 ph_ab13_v150_d25_adaptive_do: build commit == d8196c7 and clean -- events=d8196c7 csv=n/a -- **OPEN**
-- [ab] R5 ph_ab4_A2_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_A2_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A2_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_A4_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A2_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p20_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p20_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p40_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p60_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p60_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p80_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p80_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p100_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_benign_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab4_benign_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_benign_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab7_benign_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_benign_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab8_benign_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_benign_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab9_benign_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_benign_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab10_benign_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_benign_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab12_benign_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A2_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A2_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A4_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot1_A4_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A1_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A1_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A2_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A2_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A3_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A3_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A4_p40_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab11rot0_A4_p100_cl: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v10_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v10_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v10_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v10_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v10_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v10_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v40_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v40_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v40_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v40_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v40_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v40_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v60_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v60_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v60_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v60_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v60_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v60_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v70_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v70_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v70_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v70_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v70_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v70_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v100_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v100_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v100_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v100_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v100_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v100_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v130_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v130_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v130_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v130_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v130_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v130_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v140_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v140_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v140_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v140_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v140_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v140_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v150_d18_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v150_d18_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v150_d21_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v150_d21_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v150_d25_adaptive_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
-- [ab] R5 ph_ab13_v150_d25_static_do: configuration equals ph_ab1_A1_p20_do apart from the swept variables -- differences {'lrad_obu': ('0', '1')} -- **OPEN**
+- [e1] R3 A2_p20_d200/light vs full: same TP+FN -- 977 vs 983 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p40_d55/light vs full: same TP+FN -- 1565 vs 1528 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p40_d200/light vs full: same TP+FN -- 1570 vs 1506 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p60_d55/light vs full: same TP+FN -- 1928 vs 1895 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p60_d100/light vs full: same TP+FN -- 1954 vs 1973 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p60_d200/light vs full: same TP+FN -- 1981 vs 1968 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p80_d100/light vs full: same TP+FN -- 2086 vs 2166 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p80_d200/light vs full: same TP+FN -- 2152 vs 2203 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p100_d55/light vs full: same TP+FN -- 2358 vs 2363 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p100_d100/light vs full: same TP+FN -- 2255 vs 2270 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e1] R3 A2_p100_d200/light vs full: same TP+FN -- 2428 vs 2371 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e2] R3 v10_A2/light vs full: same TP+FN -- 1890 vs 1950 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e2] R3 v40_A2/light vs full: same TP+FN -- 1554 vs 1558 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e2] R3 v70_A2/light vs full: same TP+FN -- 1481 vs 1411 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e2] R3 v100_A2/light vs full: same TP+FN -- 1467 vs 1532 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e2] R3 v150_A2/light vs full: same TP+FN -- 1599 vs 1576 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e3] R3 N160_A2/light vs full: same TP+FN -- 597 vs 602 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e3] R3 N220_A2/light vs full: same TP+FN -- 1109 vs 1146 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e4] R3 r0.1_A2/light vs full: same TP+FN -- 682 vs 706 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e4] R3 r0.46_A2/light vs full: same TP+FN -- 1325 vs 1439 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e4] R3 r0.64_A2/light vs full: same TP+FN -- 1518 vs 1517 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [e4] R3 r0.82_A2/light vs full: same TP+FN -- 1511 vs 1468 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
 - [ab] R3 A1_p20_d100/ab1 vs full: same TP+FN -- 326 vs 333 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.
-- [ab] R3 A2_p20_d100/ab1 vs full: same TP+FN -- 967 vs 973 -- **OPEN**
+- [ab] R3 A2_p20_d100/ab1 vs full: same TP+FN -- 967 vs 973 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
 - [ab] R3 A1_p40_d100/ab1 vs full: same TP+FN -- 517 vs 540 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.
-- [ab] R3 A2_p40_d100/ab1 vs full: same TP+FN -- 1503 vs 1553 -- **OPEN**
-- [ab] R3 A2_p40_d100/ab10 vs full: same TP+FN -- 1576 vs 1553 -- **OPEN**
+- [ab] R3 A2_p40_d100/ab1 vs full: same TP+FN -- 1503 vs 1553 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p40_d100/ab10 vs full: same TP+FN -- 1576 vs 1553 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
 - [ab] R3 A1_p60_d100/ab1 vs full: same TP+FN -- 517 vs 540 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.
-- [ab] R3 A2_p60_d100/ab1 vs full: same TP+FN -- 1905 vs 1973 -- **OPEN**
-- [ab] R3 A2_p60_d100/ab7 vs full: same TP+FN -- 1954 vs 1973 -- **OPEN**
-- [ab] R3 A2_p60_d100/ab10 vs full: same TP+FN -- 1919 vs 1973 -- **OPEN**
+- [ab] R3 A2_p60_d100/ab1 vs full: same TP+FN -- 1905 vs 1973 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p60_d100/ab7 vs full: same TP+FN -- 1954 vs 1973 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p60_d100/ab10 vs full: same TP+FN -- 1919 vs 1973 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
 - [ab] R3 A1_p80_d100/ab1 vs full: same TP+FN -- 969 vs 950 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.
-- [ab] R3 A2_p80_d100/ab1 vs full: same TP+FN -- 2097 vs 2166 -- **OPEN**
-- [ab] R3 A2_p80_d100/ab7 vs full: same TP+FN -- 2086 vs 2166 -- **OPEN**
-- [ab] R3 A2_p80_d100/ab10 vs full: same TP+FN -- 2107 vs 2166 -- **OPEN**
+- [ab] R3 A2_p80_d100/ab1 vs full: same TP+FN -- 2097 vs 2166 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p80_d100/ab7 vs full: same TP+FN -- 2086 vs 2166 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p80_d100/ab10 vs full: same TP+FN -- 2107 vs 2166 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
 - [ab] R3 A1_p100_d100/ab1 vs full: same TP+FN -- 1340 vs 1289 -- Inferred cause (not isolated by a controlled run): the full arm carries OBU escalation messages (5,617 per A1 p40 run) that tap/AB1 arms do not; at A1 p40 TAP and AB1 both give 517 positives against 550 for full, consistent with that traffic shifting channel contention and so the count of attack actions that reach an honest node. M1 across such a pair is over different positive sets (mean |diff| 4.5 %, max 18.7 % over the 40 pairs); quote it with both TP+FN counts.
-- [ab] R3 A2_p100_d100/ab1 vs full: same TP+FN -- 2291 vs 2270 -- **OPEN**
-- [ab] R3 A2_p100_d100/ab7 vs full: same TP+FN -- 2255 vs 2270 -- **OPEN**
-- [ab] R3 A2_p100_d100/ab10 vs full: same TP+FN -- 2255 vs 2270 -- **OPEN**
-- [ab] R3 v10_d18/ab13 vs full: same TP+FN -- 306 vs 296 -- **OPEN**
-- [ab] R3 v10_d21/ab13 vs full: same TP+FN -- 307 vs 284 -- **OPEN**
-- [ab] R3 v10_d25/ab13 vs full: same TP+FN -- 306 vs 302 -- **OPEN**
-- [ab] R3 v40_d18/ab13 vs full: same TP+FN -- 327 vs 274 -- **OPEN**
-- [ab] R3 v40_d21/ab13 vs full: same TP+FN -- 302 vs 298 -- **OPEN**
-- [ab] R3 v40_d25/ab13 vs full: same TP+FN -- 303 vs 300 -- **OPEN**
-- [ab] R3 v60_d18/ab13 vs full: same TP+FN -- 301 vs 276 -- **OPEN**
-- [ab] R3 v60_d21/ab13 vs full: same TP+FN -- 297 vs 277 -- **OPEN**
-- [ab] R3 v60_d25/ab13 vs full: same TP+FN -- 298 vs 286 -- **OPEN**
-- [ab] R3 v70_d18/ab13 vs full: same TP+FN -- 290 vs 287 -- **OPEN**
-- [ab] R3 v70_d21/ab13 vs full: same TP+FN -- 302 vs 293 -- **OPEN**
-- [ab] R3 v70_d25/ab13 vs full: same TP+FN -- 282 vs 283 -- **OPEN**
-- [ab] R3 v100_d18/ab13 vs full: same TP+FN -- 270 vs 265 -- **OPEN**
-- [ab] R3 v100_d21/ab13 vs full: same TP+FN -- 272 vs 260 -- **OPEN**
-- [ab] R3 v100_d25/ab13 vs full: same TP+FN -- 251 vs 242 -- **OPEN**
-- [ab] R3 v130_d21/ab13 vs full: same TP+FN -- 250 vs 260 -- **OPEN**
-- [ab] R3 v130_d25/ab13 vs full: same TP+FN -- 219 vs 245 -- **OPEN**
-- [ab] R3 v140_d18/ab13 vs full: same TP+FN -- 260 vs 259 -- **OPEN**
-- [ab] R3 v140_d21/ab13 vs full: same TP+FN -- 267 vs 252 -- **OPEN**
-- [ab] R3 v140_d25/ab13 vs full: same TP+FN -- 251 vs 258 -- **OPEN**
-- [ab] R3 v150_d18/ab13 vs full: same TP+FN -- 228 vs 279 -- **OPEN**
-- [ab] R3 v150_d21/ab13 vs full: same TP+FN -- 247 vs 249 -- **OPEN**
-- [ab] R3 v150_d25/ab13 vs full: same TP+FN -- 260 vs 269 -- **OPEN**
+- [ab] R3 A2_p100_d100/ab1 vs full: same TP+FN -- 2291 vs 2270 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p100_d100/ab7 vs full: same TP+FN -- 2255 vs 2270 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 A2_p100_d100/ab10 vs full: same TP+FN -- 2255 vs 2270 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v10_d18/ab13 vs full: same TP+FN -- 306 vs 296 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v10_d21/ab13 vs full: same TP+FN -- 307 vs 284 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v10_d25/ab13 vs full: same TP+FN -- 306 vs 302 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v40_d18/ab13 vs full: same TP+FN -- 327 vs 274 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v40_d21/ab13 vs full: same TP+FN -- 302 vs 298 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v40_d25/ab13 vs full: same TP+FN -- 303 vs 300 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v60_d18/ab13 vs full: same TP+FN -- 301 vs 276 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v60_d21/ab13 vs full: same TP+FN -- 297 vs 277 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v60_d25/ab13 vs full: same TP+FN -- 298 vs 286 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v70_d18/ab13 vs full: same TP+FN -- 290 vs 287 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v70_d21/ab13 vs full: same TP+FN -- 302 vs 293 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v70_d25/ab13 vs full: same TP+FN -- 282 vs 283 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v100_d18/ab13 vs full: same TP+FN -- 270 vs 265 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v100_d21/ab13 vs full: same TP+FN -- 272 vs 260 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v100_d25/ab13 vs full: same TP+FN -- 251 vs 242 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v130_d21/ab13 vs full: same TP+FN -- 250 vs 260 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v130_d25/ab13 vs full: same TP+FN -- 219 vs 245 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v140_d18/ab13 vs full: same TP+FN -- 260 vs 259 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v140_d21/ab13 vs full: same TP+FN -- 267 vs 252 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v140_d25/ab13 vs full: same TP+FN -- 251 vs 258 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v150_d18/ab13 vs full: same TP+FN -- 228 vs 279 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v150_d21/ab13 vs full: same TP+FN -- 247 vs 249 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
+- [ab] R3 v150_d25/ab13 vs full: same TP+FN -- 260 vs 269 -- expected since local suspension went ON (2026-10-12): an arm without the OBU engine / without the same mechanism does not hold the flagged flow, so the attacker's trajectory and hence the number of attack actions differ between the arms
 
 ## (ii) ablation points where the ablated arm beats the full arm on its own metric by more than the CI
 
