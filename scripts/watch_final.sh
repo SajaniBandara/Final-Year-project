@@ -8,10 +8,13 @@ R=os.path.expanduser('~/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/')
 d=b=0
 for f in glob.glob(R+'rc_ph_*.txt')+glob.glob(R+'rc_vg_*.txt'):
     if any(x in f for x in ('_g3_','_rb_','_bf_')): continue
-    ev=glob.glob(R+'events_Attack*_'+os.path.basename(f)[3:-4]+'.csv')
-    if ev and open(ev[0]).readline().strip()=='# commit=d8196c7':
-        if open(f).read().strip()=='0': d+=1
-        else: b+=1
+    try:
+        ev=glob.glob(R+'events_Attack*_'+os.path.basename(f)[3:-4]+'.csv')
+        if ev and open(ev[0]).readline().strip()=='# commit=d8196c7':
+            if open(f).read().strip()=='0': d+=1
+            else: b+=1
+    except OSError:
+        pass
 print(d,b)
 PY
 }
