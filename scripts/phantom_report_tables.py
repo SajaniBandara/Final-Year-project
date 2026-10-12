@@ -27,7 +27,16 @@ def row_for(cfg_of, a, n=200):
     r = dict(variant=f"S{a}")
     r["full_M1"], r["full_DR"], r["full_FPR"] = cell(full); r["baseline"] = bn; r["base_M1"], r["base_DR"], r["base_FPR"] = cell(b); r["light_M1"], r["light_DR"], r["light_FPR"] = cell(lt)
     return r
+DP_VARIANTS = ("S2", "S4")   # data-plane variants: no FlowMod is issued, so UFCR does not apply (supervisor 2026-10-12, item d)
+def finalize(r):
+    """UFCR n/a for the data-plane variants; at p = 100 there are no benign nodes, so only DR is shown (M1 and FPR undefined)."""
+    if r.get("variant") in DP_VARIANTS and "UFCR" in r: r["UFCR"] = "n/a"
+    if str(r.get("p", "")) == "100":
+        for k in list(r):
+            if k.endswith("_M1") or k.endswith("_FPR"): r[k] = "n/a (p=100: DR only)"
+    return r
 def write(name, rows):
+    rows = [finalize(r) for r in rows]
     keys = []
     for r in rows:
         for k in r:
