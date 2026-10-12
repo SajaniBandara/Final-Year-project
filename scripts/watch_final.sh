@@ -28,7 +28,7 @@ while true; do
   free=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
   if [ "$b" -gt 0 ]; then echo "ALERT $b non-zero rc (done $d)"; exit 0; fi
   if [ "$free" -lt 20 ]; then echo "ALERT disk free ${free}G (done $d)"; exit 0; fi
-  if [ "$(pgrep -fc 'rerun_phantom.py --run|rerun_vanguard.py --run|restart_chain_wide|launch_final_chain')" -eq 0 ]; then echo "launcher gone: done $d"; exit 0; fi
-  if [ $((d/50)) -gt $((last/50)) ]; then echo "progress: $d done, load $(cut -d' ' -f1 /proc/loadavg), free ${free}G, workers $(pgrep -fc 'build/scratch/routing/routing --N_Veh')"; exit 0; fi
+  if [ "$(pgrep -fc 'rerun_phantom.py --run|rerun_vanguard.py --run|rerun_nexus.py --run|restart_chain_wide|launch_final_chain')" -eq 0 ]; then echo "launcher gone: done $d"; exit 0; fi
+  if [ $((d/50)) -gt $((last/50)) ]; then echo "progress: $d done, load $(cut -d' ' -f1 /proc/loadavg), free ${free}G, workers $(pgrep -fc 'routing(.real)? --N_Veh')"; exit 0; fi
   sleep 60
 done

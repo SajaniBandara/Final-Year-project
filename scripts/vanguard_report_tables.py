@@ -32,6 +32,13 @@ def method_row(x, cfg_of, methods, n_of=lambda x: 200):
             r["macro_M1"] = f3(sum(v["M1"] for v in ok) / 4); r["macro_DR"] = f3(sum(v["DR"] for v in ok) / 4); r["macro_FPR"] = f3(sum(v["FPR"] for v in ok) / 4)
         rows.append(r)
     return rows
+def dr_only_at_p100(rows, pkey):
+    """At p = 100 there are no benign nodes: M1 and FPR are undefined, only DR is shown (supervisor 2026-10-12, item d)."""
+    for r in rows:
+        if str(r.get(pkey, "")) == "100":
+            for k in list(r):
+                if k.endswith("_M1") or k.endswith("_FPR") or k in ("macro_M1", "macro_FPR"): r[k] = "n/a (p=100: DR only)"
+    return rows
 def write(name, rows):
     keys = []
     for r in rows:
@@ -45,7 +52,7 @@ rows = []
 for it in (25, 50, 100):
     for p in (20, 40, 60, 80, 100):
         for r in method_row(p, lambda a, p=p, it=it: f"e1_A{a}_p{p}_i{it}", M): r["intensity_pct"] = it; rows.append(r)
-write("vanguard_exp1.csv", rows)
+write("vanguard_exp1.csv", dr_only_at_p100(rows, "x"))
 rows = []
 for s in (10, 40, 70, 100, 130, 150): rows += method_row(s, lambda a, s=s: f"e2_v{s}_A{a}", M)
 write("vanguard_exp2.csv", rows)
@@ -80,4 +87,30 @@ for p in (20, 40, 60, 80, 100):
             u = [float(c["UFCR"]) / 100 for c in (cl[0], cl[2]) if c and c.get("UFCR") not in (None, "", "nan")]
             r["UFCR_CP"] = f3(sum(u) / len(u)) if u else ""
         rows.append(r)
-write("vanguard_ablations.csv", rows)
+write("vanguard_ablations.csv", dr_only_at_p100(rows, "p"))
+# ---- closed-loop metric table (M3 UCR, M4 containment latency, M6 total verification time, M12 witness precision/recall) with the honest quarantines beside it
+def cl_metrics(tag, n=200):
+    c = last(tag)
+    if not c: return None
+    f = glob.glob(str(RES / f"events_Attack*_{tag}.csv"))
+    ev = es.parse(f[0]); NV = n
+    atk = {x for (cc, x) in ev["act"] if NV <= x < NV + 64} | {x for x in ev["atk"] if x >= NV}
+    vatk = {x for x in ev["atk"] if x < NV}
+    qh = sum(1 for x in ev["qua"] if x < NV and x not in vatk)
+    qt = sum(1 for x in ev["qua"] if x in atk or x in vatk)
+    na = len(atk) + len(vatk)
+    return dict(M3_UCR=c.get("avg_UCR", ""), M4_lat_quarantine_ms=c.get("lmit_lat_quarantine_ms", ""), M6_total_ms=c.get("m6_total_ms", ""),
+                M12_WAP_precision=c.get("WAP_precision", ""), M12_WAP_recall=c.get("WAP_recall", ""),
+                attackers=na, contained=qt, contained_pct=(f"{100.0 * qt / na:.0f}" if na else ""), honest_vehicles_quarantined=qh, honest_pct_of_200=f"{100.0 * qh / NV:.1f}")
+rows = []
+for it in (25, 50, 100):
+    for p in (20, 40, 60, 80, 100):
+        for a in HF:
+            m = cl_metrics(f"vg_e1_A{a}_p{p}_i{it}_full_cl")
+            if m: rows.append(dict(variant=f"S{a}", p=p, intensity_pct=it, **m))
+write("vanguard_metrics_cl.csv", rows)
+rows = []
+for a in HF:
+    m = cl_metrics(f"vg_e5_A{a}_full_cl")
+    if m: rows.append(dict(variant=f"S{a}", p=40, **m))
+write("vanguard_metrics_cl_exp5.csv", rows)
