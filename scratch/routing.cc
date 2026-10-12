@@ -115611,6 +115611,16 @@ inline void ev_alarm_attributed(uint32_t raw_node, uint32_t src_bit, int window_
 	// Contained nodes are no longer accused (supervisor 2026-10-10, audit c): once a node (or the RSU a vehicle is attributed to) is quarantined with
 	// enforcement on, MOBIGUARD's own detectors raise no further alarm against it. The raw firing above is still counted. Baselines (TAP, SFTO,
 	// FADE) keep their own accounting. No effect in detection-only runs (quarantine_blocks is false there).
+	// LSTM corroboration (supervisor 2026-10-12, "the blame lands on the node that saw or sent the packet"): the per-RSU LSTM signal describes an
+	// RSU's window, not a sender, so on its own it accuses whichever node happened to forward through an anomalous RSU. It is credited to a node only
+	// when a rule signature (S1-S8, R_anom, witness quorum) accused that node within the alarm window. --lstm_corroborate=0 restores the old crediting.
+	static std::map<uint32_t, int> s_last_rule_accused;
+	if (sn != UINT32_MAX && src_bit != DSRC_LSTM && src_bit < EV_SRC_TAP) s_last_rule_accused[sn] = (int)ev_cycle();
+	if (src_bit == DSRC_LSTM && g_lstm_corroborate)
+	{
+		auto ia = s_last_rule_accused.find(sn);
+		if (sn == UINT32_MAX || ia == s_last_rule_accused.end() || (int)ev_cycle() - ia->second >= window_cycles) return;
+	}
 	const bool contained = (src_bit < EV_SRC_TAP) && (quarantine_blocks(raw_node) || (sn != UINT32_MAX && quarantine_blocks(sn)));
 	if (!contained && sn != UINT32_MAX && sn >= N_Vehicles && sn < N_Vehicles + N_RSUs) ev_alarm(sn, src_bit, window_cycles);
 }
@@ -142941,6 +142951,7 @@ int main(int argc, char *argv[])
     cmd.AddValue("nolstm_mode", "NEXUS N3 No-LSTM: per-feature global benign 99th-percentile detector replaces the LSTM (needs --feature_p99_file)", g_nolstm_mode);
     cmd.AddValue("feature_p99_file", "JSON {\"p99\": [11 numbers]} for --nolstm_mode", g_feat_p99_file);
     cmd.AddValue("s1_confirm_k", "S1 alarm scored after RSU.Confirm: distinct reporting vehicles per cycle accusing the same sender (1 = legacy, OBU decision scored directly)", g_s1_confirm_k);
+	cmd.AddValue("lstm_corroborate", "credit an LSTM alarm to a node only if a rule signature accused it within the window (1) or to any sender through the anomalous RSU (0)", g_lstm_corroborate);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);

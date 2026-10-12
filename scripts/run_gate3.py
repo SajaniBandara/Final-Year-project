@@ -22,6 +22,8 @@ def jobs():
                 for arm, mode, extra in (("full", "do", []), ("full", "cl", []), ("ab1", "do", ["--enable_lrad_obu=0"]), ("ab1", "cl", ["--enable_lrad_obu=0"]),
                                          ("ab6", "do", ["--enable_witness_mechanism=0"]), ("ab6", "cl", ["--enable_witness_mechanism=0"])):
                     j = vg.J("g3", f"A{a}_p{p}_s{seed}", arm, mode, a, p, extra=extra + ["--ev_diag=1"]); j["seed"] = seed; j["tag"] = "vg_" + j["tag"][3:]; L.append(j)
+    import os
+    if os.environ.get("GATE_ROUND3"): L = [j for j in L if not (j["arm"] in ("tap", "ab6") or (j["arm"] == "ab1" and j["mode"] == "cl"))]
     tags = [j["tag"] for j in L]; assert len(tags) == len(set(tags))
     return L
 
