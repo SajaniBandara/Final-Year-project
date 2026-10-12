@@ -1501,6 +1501,7 @@ inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
 // is_batch_call: true when called from batch_verify_mldsa87() (50ms tick),
 //                false when called at packet receive time (MacRx callback).
 //                Logged as batch=0/1 so timing tools can distinguish the two call sites.
+static int g_last_verify_reason = 0;   // 0 pass, 1 no record, 2 broadcast skip (next hop differs), 3 signature rejected, 4 other
 inline bool mldsa87_verify(uint32_t claimed_signer, uint32_t pkt_id,
                             uint32_t next_hop, uint32_t seq,
                             bool is_batch_call = false,
@@ -1521,7 +1522,9 @@ inline bool mldsa87_verify(uint32_t claimed_signer, uint32_t pkt_id,
     // exactly, or a genuinely-signed packet would never be found.
     uint32_t msg_id = crypto_msg_key(pkt_id, seq);
     auto it = g_packet_crypto.find({claimed_signer, msg_id});
+    g_last_verify_reason = 4;
     if (it == g_packet_crypto.end() || it->second.sig_len == 0) {
+        g_last_verify_reason = 1;
         if (CRYPTO_DEBUG_LOG)
             std::cout << "[CRYPTO-VERIFY] claimed=" << claimed_signer
                       << " pkt=" << pkt_id << " flow=" << seq
@@ -1535,6 +1538,7 @@ inline bool mldsa87_verify(uint32_t claimed_signer, uint32_t pkt_id,
     // packets in sig_valid_rate — they would always fail and dilute the metric.
     if (it->second.signed_next_hop != (uint32_t)-1 && next_hop != it->second.signed_next_hop) {
         if (out_broadcast_skip) *out_broadcast_skip = true;
+        g_last_verify_reason = 2;
         if (CRYPTO_DEBUG_LOG)
             std::cout << "[CRYPTO-VERIFY] claimed=" << claimed_signer
                       << " pkt=" << pkt_id << " flow=" << seq
@@ -1560,6 +1564,7 @@ inline bool mldsa87_verify(uint32_t claimed_signer, uint32_t pkt_id,
 
     bool ok = sig_verify_any(sig, claimed_signer, digest, it->second.sig, it->second.sig_len);
     it->second.sig_valid = ok;
+    g_last_verify_reason = ok ? 0 : 3;
     g_verify_attempts++;
     if (ok) g_verify_passed++;
 
@@ -1934,7 +1939,8 @@ inline BatchVerifyResult batch_verify_mldsa87(
             res.passed = false; g_batch_failed_senders.insert(node);
             if (g_ev_diag && it_bv != g_packet_crypto.end() && node < (uint32_t)total_size) {   // attribution audit: whose signature failed the batch, and why it might
                 std::ostringstream _b; _b << ((passive_hf_malicious_nodes[node] || active_hf_malicious_nodes[node]) ? 1 : 0) << ":" << nh << ":"
-                                          << (long)((ns3::Simulator::Now().GetSeconds() - it_bv->second.sign_timestamp) * 1000.0) << ":" << (it_bv->second.sig_len);
+                                          << (long)((ns3::Simulator::Now().GetSeconds() - it_bv->second.sign_timestamp) * 1000.0) << ":" << (it_bv->second.sig_len)
+                                          << ":" << g_last_verify_reason << ":" << it_bv->second.signed_next_hop << ":" << pkt;
                 ev_misc(node, "BATCHF", _b.str());
             }
         }
