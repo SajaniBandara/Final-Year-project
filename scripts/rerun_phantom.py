@@ -20,13 +20,15 @@ def J(exp, cfg, arm, mode, attack, pct, **kw):
     # Supervisor 2026-10-12: the paper's compromise ladder (1,2,3,4 controllers at <33, 33, 66, 100) acts in EVERY arm of every variant, so the same attack
     # is applied whichever mechanism is ablated. The 33 % gate is gone; A1/A3 carry the ladder natively, the flag extends it to A2/A4.
     if attack != 0 and arm != "tap" and "--ab_compromise_model=1" not in extra: extra.append("--ab_compromise_model=1")
+    # 2026-10-12: the baselines ride inside the full detection-only run (SFTO on A3/A4 as before, TAP now on A1/A2), scored from the same event log by
+    # their own alarm bit, so TP+FN match by construction. There is no separate TAP run any more.
+    if arm == "full" and attack in (1, 2) and mode == "do": extra.append("--enable_tap=1")
     if arm == "full" and attack in (3, 4) and mode == "do": extra.append("--enable_sfto=1")      # SFTO rides in the A3/A4 detection-only LRAD run
     return dict(tag=tag, paper="PHANTOM", exp=exp, cfg=cfg, arm=arm, mode=mode, attack=attack, pct=pct, extra=extra, **kw)
 
 def trio(exp, cfg, attack, pct, **kw):
     """LRAD DO + CL, plus TAP DO for the timing variants."""
     out = [J(exp, cfg, "full", "do", attack, pct, **kw), J(exp, cfg, "full", "cl", attack, pct, **kw)]
-    if attack in (1, 2): out.append(J(exp, cfg, "tap", "do", attack, pct, **kw))
     return out
 
 def jobs():
@@ -80,7 +82,7 @@ def jobs():
     # ---- Lightweight PHANTOM (SOTA configuration): OBU mode only, HMAC-SHA3-512, no ML-DSA/STARK/LSTM/witness/quarantine. One detection-only twin
     # per full-arm detection-only run of Exp 1-5 (M1, M2, M6 come from it; M4 is undefined without quarantine).
     for j in [x for x in L if x["arm"] == "full" and x["mode"] == "do" and x["exp"] in ("e1", "e2", "e3", "e4", "e5")]:
-        k = dict(j); k["arm"] = "light"; k["tag"] = j["tag"].replace("_full_do", "_light_do"); k["extra"] = list(j["extra"]) + ["--lightweight_mode=1"]
+        k = dict(j); k["arm"] = "light"; k["tag"] = j["tag"].replace("_full_do", "_light_do"); k["extra"] = [x for x in j["extra"] if x not in ("--enable_tap=1", "--enable_sfto=1")] + ["--lightweight_mode=1"]
         L.append(k)
     # ---- AB13 (S1 only, A1 CP): mobility-adjusted vs static threshold. Static cutoff = median of S1's own computed threshold over a benign run on the
     # 60 km/h trace (calibrated once, 2026-10-11: 84,999 samples, median 24.578 ms, p5 12.4, p95 36.7). Speeds 10, 60, 140 km/h x injected delays

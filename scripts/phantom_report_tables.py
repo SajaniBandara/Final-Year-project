@@ -21,7 +21,7 @@ def cell(s): return ("", "", "") if s is None else (f3(s["M1"]), f3(s["DR"]), f3
 def row_for(cfg_of, a, n=200):
     base = cfg_of(a)
     full = score(f"ph_{base}_full_do", n, None)
-    if a in (1, 2): b = score(f"ph_{base}_tap_do", n, 1 << 14); bn = "TAP"
+    if a in (1, 2): b = score(f"ph_{base}_full_do", n, 1 << 14); bn = "TAP"
     else: b = score(f"ph_{base}_full_do", n, 1 << 15); bn = "SFTO"
     lt = score(f"ph_{base}_light_do", n, None)
     r = dict(variant=f"S{a}")
