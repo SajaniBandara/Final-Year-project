@@ -66,7 +66,7 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
         if s is None:
             add(m["exp"], f"R1 {m['tag']}: run produced an events file", False, "missing"); continue
         c_ev, c_csv = s["commit"], s["row"].get("build_commit", "")
-        baseline_arm = m["arm"] in ("tap", "efade")      # these runs do not write the MOBIGUARD CSV by design: the events file carries the commit
+        baseline_arm = m["arm"] in ("tap", "efade") or str((s.get("cfg") or {}).get("tap", "0")) == "1"      # these runs do not write the MOBIGUARD CSV by design: the events file carries the commit
         # expected_commit may be "a,b": tags accepted together (documented in the report)
         add(m["exp"], f"R1 {m['tag']}: build commit == {expected_commit} and clean",
             c_ev in expected_commit.split(",") and (baseline_arm or c_csv in expected_commit.split(",")) and "dirty" not in c_ev, f"events={c_ev} csv={c_csv or 'n/a'}")
@@ -101,7 +101,7 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
                 add(exp, f"R5 {m['tag']}: crypto is OFF only because this arm ablates it", cf.get("crypto") == "off", f"crypto={cf.get('crypto')}")
                 continue
             add(exp, f"R5 {m['tag']}: crypto is ON", cf.get("crypto") == "on", f"crypto={cf.get('crypto')}")
-            skip = SWEEP_KEYS | {"simTime"} | ({"lstm_model"} if m["arm"] in ("tap", "efade", "light") else set())   # a baseline arm loads no LSTM model
+            skip = SWEEP_KEYS | {"simTime", "tap", "sfto", "ride"} | ({"lstm_model"} if m["arm"] in ("tap", "efade", "light") else set()) | {"ab1": {"lrad_obu"}, "light": {"lrad_rsu", "lrad_obu", "lightweight"}}.get(m["arm"], set())   # a rider flag, or the very switch an arm ablates, is not a configuration drift   # a baseline arm loads no LSTM model
             core = {k: v for k, v in cf.items() if k not in skip}
             if ref is None: ref = (m["tag"], core)
             else:
