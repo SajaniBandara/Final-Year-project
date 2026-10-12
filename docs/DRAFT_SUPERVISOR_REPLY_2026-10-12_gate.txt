@@ -30,4 +30,4 @@ Running now, tag d8196c7
 
 Not done yet
 - UFCR n/a for data-plane variants and DR only at p = 100 in the tables; M3, M4, M6, M12 (HF) and M4, M6, M7, M11 (NEXUS) from the closed-loop runs. These are report changes, done when the runs finish.
-- Per-variant Hydra table is in the doc; no rerun.
+- Hydra per-variant table (so saturated cells show) is still to be added to the document; no rerun.
