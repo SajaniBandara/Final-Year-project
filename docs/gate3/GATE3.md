@@ -30,14 +30,14 @@
 | A2 | p40 | s3 | ab1 | 0.508 | 0.296 | 0.000 | 3 | 0 | 3 | 0 | 1409 |
 | A2 | p40 | s3 | full | 0.938 | 0.903 | 0.001 | 9 | 3 | 9 | 0 | 1461 |
 | A2 | p40 | s3 | tap | 0.776 | 0.671 | 0.005 | 36 | 0 | 0 | 0 | 1409 |
-| A4 | p20 | s2 | ab1 | 0.861 | 0.856 | 0.001 | 5 | 0 | 0 | 5 | 4496 |
-| A4 | p20 | s2 | full | 0.865 | 0.861 | 0.002 | 7 | 1 | 0 | 6 | 4496 |
-| A4 | p20 | s3 | ab1 | 0.952 | 0.948 | 0.002 | 8 | 0 | 0 | 8 | 3902 |
-| A4 | p20 | s3 | full | 0.953 | 0.954 | 0.005 | 25 | 0 | 0 | 25 | 3902 |
-| A4 | p40 | s2 | ab1 | 0.824 | 0.834 | 0.001 | 2 | 0 | 0 | 2 | 5067 |
-| A4 | p40 | s2 | full | 0.826 | 0.836 | 0.000 | 0 | 0 | 0 | 0 | 5067 |
-| A4 | p40 | s3 | ab1 | 0.868 | 0.873 | 0.001 | 3 | 0 | 0 | 3 | 4865 |
-| A4 | p40 | s3 | full | 0.870 | 0.875 | 0.001 | 4 | 0 | 0 | 4 | 4847 |
+| A4 | p20 | s2 | ab1 | 0.860 | 0.853 | 0.000 | 0 | 0 | 0 | 0 | 4496 |
+| A4 | p20 | s2 | full | 0.867 | 0.861 | 0.000 | 1 | 1 | 0 | 0 | 4496 |
+| A4 | p20 | s3 | ab1 | 0.954 | 0.948 | 0.000 | 0 | 0 | 0 | 0 | 3902 |
+| A4 | p20 | s3 | full | 0.956 | 0.951 | 0.000 | 0 | 0 | 0 | 0 | 3902 |
+| A4 | p40 | s2 | ab1 | 0.824 | 0.834 | 0.000 | 0 | 0 | 0 | 0 | 5067 |
+| A4 | p40 | s2 | full | 0.825 | 0.835 | 0.000 | 0 | 0 | 0 | 0 | 5067 |
+| A4 | p40 | s3 | ab1 | 0.868 | 0.873 | 0.000 | 0 | 0 | 0 | 0 | 4865 |
+| A4 | p40 | s3 | full | 0.864 | 0.869 | 0.000 | 0 | 0 | 0 | 0 | 4847 |
 | A6 | p20 | s2 | ab1 | 0.480 | 0.398 | 0.006 | 25 | 0 | 0 | 5 | 4579 |
 | A6 | p20 | s2 | ab6 | 0.465 | 0.389 | 0.004 | 14 | 0 | 0 | 3 | 4848 |
 | A6 | p20 | s2 | full | 0.457 | 0.378 | 0.003 | 13 | 0 | 0 | 2 | 4848 |
@@ -84,37 +84,37 @@
 | A2 | p40 | s3 | ab1 | 0 | 0.0 | 0 | 130 | 81 | 62 | 0.470 |
 | A2 | p40 | s3 | full | 0 | 0.0 | 0 | 129 | 91 | 71 | 0.785 |
 | A4 | p20 | s2 | ab1 | 0 | 0.0 | 0 | 40 | 0 | 0 | 0.861 |
-| A4 | p20 | s2 | full | 0 | 0.0 | 0 | 40 | 18 | 45 | 0.520 |
+| A4 | p20 | s2 | full | 0 | 0.0 | 0 | 40 | 18 | 45 | 0.523 |
 | A4 | p20 | s3 | ab1 | 0 | 0.0 | 0 | 37 | 0 | 0 | 0.952 |
-| A4 | p20 | s3 | full | 0 | 0.0 | 0 | 37 | 19 | 51 | 0.512 |
+| A4 | p20 | s3 | full | 0 | 0.0 | 0 | 37 | 19 | 51 | 0.520 |
 | A4 | p40 | s2 | ab1 | 0 | 0.0 | 0 | 44 | 0 | 0 | 0.824 |
-| A4 | p40 | s2 | full | 2 | 1.0 | 0 | 44 | 25 | 57 | 0.332 |
+| A4 | p40 | s2 | full | 0 | 0.0 | 0 | 44 | 25 | 57 | 0.330 |
 | A4 | p40 | s3 | ab1 | 0 | 0.0 | 0 | 45 | 0 | 0 | 0.868 |
-| A4 | p40 | s3 | full | 0 | 0.0 | 0 | 45 | 23 | 51 | 0.414 |
+| A4 | p40 | s3 | full | 0 | 0.0 | 0 | 45 | 23 | 51 | 0.411 |
 | A6 | p20 | s2 | ab1 | 6 | 3.0 | 44 | 54 | 34 | 63 | 0.000 |
 | A6 | p20 | s2 | ab6 | 0 | 0.0 | 0 | 60 | 0 | 0 | 0.465 |
-| A6 | p20 | s2 | full | 13 | 6.5 | 30 | 54 | 35 | 65 | nan |
+| A6 | p20 | s2 | full | 0 | 0.0 | 30 | 55 | 34 | 62 | nan |
 | A6 | p20 | s3 | ab1 | 5 | 2.5 | 30 | 55 | 35 | 64 | -0.000 |
 | A6 | p20 | s3 | ab6 | 0 | 0.0 | 0 | 58 | 0 | 0 | 0.526 |
-| A6 | p20 | s3 | full | 9 | 4.5 | 32 | 55 | 38 | 69 | nan |
+| A6 | p20 | s3 | full | 0 | 0.0 | 30 | 55 | 34 | 62 | nan |
 | A6 | p40 | s2 | ab1 | 5 | 2.5 | 15 | 106 | 44 | 42 | 0.000 |
 | A6 | p40 | s2 | ab6 | 0 | 0.0 | 0 | 108 | 0 | 0 | 0.543 |
-| A6 | p40 | s2 | full | 11 | 5.5 | 12 | 106 | 43 | 41 | 0.000 |
+| A6 | p40 | s2 | full | 0 | 0.0 | 13 | 107 | 40 | 37 | -0.001 |
 | A6 | p40 | s3 | ab1 | 1 | 0.5 | 11 | 107 | 47 | 44 | 0.141 |
 | A6 | p40 | s3 | ab6 | 0 | 0.0 | 0 | 108 | 0 | 0 | 0.582 |
-| A6 | p40 | s3 | full | 3 | 1.5 | 13 | 107 | 42 | 39 | nan |
+| A6 | p40 | s3 | full | 0 | 0.0 | 12 | 107 | 42 | 39 | -0.000 |
 | A7 | p20 | s2 | ab1 | 7 | 3.5 | 41 | 13 | 13 | 100 | nan |
 | A7 | p20 | s2 | ab6 | 0 | 0.0 | 0 | 13 | 0 | 0 | 0.404 |
-| A7 | p20 | s2 | full | 6 | 3.0 | 40 | 13 | 13 | 100 | nan |
+| A7 | p20 | s2 | full | 0 | 0.0 | 40 | 13 | 13 | 100 | nan |
 | A7 | p20 | s3 | ab1 | 4 | 2.0 | 40 | 13 | 13 | 100 | nan |
 | A7 | p20 | s3 | ab6 | 0 | 0.0 | 0 | 13 | 0 | 0 | 0.491 |
-| A7 | p20 | s3 | full | 2 | 1.0 | 41 | 13 | 13 | 100 | nan |
+| A7 | p20 | s3 | full | 0 | 0.0 | 41 | 13 | 13 | 100 | nan |
 | A7 | p40 | s2 | ab1 | 10 | 5.0 | 39 | 26 | 26 | 100 | nan |
 | A7 | p40 | s2 | ab6 | 0 | 0.0 | 0 | 26 | 0 | 0 | 0.443 |
-| A7 | p40 | s2 | full | 9 | 4.5 | 38 | 26 | 26 | 100 | nan |
+| A7 | p40 | s2 | full | 0 | 0.0 | 39 | 26 | 26 | 100 | nan |
 | A7 | p40 | s3 | ab1 | 4 | 2.0 | 39 | 26 | 25 | 96 | nan |
 | A7 | p40 | s3 | ab6 | 0 | 0.0 | 0 | 26 | 0 | 0 | 0.546 |
-| A7 | p40 | s3 | full | 8 | 4.0 | 38 | 26 | 25 | 96 | nan |
+| A7 | p40 | s3 | full | 0 | 0.0 | 38 | 26 | 26 | 100 | nan |
 
 ## Pass checks
 
@@ -126,10 +126,10 @@
 - A2 p20 seed 3: AB1 M1 0.435 vs full 0.920 -> PASS
 - A2 p40 seed 2: AB1 M1 0.494 vs full 0.961 -> PASS
 - A2 p40 seed 3: AB1 M1 0.508 vs full 0.938 -> PASS
-- A4 p20 seed 2: AB1 M1 0.861 vs full 0.865 -> PASS
-- A4 p20 seed 3: AB1 M1 0.952 vs full 0.953 -> PASS
-- A4 p40 seed 2: AB1 M1 0.824 vs full 0.826 -> PASS
-- A4 p40 seed 3: AB1 M1 0.868 vs full 0.870 -> PASS
+- A4 p20 seed 2: AB1 M1 0.860 vs full 0.867 -> PASS
+- A4 p20 seed 3: AB1 M1 0.954 vs full 0.956 -> PASS
+- A4 p40 seed 2: AB1 M1 0.824 vs full 0.825 -> PASS
+- A4 p40 seed 3: AB1 M1 0.868 vs full 0.864 -> PASS
 - A6 p20 seed 2: AB1 M1 0.480 vs full 0.457 -> FAIL (ablated arm above full by > 0.01)
 - A6 p20 seed 2: AB6 M1 0.465 vs full 0.457 -> PASS
 - A6 p20 seed 3: AB1 M1 0.546 vs full 0.526 -> FAIL (ablated arm above full by > 0.01)
@@ -156,13 +156,13 @@
 - A2 p40 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS
 - A4 p20 seed 2 CL: honest vehicles quarantined 0.0 % -> PASS
 - A4 p20 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS
-- A4 p40 seed 2 CL: honest vehicles quarantined 1.0 % -> PASS
+- A4 p40 seed 2 CL: honest vehicles quarantined 0.0 % -> PASS
 - A4 p40 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS
-- A6 p20 seed 2 CL: honest vehicles quarantined 6.5 % -> FAIL (> 5 %)
-- A6 p20 seed 3 CL: honest vehicles quarantined 4.5 % -> PASS
-- A6 p40 seed 2 CL: honest vehicles quarantined 5.5 % -> FAIL (> 5 %)
-- A6 p40 seed 3 CL: honest vehicles quarantined 1.5 % -> PASS
-- A7 p20 seed 2 CL: honest vehicles quarantined 3.0 % -> PASS
-- A7 p20 seed 3 CL: honest vehicles quarantined 1.0 % -> PASS
-- A7 p40 seed 2 CL: honest vehicles quarantined 4.5 % -> PASS
-- A7 p40 seed 3 CL: honest vehicles quarantined 4.0 % -> PASS
+- A6 p20 seed 2 CL: honest vehicles quarantined 0.0 % -> PASS
+- A6 p20 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS
+- A6 p40 seed 2 CL: honest vehicles quarantined 0.0 % -> PASS
+- A6 p40 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS
+- A7 p20 seed 2 CL: honest vehicles quarantined 0.0 % -> PASS
+- A7 p20 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS
+- A7 p40 seed 2 CL: honest vehicles quarantined 0.0 % -> PASS
+- A7 p40 seed 3 CL: honest vehicles quarantined 0.0 % -> PASS

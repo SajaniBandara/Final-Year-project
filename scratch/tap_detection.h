@@ -36,7 +36,8 @@ inline void tap_report_to_controller(uint32_t attacker_current_hop)
 	{
 		tap_detected_node[attacker_current_hop] = true;
 		tap_t_quarantine[attacker_current_hop] = Simulator::Now().GetSeconds();
-		ev_quarantine(attacker_current_hop);   // TAP's own mitigation: Controller Defaulter List
+		if (g_ev_trust_qua) ev_misc(attacker_current_hop, "TAPQ", "1");   // TAP riding in a full run: its defaulter list is not MOBIGUARD's QUA
+		else ev_quarantine(attacker_current_hop);   // isolated TAP run: TAP's own mitigation, Controller Defaulter List
 		cout << "[TAP] Detection event recorded for node " << attacker_current_hop
 			 << " at t=" << Simulator::Now().GetSeconds() << "s" << endl;
 	}

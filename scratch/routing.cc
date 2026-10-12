@@ -145012,7 +145012,7 @@ if (architecture == 3 && N_Vehicles > 0)
 				          + g_delay_suffix
 				          + "_seed" + std::to_string(sim_seed)
 				          + (g_run_tag.empty() ? "" : "_" + g_run_tag);
-				g_ev_trust_qua = !(enable_tap || (!enable_lrad_obu && !enable_lrad_rsu));
+				g_ev_trust_qua = (enable_lrad_obu || enable_lrad_rsu);   // TAP riding in a full run no longer hides MOBIGUARD's own quarantines; its Controller Defaulter List goes to TAPQ rows
 				{
 					std::ostringstream _cfg;
 					_cfg << "seed=" << sim_seed << " attack=" << (active_attack_variant + 1) << " p=" << attack_percentage

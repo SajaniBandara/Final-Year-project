@@ -643,6 +643,7 @@ static bool g_batch_passed = true;
 // behaviour (every sender verified while the global flag is false is penalised).
 static bool g_batch_fallback = true;
 static bool g_hf_ctrl_penalty_per_copy = false;   // see routing.cc (active-HF eavesdropper path)
+static bool g_explicit_drsu_penalty = true;   // --explicit_drsu_penalty: D_RSU confirmed by S2f/S6/S7/S8 charges the accused directly
 static bool g_btmm_intended_only = true;   // see lrad.h (BTMM site inside D_RSU)
 // AB4 (VANGUARD-HF) substitute, supervisor spec: "replace b_hop with a direct routing policy table lookup at the RSU ... the same binary signal is
 // produced and fed into flag_S5-S8 and the LSTM feature; no privacy preservation (the RSU learns the next-hop identity directly)". The legacy
@@ -2885,6 +2886,7 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("enable_lrad_rsu",               "AB1: enable RSU full-mode engine (lrad_rsu)",   enable_lrad_rsu);
     cmd.AddValue("enable_stark_delay",            "AB4: enable STARK timing proof π_delay",        enable_stark_delay);
     cmd.AddValue("batch_fallback",                "paper eq:batch_fallback: penalise only senders whose own signature failed a batch (0 = every sender in the window)", g_batch_fallback);
+    cmd.AddValue("explicit_drsu_penalty", "RSU-confirmed accusations (S2f, S6, S7, S8) charge the accused node directly, independent of BTMM proof outcome (1) or only through BTMM (0)", g_explicit_drsu_penalty);
     cmd.AddValue("btmm_intended_only",            "BTMM hop proof evaluated only at the intended next hop (lrad.h site)", g_btmm_intended_only);
     cmd.AddValue("hf_ctrl_penalty_per_copy",     "legacy: penalise the malicious RSU's controller for every fabricated copy (violates eq:ctrl_trust_update)", g_hf_ctrl_penalty_per_copy);
     cmd.AddValue("ab4_hop_direct",                "AB4 (VANGUARD-HF) substitute: direct next-hop policy lookup instead of the STARK hop proof (same signal, no proof, next hop exposed, counted in m10_next_hop_exposed)", ab4_hop_direct);

@@ -651,14 +651,15 @@ inline LRADRSUFlags lrad_rsu(
         if (have_crypto && !g_disable_btmm_trust && !lstm_only_soft && _btmm_is_verifier)
             btmm(prev_sender, it->second.sig_valid && batch_ok_for_sender(prev_sender),
                  it->second.stark_hop_ok, !flags.flag_S2f);
-        // Explicit D_RSU penalty on the ACCUSED (supervisor 2026-10-12): an escalated packet's hop proof was verified by the vehicle that
-        // reported it, not by this RSU, so the BTMM site above (intended-verifier gate) does not charge it. When the RSU's own decision
-        // (S2f, S5..S8, LSTM head) confirms an accusation, the penalty goes to prev_sender == the accused, once per confirming packet.
-        if (obu_orig_prev_sender != UINT32_MAX && !lstm_only_soft && !g_disable_btmm_trust &&
-            (flags.flag_S2f || flags.flag_S5 || flags.flag_S6 || flags.flag_S7 || flags.flag_S8) && !flags.flag_S5 /* S5 has its own explicit penalty below */)
+        // Explicit D_RSU penalty on the ACCUSED (supervisor 2026-10-12, answer 1). BTMM rewards a packet whose proofs verify, so a copy that is
+        // cryptographically valid but caught by S2f/S6/S7/S8 (own detectors, not the R_anom RSU rule, which is credited to the RSU) used to EARN trust
+        // for the node that did it. When the RSU's own decision confirms an accusation, the penalty goes to prev_sender == the accused, once per
+        // confirming packet. S5 keeps its own explicit penalty below. Soft LSTM-only detections never reach here (lstm_only_soft).
+        if (!lstm_only_soft && !g_disable_btmm_trust && g_explicit_drsu_penalty &&
+            (flags.flag_S2f || flags.flag_S6 || (_s7_raw && !g_disable_s7_s8) || (_s8_raw && !g_disable_s7_s8)))
         {
             g_current_trust_source = DSRC_BTMM_PACKET;
-            g_trust_cause_mask = flags.flag_S2f ? (uint32_t)TC_DELAY : (uint32_t)TC_HOP;
+            g_trust_cause_mask = flags.flag_S2f ? (uint32_t)TC_DELAY : (uint32_t)TC_OTHER;
             trust_update_negative(prev_sender);
             g_current_trust_source = DSRC_NONE;
         }

@@ -13,7 +13,7 @@ def jobs():
     for seed in (2, 3):
         for p in (20, 40):
             for a in (1, 2, 4):
-                if a == 4 or (a == 2 and False): continue
+                pass
                 for arm, mode, extra in (("full", "do", []), ("full", "cl", []), ("ab1", "do", ["--enable_lrad_obu=0"]), ("ab1", "cl", ["--enable_lrad_obu=0"]),
                                          ("tap", "do", [])):
                     if arm == "tap" and a == 4: continue
