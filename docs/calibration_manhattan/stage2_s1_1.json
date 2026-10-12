@@ -1,0 +1,25 @@
+{
+ "target_LRAD_FPR_per_nodecycle": 0.010763888888888889,
+ "s1_setting": 1,
+ "U_thresh": 0.13,
+ "LRAD_FPR_at_old_U_thresh_0_20": 0.0011574074074074073,
+ "S4_at_uthr_per_nodecycle": 0.010763888888888889,
+ "TAP": {
+  "margin_s": 0.005623413251903491,
+  "FPR": 0.009259259259259259,
+  "default_margin_s": 1e-06,
+  "FPR_at_default": 0.39554398148148145,
+  "max_dev_s": 0.0133526
+ },
+ "SFTO": {
+  "theta": 0.2,
+  "FPR": 0.010763888888888889,
+  "default_theta": 0.9,
+  "FPR_at_default": 0.0,
+  "max_achievable_FPR": 0.5957175925925926
+ },
+ "eFADE": {
+  "FPR_benign": 0.0,
+  "tunable": false
+ }
+}

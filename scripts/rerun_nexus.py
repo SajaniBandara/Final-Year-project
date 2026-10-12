@@ -13,11 +13,17 @@ REPO = Path(__file__).resolve().parent.parent
 TRACE = "mobility_manhattan_N400_perm.tcl"
 THETA = str(REPO / "lstm_pipeline" / "cls_theta_manhattan.json"); P99 = str(REPO / "lstm_pipeline" / "feature_p99.json")
 P5 = [20, 40, 60, 80, 100]; NS = [100, 160, 220, 280, 340, 400]; WIT = ["--witness_f=1", "--witness_window=10"]
+# Manhattan re-calibration on benign + attack validation seeds 2,3 with the LA rules (docs/calibration_manhattan/): U_thresh by best MCC at FPR <= 1 %,
+# S1 jitter suppression ON (OFF raises 4.3 % S1 false alarms per node-cycle there), SFTO theta matched to LRAD's benign rate (1.08 %), TAP margin
+# unchanged (the same grid point matches LRAD at 0.93 %).
+MANH_CAL = ["--tcam_util_thresh=0.13", "--sfto_theta=0.2", "--tap_margin=0.0056234"]
 LAYER = {"nocrypto": ["--nocrypto_mode=1"], "nolstm": ["--nolstm_mode=1", f"--feature_p99_file={P99}"],
          "nozerotrust": ["--ab9_no_isolation=1", "--ab10_false_keys=1", "--ab12_legitimize=1", "--ab_compromise_model=1"]}
 def J(exp, cfg, arm, mode, a, p, N=200, extra=()):
     tag = f"nx_{exp}_{cfg}_{arm}_{mode}"
-    ex = list(extra)
+    ex = list(extra) + MANH_CAL
+    if arm == "full" and mode == "do" and a in (1, 2): ex.append("--enable_tap=1")        # TAP rides inside the full run (2026-10-12)
+    if arm == "full" and mode == "do" and a in (5, 6, 7, 8): ex.append("--ride_baselines=1")   # eFADE rides inside the full run
     if arm not in ("efade", "tap"): ex += WIT + [f"--cls_theta_file={THETA}"]
     if arm == "full" and a in (3, 4) and mode == "do": ex.append("--enable_sfto=1")
     if arm == "light": ex.append("--lightweight_mode=1")
@@ -27,8 +33,6 @@ def jobs():
     L = []
     def scope(exp, cfgbase, a, p, N=200):
         out = [J(exp, cfgbase, "full", "do", a, p, N), J(exp, cfgbase, "full", "cl", a, p, N), J(exp, cfgbase, "light", "do", a, p, N)]
-        if a in (1, 2): out.append(J(exp, cfgbase, "tap", "do", a, p, N))
-        if a in (5, 6, 7, 8): out.append(J(exp, cfgbase, "efade", "do", a, p, N))
         return out
     L += [J("n1", "benign", "full", "do", 0, 0), J("n1", "benign", "full", "cl", 0, 0), J("n1", "benign", "light", "do", 0, 0)]
     for a in range(1, 9):

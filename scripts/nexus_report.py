@@ -24,7 +24,7 @@ def method_m1(exp, cfg, a, method, n_veh=200):
     if method == "sfto":
         s = score(full, n_veh, arm="sfto") if a in SCOPE["sfto"] else score(full, n_veh, zero=True)
         return s
-    if a in SCOPE[method]: return score(f"nx_{exp}_{cfg}_{method}_do", n_veh, arm=method)
+    if a in SCOPE[method]: return score(full, n_veh, arm=method)      # TAP / eFADE ride inside the full run (2026-10-12)
     return score(full, n_veh, zero=True)
 def table(exp, cfgs, label, methods, n_of=lambda c: 200):
     rows = []
