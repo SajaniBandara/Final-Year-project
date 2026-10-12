@@ -1,0 +1,20 @@
+Sir, the three finals are done on the gated build (tag d8196c7, no restart): PHANTOM 645/645, VANGUARD-HF 719/719, NEXUS 525/525, all rc 0. Hydra as run.
+
+Your four items
+1. Local suspension off for HF detection-only jobs not yet started: in place through a binary wrapper; it applied to 175 of the 436 HF detection-only jobs (AB10, AB12, Lightweight). The 261 started earlier (all full, AB1, AB4, AB6-AB9) ran with suspension on, so the AB1-vs-full rows below are from runs where both arms had it on. I did not rerun them: say if you want the full, AB1 and AB6 cells for A5-A8 rerun with it off (about 60 jobs, 25 minutes).
+2. AB6 at A7 p20 and p40, seeds 2 and 3 (8 runs): held until 1 is settled, so they run under the same setting as the rows they are compared with. Not run yet.
+3. N = 340 with two other flow draws (2 runs): held with 2. Not run yet.
+4. LSTM node cycles from the gate logs (20 runs, d8196c7): the LSTM adds 4,137 TP and 8 FP node cycles over the rules alone; of 663 FP in total, 655 come from rule signatures (A7 p20 witness path). Per run: docs/GATE_LSTM_CREDIT_2026-10-12.md.
+
+Rows where the ablated arm is above full (sent, not explained)
+- VANGUARD-HF, detection only, beyond the CI: AB1 A7 p40 0.613 vs 0.586; AB1 A7 p80 0.493 vs 0.448.
+- AB1 above full per cell (full -> AB1): p20 S5 0.509 -> 0.541, S6 0.475 -> 0.506; p40 S6 0.512 -> 0.541, S7 0.583 -> 0.610; p60 S8 0.422 -> 0.443; p80 S5 0.427 -> 0.444, S6 0.513 -> 0.516, S7 0.445 -> 0.490, S8 0.361 -> 0.387.
+- PHANTOM: none. NEXUS: none.
+
+Results
+- PHANTOM (p = 40): S1 0.984 vs TAP 0.852; S2 0.970 vs TAP 0.782; S3 0.981 vs SFTO 0.975; S4 0.896 vs SFTO 0.740. 62 of 8,103 assertions fail, all "same TP+FN" between arms; no ablated arm above full.
+- VANGUARD-HF (p = 40): macro M1 0.527, Lightweight 0.000, adapted eFADE 0.121. Closed loop: contained 26/27, 47/109, 25/26, 46/108 with honest vehicles quarantined 7, 9, 0, 4 (3.5, 4.5, 0, 2.0 %). A6 containment 43 to 67 % is quoted with those honest quarantines beside it.
+- NEXUS: macro M1 0.847 / 0.839 / 0.771 / 0.708 at p = 20 / 40 / 60 / 80; p = 100 DR 0.813 only. Macro FPR 0.027 / 0.0065 / 0.0068 / 0.0041 (was up to 17 %), 0.028 at N = 400. Baselines 0.20-0.22 (Lightweight), 0.19-0.21 (TAP), 0.19-0.20 (SFTO), 0.03-0.05 (eFADE). No-LSTM 0.759 / 0.701 / 0.636 / 0.593, No-ZeroTrust 0.833 / 0.820 / 0.754 / 0.680, No-Crypto identical to Full at every p: the HMAC substitute leaves every decision unchanged, its cost appears in M7.
+- Manhattan calibration (seeds 2, 3): U_thresh 0.13, SFTO theta 0.2, TAP margin unchanged, S1 jitter suppression on.
+
+Tables: PHANTOM docs/phantom_exp23/current_rerun/, VANGUARD-HF docs/vanguard_hf/ (M3, M4, M6, M12 in vanguard_metrics_cl*.csv), NEXUS docs/nexus/ (M4, M6, M7, M11 in nexus_metrics_cl.csv), Hydra docs/hydra/hydra_per_variant.md (19 of 160 cells saturated). UFCR is n/a for the data-plane variants and p = 100 shows DR only everywhere. One paragraph per paper on what differs from the text: docs/PAPER_TEXT_DELTAS_2026-10-12.md.

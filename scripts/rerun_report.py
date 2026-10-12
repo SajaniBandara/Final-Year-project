@@ -33,7 +33,7 @@ def main():
     out_lines = [f"# {paper}: end-of-paper report (commit {commit})", ""]
     # ---- (i) assertions
     done = [m for m in man if (ba.RES / f"rc_{m['tag']}.txt").exists()]
-    res, runs = ba.check_batch(done, commit, frozen=FROZEN)
+    res, runs = ba.check_batch(done, commit, frozen=(dict(FROZEN, u_thresh="0.13") if paper == "nexus" else FROZEN))   # NEXUS: Manhattan re-calibration (docs/calibration_manhattan)
     fails = [(e, r) for e, rows in res.items() for r in rows if r[1] == "FAIL"]
     out_lines += [f"## (i) failed assertions: {len(fails)} of {sum(len(v) for v in res.values())} checks", ""]
     for e, r in fails:
