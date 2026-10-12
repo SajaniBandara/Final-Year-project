@@ -23,7 +23,7 @@ def method_row(x, cfg_of, methods, n_of=lambda x: 200):
     for m, lab in methods:
         per = {}
         for a in HF:
-            tag = f"vg_{cfg_of(a)}_{m}_do"; mask = (1 << 16) if m == "efade" else None
+            tag = f"vg_{cfg_of(a)}_{'full' if m == 'efade' else m}_do"; mask = (1 << 16) if m == "efade" else None
             per[a] = score(tag, n_of(x), mask)
         ok = [v for v in per.values() if v]
         r = dict(x=x, method=lab)
