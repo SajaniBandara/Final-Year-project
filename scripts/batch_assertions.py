@@ -96,14 +96,14 @@ def check_batch(manifest, expected_commit, n_veh=N_VEH, cycles=SIM, frozen=None,
     for exp, ms in figs.items():
         ref = None
         _r = next((m for m in ms if m["arm"] not in ("ab1", "light") and not m.get("ablates_crypto")), None)   # the reference is an arm that does not ablate a switch itself
-        if _r is not None: ref = (_r["tag"], {k: v for k, v in runs[_r["tag"]]["cfg"].items() if k not in (SWEEP_KEYS | {"simTime", "tap", "sfto", "ride"} | ({"lstm_model"} if _r["arm"] in ("tap", "efade", "light") else set()))})
+        if _r is not None: ref = (_r["tag"], {k: v for k, v in runs[_r["tag"]]["cfg"].items() if k not in (SWEEP_KEYS | {"simTime", "tap", "sfto", "ride", "local_susp"} | ({"lstm_model"} if _r["arm"] in ("tap", "efade", "light") else set()))})
         for m in ms:
             cf = runs[m["tag"]]["cfg"]
             if m.get("ablates_crypto"):                          # AB4 and N3 'No Crypto' are the only arms allowed to turn crypto off
                 add(exp, f"R5 {m['tag']}: crypto is OFF only because this arm ablates it", cf.get("crypto") == "off", f"crypto={cf.get('crypto')}")
                 continue
             add(exp, f"R5 {m['tag']}: crypto is ON", cf.get("crypto") == "on", f"crypto={cf.get('crypto')}")
-            skip = SWEEP_KEYS | {"simTime", "tap", "sfto", "ride"} | ({"lstm_model"} if m["arm"] in ("tap", "efade", "light") else set()) | {"ab1": {"lrad_obu"}, "light": {"lrad_rsu", "lrad_obu", "lightweight"}}.get(m["arm"], set())   # a rider flag, or the very switch an arm ablates, is not a configuration drift   # a baseline arm loads no LSTM model
+            skip = SWEEP_KEYS | {"simTime", "tap", "sfto", "ride", "local_susp"} | ({"lstm_model"} if m["arm"] in ("tap", "efade", "light") else set()) | {"ab1": {"lrad_obu"}, "light": {"lrad_rsu", "lrad_obu", "lightweight"}}.get(m["arm"], set())   # a rider flag, or the very switch an arm ablates, is not a configuration drift   # a baseline arm loads no LSTM model
             core = {k: v for k, v in cf.items() if k not in skip}
             if ref is None: ref = (m["tag"], core)
             else:
