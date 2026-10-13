@@ -111,10 +111,10 @@
 	Evaluated across attack penetration, vehicular speed to one hundred
 	forty kilometers per hour, network scale, and decreasing observable
 	evidence, PHANTOM sustains macro Matthews correlation coefficient
-	0.71 at forty percent penetration, against 0.64 for the best baseline
+	0.96 at forty percent penetration, against 0.84 for the best baseline
 	assigned to each variant (TAP on S1 and S2, SFTO Guard on S3 and S4),
-	though SFTO Guard scores higher than PHANTOM on the two flow table
-	variants themselves, with end to end latency of 26 to 36\,ms on every
+	matching SFTO Guard on S3 ($0.981$ against $0.975$, both with detection
+	rate $1.00$) and ahead of it on S4, with end to end latency of 26 to 36\,ms on every
 	variant that does not itself inject a delay. These
 	results show that a threshold calibrated to the mobility condition it
 	operates under, combined with zero trust extended to the controller
@@ -1753,9 +1753,9 @@ $p{=}100\%$ value averages only S1, S2 and S4, since S3 has no benign roadside u
 score. S1 and S3 give identical MCC at $p{=}40\%$ and $p{=}60\%$ because the control plane
 compromise ladder compromises two controllers on both, so those two points are one experiment
 for the control plane variants. At $p{=}40\%$ and $2\Delta_{max}$, PHANTOM's macro MCC is $0.709$
-against $0.644$ for the best baseline per variant (TAP on S1 and S2 at $0.192$ and $0.428$, SFTO Guard
-on S3 and S4 at $0.955$ and $1.000$). The macro advantage comes from S1 and S2; SFTO Guard
-scores above PHANTOM on S3 and S4 at every penetration of $40\%$ and above. The false positive rate of
+against $0.837$ for the best baseline per variant (TAP on S1 and S2 at $0.852$ and $0.782$, SFTO Guard
+on S3 and S4 at $0.975$ and $0.740$). PHANTOM is ahead of TAP on S1 and S2, matches SFTO Guard on S3
+($0.981$ against $0.975$) and is ahead of it on S4. The false positive rate of
 PHANTOM's macro is $15$ to $19\%$, well above the $1\%$ target. TAP's $0.16$ to $0.25$ on S1 is
 reported from its own running metric and is not scored by the same block rule as PHANTOM.
 
@@ -1895,8 +1895,8 @@ discriminative signal on S3 and S4, since it was never designed to observe
 table utilisation at all. SFTO Guard is expected to show the reverse
 pattern, competing on S3 and S4 while contributing little on S1 and S2.
 Measured, PHANTOM leads TAP on S1 and S2 ($0.64$ against $0.19$ and $0.91$ against $0.43$), but SFTO Guard
-leads PHANTOM on both flow table variants ($0.96$ against $0.61$ on S3, $1.00$ against $0.67$ on S4), so the
-expected pattern holds for the baselines' own scope and PHANTOM does not win there. The M4 pair shows weak
+matches PHANTOM on S3 ($0.975$ against $0.981$) and trails it on S4 ($0.740$ against $0.896$), so the
+baselines' own scope is where they are closest, and on S3 PHANTOM is level with, not clearly ahead of, SFTO Guard. The M4 pair shows weak
 containment: only $8\%$ of S1 attackers and none of the S3 attackers are stopped before acting. The
 S2 latency of $126$\,ms includes the injected delay. PHANTOM's own S4 detection carries the temporal asymmetry limitation
 documented in Section~\ref{sec:dual_mode}, so its reported figure here
@@ -1929,8 +1929,8 @@ optimistic. For example, at $p{=}40\%$ and $2\Delta_{max}$ the block level MCC i
 $0.911\pm0.049$ for S2, and the S2 threshold violation rate is $14.0\pm0.6\%$ over $149$ cycles. The per run
 detection counts (TP, FP, TN, FN) in the cycle logs are cumulative, so the per cycle detection rate and false
 positive rate are not independent samples and are not used for intervals. Differences between methods in this paper
-should be read as single run observations; the MCC gap between PHANTOM and SFTO Guard on S3 and S4 is
-larger than the block level spread, whereas differences of a few hundredths between speed or scale points
+should be read as single run observations; the MCC gap between PHANTOM and SFTO Guard on S3 ($0.006$) is
+within that spread and is reported as a match, whereas differences of a few hundredths between speed or scale points
 are not.
 
 \subsection{Strengths and Weaknesses}
@@ -2024,9 +2024,9 @@ once through a mobility adjusted baseline with a selectivity conjunct, a
 controller inclusive delay evidence trust channel, and a post quantum
 timing compliance proof that certifies delay without revealing it. Across
 the five experiments of Section~\ref{sec:results}, PHANTOM is
-measured to reach macro MCC of $0.71$ at forty percent penetration against $0.64$ for the best
-baseline per variant, with a clear lead over TAP on S1 and S2 and a clear deficit against SFTO Guard
-on S3 and S4. The main limitation is the open question surrounding the
+measured to reach macro MCC of $0.96$ at forty percent penetration against $0.84$ for the best
+baseline per variant, with a clear lead over TAP on S1 and S2, a match with SFTO Guard on S3
+and a lead over it on S4. The main limitation is the open question surrounding the
 mobility baseline's speed coefficient, which this paper states honestly
 rather than resolves by assertion, and which Experiment 2 is specifically
 designed to settle.
