@@ -740,6 +740,24 @@
 	since offline calibrated thresholds transfer poorly across the
 	heterogeneous traffic each roadside unit observes once deployed.
 	
+	\paragraph{Calibration on the Manhattan trace.} The thresholds that were
+	set once on the Los Angeles trace are set again on Manhattan by the same
+	rules, using benign and attack validation runs on seeds $2$ and $3$ only;
+	the reported seed never decides. The table utilisation threshold
+	$U_{thresh}$ is the value of highest Matthews correlation coefficient
+	subject to a false positive rate of at most $1\%$ per node and cycle,
+	which gives $U_{thresh}=0.13$ here against $0.37$ on Los Angeles. The
+	SFTO Guard occupancy threshold $\theta$ is the value whose benign false
+	alarm rate per node and cycle matches that of the rule engine on the same
+	runs ($1.08\%$), which gives $\theta=0.2$ against $0.56$; the TAP margin is
+	chosen the same way and lands on the same grid point as on Los Angeles
+	($5.6\,$ms, $0.93\%$). Handoff jitter suppression in S1 is kept on, since
+	switching it off raises S1 false alarms to $4.3\%$ per node and cycle on
+	benign Manhattan traffic. The per roadside unit classifier thresholds of
+	Equation~\eqref{eq:lstm_cls_threshold} are re-derived on the same
+	validation runs. The model, the features and every other threshold stay
+	as frozen.
+	
 	Local models are aggregated under the assumption that any roadside unit
 	may be compromised. Algorithm~\ref{alg:brfa} summarises the four stage
 	aggregation.
