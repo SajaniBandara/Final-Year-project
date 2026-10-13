@@ -45,6 +45,14 @@ def complete(j, commit):
     except OSError:
         return False
 
+def mem_available_gb():
+    """Shared host: another workload can take most of the RAM (an OOM kill ended a launcher once); do not start a sim below 5 GB available."""
+    try:
+        for l in open("/proc/meminfo"):
+            if l.startswith("MemAvailable:"): return int(l.split()[1]) / 1e6
+    except OSError: pass
+    return 99.0
+
 def run_jobs(jobs, commit, workers=12, logdir=None, min_free_gb=8):
     logdir = Path(logdir or REPO / "logs" / "rerun"); logdir.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy(); env["LD_LIBRARY_PATH"] = LIB + ":" + env.get("LD_LIBRARY_PATH", "")
@@ -57,7 +65,7 @@ def run_jobs(jobs, commit, workers=12, logdir=None, min_free_gb=8):
             if p.poll() is None: still.append((p, j))
             else: (RES / f"rc_{j['tag']}.txt").write_text(str(p.returncode))
         running = still
-        while queue and len(running) < workers and os.getloadavg()[0] < 28 and shutil.disk_usage("/").free > min_free_gb * 1e9:
+        while queue and len(running) < workers and os.getloadavg()[0] < 28 and shutil.disk_usage("/").free > min_free_gb * 1e9 and mem_available_gb() > 5:
             j = queue.pop(0)
             for f in glob.glob(str(RES / f"*_{j['tag']}.*")): os.remove(f)           # run-tag rule: never append
             p = subprocess.Popen(cmd(j), stdout=open(logdir / (j["tag"] + ".log"), "w"), stderr=subprocess.STDOUT, env=env)
