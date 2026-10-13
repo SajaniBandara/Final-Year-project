@@ -161,8 +161,8 @@ for (c,), g in group(hy, ("config",)).items():
 byp = group(hy, ("p",))
 for (p,), g in byp.items():
     d = {r["config"]: num(r["pooled_macro"]) for r in g}
-    if d.get("both") is not None and d.get("compromise only") is not None and d["both"] < d["compromise only"] - 1e-9:
-        out["Hydra"][4].append(f"p{p}: 'both' pooled macro {d['both']:.3f} is below 'compromise only' {d['compromise only']:.3f} (the letter's ordering expects both >= compromise only)")
+    if d.get("both") is not None and d.get("compromise") is not None and d["both"] < d["compromise"] - 1e-9:
+        out["Hydra"][4].append(f"p{p}: 'both' pooled macro {d['both']:.3f} is below 'compromise only' {d['compromise']:.3f}")
     for r in g:
         m = [num(r[f"A{a}"]) for a in range(1, 9)]
         if None not in m and abs(sum(m) / 8 - num(r["pooled_macro"])) > 0.002: out["Hydra"][4].append(f"{r['config']} p{p}: pooled macro {r['pooled_macro']} != mean of variants {sum(m)/8:.3f}")

@@ -93,5 +93,10 @@ Rules: 1 full above every baseline in every row; 2 no ablated arm above full in 
 **2. No ablation inversion: N/A**
 - n/a: no ablated arm
 **3. No flat lines: YES**
-**4. No odd results: YES**
+**4. No odd results: NO (5)**
+- p20: 'both' pooled macro 0.109 is below 'compromise only' 0.122
+- p40: 'both' pooled macro 0.372 is below 'compromise only' 0.383
+- p60: 'both' pooled macro 0.434 is below 'compromise only' 0.448
+- p80: 'both' pooled macro 0.514 is below 'compromise only' 0.534
+- p100: 'both' pooled macro 0.586 is below 'compromise only' 0.601
 
