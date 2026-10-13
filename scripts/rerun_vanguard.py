@@ -32,6 +32,7 @@ def J(exp, cfg, arm, mode, attack, pct, inten=DEF_I, **kw):
     # Controller-compromise model (supervisor spec: "compromised automatically at p >= 33 % per the attacker allocation rule"). The ladder was set
     # only by A1 and A3, so S5/S7 runs never compromised a controller and AB8-AB12 had nothing to act on. Applied to every arm of the HF
     # control-plane variants alike, so the full arm and its ablations share one controller model. No effect on detection-only runs of the full arm.
+    if mode == "do": extra += ["--enable_local_quarantine=0"]   # supervisor 2026-10-12: one setting for the whole paper -- detection-only runs hold no flow, so every arm sees the same attack
     if arm == "full" and mode == "do" and attack in (5, 6, 7, 8): extra += ["--ride_baselines=1"]      # eFADE inside the full run, scored by its own alarm bit
     if attack != 0 and "--ab_compromise_model=1" not in extra: extra += ["--ab_compromise_model=1"]      # 2026-10-12: all variants and arms, no 33 % gate
     return dict(tag=tag, paper="VANGUARD-HF", exp=exp, cfg=cfg, arm=arm, mode=mode, attack=attack, pct=pct, extra=extra, **kw)
