@@ -18,3 +18,9 @@ Results
 - Manhattan calibration (seeds 2, 3): U_thresh 0.13, SFTO theta 0.2, TAP margin unchanged, S1 jitter suppression on.
 
 Tables: PHANTOM docs/phantom_exp23/current_rerun/, VANGUARD-HF docs/vanguard_hf/ (M3, M4, M6, M12 in vanguard_metrics_cl*.csv), NEXUS docs/nexus/ (M4, M6, M7, M11 in nexus_metrics_cl.csv), Hydra docs/hydra/hydra_per_variant.md (19 of 160 cells saturated). UFCR is n/a for the data-plane variants and p = 100 shows DR only everywhere. One paragraph per paper on what differs from the text: docs/PAPER_TEXT_DELTAS_2026-10-12.md.
+
+Decisions I need from you (a one-line reply is enough, e.g. "1 yes, 2 yes, 3 no")
+1. Rerun the HF detection-only cells that ran with local suspension on? That is the full, AB1 and AB6 arms for A5-A8 at p = 20..100, about 60 jobs, 25 minutes, with suspension off so the arms see the same attack. The other 200 detection-only jobs would stay as run. Yes or no.
+2. NEXUS detection-only runs also had suspension on (the same arm-to-arm positives difference shows up as the 7 light-vs-full assertions on A2). Switch it off for NEXUS detection-only and rerun them (about 260 jobs, about 1.5 hours), or leave NEXUS as run? Yes or no.
+3. Release the two held runs, AB6 at A7 p20 and p40 on seeds 2 and 3 (8 runs) and benign N = 340 with two other flow draws (2 runs)? They take about 10 minutes; I would run them under the setting you choose in 1 so they are comparable. Yes or no.
+For your information, not a decision: the suspension switch is a small wrapper in front of the simulator binary (the real binary is kept beside it); I can remove it at any time without touching the results.
