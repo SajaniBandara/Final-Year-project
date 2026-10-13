@@ -145022,7 +145022,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " s1_suppress=" << (s1_suppress_handoff_fp ? 1 : 0) << " u_thresh=" << g_tcam_util_thresh
 					     << " t_min=" << TRUST_T_MIN << " enforcement=" << (enable_quarantine_enforcement ? 1 : 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
-					     << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
+					     << " local_susp=" << (enable_local_quarantine ? 1 : 0) << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
 					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0);
 					ev_set_cfg(_cfg.str());
