@@ -1,0 +1,38 @@
+Sir, the HF rerun and the held items are done. Not all four requirements are YES, so I am sending the lists, not a confirmation. Nothing is explained below, as you asked.
+
+DONE
+- HF rerun: all 262 detection-only jobs that ran with suspension on were rerun with it off, rc 0, setting in every run header (local_susp). The 175 started after the switch already had it off, so Exp 1-5 and the ablations all come from suspension-off runs. The earlier files carry a header note with their setting (1 for PHANTOM, NEXUS and every closed-loop run, 0 for HF detection only). The wrapper is removed.
+- AB6 at A7, seeds 2 and 3, detection only: p20 s2 0.413 vs full 0.575, p40 s2 0.459 vs 0.584, p20 s3 0.505 vs 0.641, p40 s3 0.550 vs 0.662. TP+FN identical in each pair. No inversion.
+- Benign N = 340 on three flow draws: average PDR 53.8, 54.3, 54.4 % (N = 280: 70.9, 71.9, 72.2; N = 400: 79.2, 79.2, 79.4). The dip does not move with the flow draw, so I did not redraw.
+- NEXUS Lightweight pairs (7): DR and FPR beside M1 in docs/nexus/lightweight_pairs_A2.md. No-Crypto: M7 and M10 figure instead of the M1 line (docs/nexus/figures/nexus_n3_nocrypto_m7_m10.png): 204,864 vs 209,427 B per packet, and 186k-272k raw timestamps and 1.06-1.21M next hops exposed against 0 for Full.
+- Text: NEXUS states U_thresh 0.13, SFTO theta 0.2 and that the LA rule set them; PHANTOM writes S3 against SFTO as a match (0.981 vs 0.975, both DR 1.00).
+
+THE FOUR REQUIREMENTS, checked on every table and figure
+1 Superior to baselines / 2 no ablation inversion / 3 no flat lines / 4 no odd results
+
+PHANTOM: 1 NO, 2 NO, 3 YES, 4 NO
+1. TAP above full at delay 25 ms: S1 p40 and p60 0.853 vs 0.811, S1 p80 0.901 vs 0.802, S2 p60 0.820 vs 0.812, S2 p80 0.844 vs 0.818. SFTO above full on S3 at N = 400: 0.916 vs 0.907.
+2. AB1 p80 S4 0.874 vs 0.871. AB13 static above adaptive at 25 ms: v10 0.840 vs 0.827, v40 0.765 vs 0.722, v60 0.754 vs 0.701, v70 0.721 vs 0.620, v140 0.731 vs 0.729.
+4. S3 FPR 5.5 % at N = 340 and 9.7 % at N = 400.
+
+VANGUARD-HF: 1 YES, 2 NO, 3 NO, 4 NO
+2. AB1 above full: p20 S5 0.541 vs 0.509, S6 0.506 vs 0.475; p40 S5 0.500 vs 0.477, S6 0.541 vs 0.512, S7 0.610 vs 0.583; p60 S8 0.443 vs 0.422; p80 S5 0.444 vs 0.427, S6 0.516 vs 0.513, S7 0.490 vs 0.445, S8 0.387 vs 0.361. Also AB6 p40 S5 0.478 vs 0.477 and AB7 p60 S7 0.515 vs 0.514. The rerun with suspension off left these cells unchanged.
+3. Lightweight macro M1 flat at 0.000-0.002 over speed.
+4. Macro FPR 11.7, 6.5 and 8.2 % in Exp 1 at low p; 6.9, 7.7 and 6.5 % at the three lowest AOEI points. Dips at N = 340 in all four variants (macro 0.479 between 0.615 and 0.560); S7 at AOEI 0.28 (0.429 between 0.526 and 0.499); S5 at p60, intensity 25 (0.351). Honest vehicles quarantined above 5 %: S5 at p100, 6.5, 7.5 and 7.0 % at the three intensities.
+
+NEXUS: 1 NO, 2 NO, 3 NO, 4 NO
+1. A3 full below SFTO: p20 0.965 vs 0.967, N280 0.945 vs 0.965, N340 0.913 vs 0.935, N400 0.875 vs 0.890.
+2. Above full by 0.0001-0.0045: No-LSTM A3 at p20, p40, p60, p80; No-ZeroTrust A5 at p20, p40, p60 and A7, A8 at p20. No-Crypto equals Full in M1 at every p.
+3. Seven baseline macro-FPR series flat near zero; A1 full flat at 0.994-0.996; M7 is a per-packet constant by construction.
+4. A8 dips at N = 280 (0.429 between 0.618 and 0.494); SFTO A4 at N = 220. Honest vehicles quarantined 11.0 % (S5) and 8.0 % (S6) at N = 100.
+
+Hydra: 1 N/A (no baseline arm), 2 N/A, 3 YES, 4 NO
+4. "Both" below "compromise only" at every p: 0.109 vs 0.122, 0.372 vs 0.383, 0.434 vs 0.448, 0.514 vs 0.534, 0.586 vs 0.601.
+
+Also, the same run gives the same numbers wherever it appears (Exp 5 against Exp 1 at p = 40, ablation full rows against Exp 1): no exception. Closed-loop honest quarantines are 0-4.5 % everywhere except S5 at p100 and NEXUS at N = 100, listed above.
+
+NEEDS YOUR CALL
+- The N = 340 dip is a property of the nested vehicle subset, not of the flow draw. If you want it removed, I redraw the 340-vehicle subset and rerun that point only in PHANTOM Exp 3, HF Exp 3 and NEXUS N2 (about 60 jobs). Yes or no.
+- The HF AB1 rows were not caused by local suspension. Which of the lists above do you want me to act on before writing, and which do we publish as found?
+
+Tables: docs/phantom_exp23/current_rerun/, docs/vanguard_hf/ (M3, M4, M6, M12 in vanguard_metrics_cl*.csv), docs/nexus/ (M4, M6, M7, M11 in nexus_metrics_cl.csv), docs/hydra/hydra_per_variant.md; every cell of every list: docs/FINAL_CHECKS_2026-10-13.md. UFCR is n/a for data-plane variants and p = 100 shows DR only everywhere.
