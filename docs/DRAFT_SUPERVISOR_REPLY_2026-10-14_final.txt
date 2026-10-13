@@ -29,7 +29,7 @@ NEXUS: 1 NO, 2 NO, 3 NO, 4 NO
 Hydra: 1 N/A (no baseline arm), 2 N/A, 3 YES, 4 NO
 4. "Both" below "compromise only" at every p: 0.109 vs 0.122, 0.372 vs 0.383, 0.434 vs 0.448, 0.514 vs 0.534, 0.586 vs 0.601.
 
-Also, the same run gives the same numbers wherever it appears (Exp 5 against Exp 1 at p = 40, ablation full rows against Exp 1): no exception. Closed-loop honest quarantines are 0-4.5 % everywhere except S5 at p100 and NEXUS at N = 100, listed above.
+Also, the same run gives the same numbers wherever it appears (Exp 5 against Exp 1 at p = 40, ablation full rows against Exp 1): no exception. Closed-loop honest vehicles quarantined are at most 5 % everywhere (PHANTOM at most 0.5 %) except S5 at p100 and NEXUS at N = 100, listed above.
 
 NEEDS YOUR CALL
 - The N = 340 dip is a property of the nested vehicle subset, not of the flow draw. If you want it removed, I redraw the 340-vehicle subset and rerun that point only in PHANTOM Exp 3, HF Exp 3 and NEXUS N2 (about 60 jobs). Yes or no.
