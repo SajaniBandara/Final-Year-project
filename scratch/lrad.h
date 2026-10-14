@@ -286,6 +286,16 @@ inline LRADRSUFlags lrad_rsu(
 {
     LRADRSUFlags flags;
 
+    // Hidden copy: accuse the node that EMITTED it. prev_sender is whoever delivered the packet to this RSU, an honest relay for a multi-hop copy.
+    uint32_t _acc = prev_sender;
+    struct _AccGuard { ~_AccGuard() { g_ev_accused_override = UINT32_MAX; } } _acc_guard;
+    {
+        const uint64_t _k = ((uint64_t)fid << 32) | (uint64_t)pkt_id;
+        auto _e = g_hf_copy_emitter.find(_k); auto _tt = g_hf_copy_time.find(_k);
+        if (_e != g_hf_copy_emitter.end() && _tt != g_hf_copy_time.end() && (t_now - _tt->second) >= 0.0 && (t_now - _tt->second) < 1.0 && _e->second < (uint32_t)total_size)
+        { _acc = _e->second; g_ev_accused_override = _acc; }
+    }
+
     // A2 ground-truth latch — MUST run before the enable_lrad_rsu gate below.
     // s2_detect_packet() (the only other latch site) is unreachable once this
     // function early-returns, so with the RSU engine off (AB1-A, and the
@@ -660,7 +670,7 @@ inline LRADRSUFlags lrad_rsu(
         {
             g_current_trust_source = DSRC_BTMM_PACKET;
             g_trust_cause_mask = flags.flag_S2f ? (uint32_t)TC_DELAY : (uint32_t)TC_OTHER;
-            trust_update_negative(prev_sender);
+            trust_update_negative(flags.flag_S2f ? prev_sender : _acc);
             g_current_trust_source = DSRC_NONE;
         }
         if (flags.flag_S2f) bc_write_detection_event(rsu, prev_sender, 2, t_now);
@@ -682,7 +692,7 @@ inline LRADRSUFlags lrad_rsu(
             // record frequently does not exist for the eavesdropper path and
             // that btmm() call would otherwise silently skip this penalty.
             g_trust_cause_mask = TC_S5;
-            trust_update_negative(prev_sender);
+            trust_update_negative(_acc);
         }
         if (flags.flag_S6)  bc_write_detection_event(rsu, prev_sender, 6, t_now);
         if (flags.flag_S7)  bc_write_detection_event(rsu, prev_sender, 7, t_now);

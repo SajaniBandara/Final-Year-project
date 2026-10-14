@@ -57,6 +57,10 @@ static int  g_s1_confirm_k = 2;
 // Emitter of each hidden copy (flow<<32|packet) so a duplication alert is credited to the node that SENT the copy, not to whichever node forwarded
 // the packet the witness happened to see second.
 static std::map<uint64_t, uint32_t> g_hf_copy_emitter;
+static std::map<uint64_t, double>   g_hf_copy_time;      // when the copy was emitted: an emitter record older than 1 s is a recycled (flow, packet) id, not this copy
+// While lrad_rsu evaluates S5-S8 for a packet that is a hidden copy, the ACCUSED is the node that emitted it, not the relay that delivered it
+// (supervisor 2026-10-12, H5: honest relay vehicles were quarantined for forwarding an attacker's copy). UINT32_MAX = no override.
+static uint32_t g_ev_accused_override = UINT32_MAX;
 static bool g_lstm_corroborate = true;   // see ev_alarm_attributed (routing.cc)
 static bool g_ride_baselines = false;
 static bool g_ev_diag = false;   // --ev_diag=1: per-alarm / per-source diagnostic rows (S1D, S4SRC) for the attribution audit (large; off in reported runs)

@@ -114976,6 +114976,29 @@ double   current_UFCR        = 0.0;
 // Must be set via RngSeedManager::SetSeed/SetRun BEFORE any ns-3 random variable
 // is created — done immediately after cmd.Parse() in main().
 uint32_t sim_seed = 1;  // seed ∈ {1,2,3,4,5}
+// Common random numbers (supervisor 2026-10-12, R1). --crn=1: along a sweep axis only that axis changes. The flow endpoints of every routing cycle and (A2) the
+// attacker order come from a hash of (seed, role, local index), not from rand() % var, so the flow set and the attacker set are nested across N and across p.
+// Vehicles are drawn from a fixed 400-vehicle universe and RSUs by local index; a draw that falls outside the current N is rejected, so a flow whose first
+// candidate exists at N keeps its endpoints at every larger N. Default 0 = the draws used by every run so far.
+bool g_crn = false;
+static inline uint64_t crn_mix(uint64_t x) { x += 0x9E3779B97F4A7C15ULL; x = (x ^ (x >> 30)) * 0xBF58476D1CE4E5B9ULL; x = (x ^ (x >> 27)) * 0x94D049BB133111EBULL; return x ^ (x >> 31); }
+static inline uint32_t crn_flow_node(double t, uint32_t flow_i, uint32_t role, uint32_t n_veh, uint32_t n_rsu, uint32_t n_ctrl)
+{
+    const uint32_t UNIVERSE_V = 400;
+    for (uint32_t k = 0; k < 10000; ++k)
+    {
+        uint64_t h = crn_mix(((uint64_t)sim_seed << 40) ^ ((uint64_t)llround(t * 1000.0) << 16) ^ ((uint64_t)flow_i << 8) ^ ((uint64_t)role << 4) ^ (uint64_t)k * 0x2545F4914F6CDD1DULL);
+        uint32_t idx = (uint32_t)(h % (uint64_t)(UNIVERSE_V + n_rsu));
+        if (idx < UNIVERSE_V) { if (idx < n_veh) return n_ctrl + idx; }
+        else { uint32_t r = idx - UNIVERSE_V; if (r < n_rsu) return n_ctrl + n_veh + r; }
+    }
+    return n_ctrl;
+}
+void CrnOrderNodeIndices(std::vector<uint32_t>& indices, uint32_t n_veh)
+{
+    auto key = [n_veh](uint32_t idx) { uint64_t r = (idx < n_veh) ? idx : 1000000ULL + (idx - n_veh); return crn_mix(((uint64_t)sim_seed << 32) ^ r); };
+    std::sort(indices.begin(), indices.end(), [&](uint32_t a, uint32_t b) { return key(a) < key(b); });
+}
 uint32_t sim_run  = 1;  // run index, distinct per seed
 
 // Phase 4 / D5: Per-flow safety-critical (HIGH-priority) flag.
@@ -115606,6 +115629,7 @@ inline void ev_tap_dev_attributed(uint32_t raw_sender, double dev)
 
 inline void ev_alarm_attributed(uint32_t raw_node, uint32_t src_bit, int window_cycles)
 {
+	if (g_ev_accused_override != UINT32_MAX && (src_bit & (DSRC_RULE_S5 | DSRC_RULE_S6 | DSRC_RULE_S7 | DSRC_RULE_S8))) raw_node = g_ev_accused_override;
 	uint32_t sn = (raw_node < N_Vehicles) ? hf_gt_attribution_node(raw_node) : raw_node;
 	ev_fire(src_bit);
 	// Contained nodes are no longer accused (supervisor 2026-10-10, audit c): once a node (or the RSU a vehicle is attributed to) is quarantined with
@@ -122360,7 +122384,7 @@ void send_hidden_copy(uint32_t flow_id, uint32_t packet_id, uint32_t from_node,
     hidden_tag.SetflowId(flow_id);
     hidden_tag.SetpacketId(packet_id);
     hidden_tag.Setprevious_senderId(from_node);
-    g_hf_copy_emitter[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = from_node;
+    g_hf_copy_emitter[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = from_node; g_hf_copy_time[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = Now().GetSeconds();
     hidden_tag.Setintended_recipient(spy_node_id);   // S5 addressing fix: copy is addressed to the spy
     hidden_tag.Setprevious_timestamp(MicroSeconds(Now().GetMicroSeconds()));
     hidden_tag.Setoriginal_timestamp(original_timestamp);
@@ -124870,7 +124894,7 @@ void send_hidden_duplicate(uint32_t malicious_rsu_index,
     dup_tag.SetpacketId(packet_id);
     dup_tag.SetchannelId(channel);
     dup_tag.Setprevious_senderId(malicious_rsu_index);
-    g_hf_copy_emitter[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = malicious_rsu_index;
+    g_hf_copy_emitter[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = malicious_rsu_index; g_hf_copy_time[((uint64_t)flow_id << 32) | (uint64_t)packet_id] = Now().GetSeconds();
     dup_tag.Setintended_recipient(eavesdropper_index); // S5 addressing fix: duplicate is addressed to d'
     dup_tag.Setprevious_timestamp(MicroSeconds(Now().GetMicroSeconds()));
     dup_tag.Setoriginal_timestamp(original_timestamp);
@@ -142954,6 +142978,7 @@ int main(int argc, char *argv[])
 	cmd.AddValue("lstm_corroborate", "credit an LSTM alarm to a node only if a rule signature accused it within the window (1) or to any sender through the anomalous RSU (0)", g_lstm_corroborate);
 	cmd.AddValue("ride_baselines", "1 = eFADE runs inside the full MOBIGUARD run (TAP and SFTO already can): the baselines are scored from the same event log by their own alarm bit, so TP+FN match by construction", g_ride_baselines);
 	cmd.AddValue("fade_actual_path", "1 = eFADE judges the nodes that actually received/forwarded each flow in the epoch (default); 0 = the configured path snapshot", g_fade_actual_path);
+	cmd.AddValue("crn", "common random numbers: flow endpoints and the A2 attacker order come from a hash of (seed, role, local index) so flow and attacker sets are nested across N and p", g_crn);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
     cmd.AddValue("tap_calib_dump", "1 = dump |v-PPAT| per packet to tap_vppat_dump.csv (benign run) to recalibrate --tap_margin to its p99.", g_tap_calib_dump);
@@ -144829,10 +144854,18 @@ if (architecture == 3 && N_Vehicles > 0)
     					else
     					{
     					
+						if (g_crn)
+						{
+							destination = crn_flow_node(t, i, 0, N_Vehicles, N_RSUs, N_Controllers);
+							source      = crn_flow_node(t, i, 1, N_Vehicles, N_RSUs, N_Controllers);
+						}
+						else
+						{
 						srand(t*i);
 				  		destination = N_Controllers + rand()%var; // excludes controller IDs 0..N_Controllers-1
 				  		srand(1.15*t*i);
 				  		source = N_Controllers + rand()%var;      // excludes controller IDs 0..N_Controllers-1
+						}
 				  		bool found_both = false;
 				  		bool found_source = false;
 				  		bool found_destination = false;

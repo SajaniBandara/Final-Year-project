@@ -46,6 +46,8 @@ using namespace std;
 extern std::string attack_tag();
 extern bool GetBooleanWithProbability(double probabilityPercent, int nodeID);
 extern void ShuffleNodeIndices(std::vector<uint32_t>& indices);
+extern void CrnOrderNodeIndices(std::vector<uint32_t>& indices, uint32_t n_veh);
+extern bool g_crn;
 extern void update_route_malicious(uint32_t source, uint32_t destination, uint32_t next_hop, double delay);
 extern void record_attack_onset(int v, int n);
 
@@ -198,7 +200,7 @@ inline void declare_attackers()
 
         std::vector<uint32_t> candidates(n_candidates);
         for (uint32_t i = 0; i < n_candidates; i++) candidates[i] = i;
-        if (n_atk > 0) ShuffleNodeIndices(candidates);
+        if (n_atk > 0) { if (g_crn) CrnOrderNodeIndices(candidates, (uint32_t)N_Vehicles); else ShuffleNodeIndices(candidates); }
 
         for (uint32_t k = 0; k < n_atk; k++)
         {

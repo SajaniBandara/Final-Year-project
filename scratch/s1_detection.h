@@ -715,6 +715,16 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
              << " delta_best=" << delta_best * 1000.0 << "ms"
              << " [SAFETY-CRITICAL]" << endl;
 
+    if (g_ev_diag && !suppress_detection)
+    {   // S1STAT: per cycle, the mean measured per-hop delay and the mean S1 threshold over the evaluated packets (the AB13 benign calibration reads these)
+        static int64_t _cyc = -1; static double _sd = 0.0, _st = 0.0; static long _n = 0;
+        const int64_t c = (int64_t)ev_cycle();
+        if (c != _cyc) {
+            if (_n > 0) { std::ostringstream _o; _o << std::fixed << std::setprecision(4) << _sd * 1000.0 << ":" << _st * 1000.0 << ":" << _n; ev_misc(0, "S1STAT", _o.str()); }
+            _cyc = c; _sd = _st = 0.0; _n = 0;
+        }
+        _sd += effective_delay_s; _st += threshold; ++_n;
+    }
     if (!suppress_detection) ev_decision(DSRC_RULE_S1);   // one S1 decision per evaluated packet
     // Condition 1: δ_p > δ̄_r(t) + k·σ_r(t)  (Eq. 3.14)
     // Condition 3: δ_best(r,t) ≤ δ̄_r(t) + k·σ_r(t)  (selectivity, eq:rule_s1)
