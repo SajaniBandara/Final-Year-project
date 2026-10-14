@@ -29,6 +29,10 @@ def row_for(cfg_of, a, n=200):
     return r
 DP_VARIANTS = ("S2", "S4")   # data-plane variants: no FlowMod is issued, so UFCR does not apply (supervisor 2026-10-12, item d)
 def finalize(r):
+    # P2 (supervisor 2026-10-12): the OBU stage computes only S1 and S2-partial, so AB1 is defined on S1 and S2 only
+    if str(r.get("arm", "")).startswith("AB1"):
+        for c in ("S3_M1", "S4_M1"):
+            if c in r: r[c] = "n/a (AB1 acts on S1, S2 only)"
     """UFCR n/a for the data-plane variants; at p = 100 there are no benign nodes, so only DR is shown (M1 and FPR undefined)."""
     if r.get("variant") in DP_VARIANTS and "UFCR" in r: r["UFCR"] = "n/a"
     if str(r.get("p", "")) == "100":
