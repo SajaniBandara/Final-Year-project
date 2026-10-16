@@ -554,6 +554,10 @@ struct PacketCryptoMeta {
     bool     stark_hop_ok     = false;
 };
 std::map<std::pair<uint32_t,uint32_t>, PacketCryptoMeta> g_packet_crypto;
+// Build 1 revision (smoke 2026-10-16): g_packet_crypto holds only the LATEST signing of a (signer, packet), so a late arrival of an earlier transmission (retransmission, rerouted
+// next hop) looked like a diverted copy and was dropped / accused (A7/A8 FPR 8-14 %, TP+FN changed by the observable gate). The recent next hops signed for a (signer, packet)
+// are kept, and a hop proof "fails" only when the receiver is none of the next hops signed in the last 2 s.
+std::map<std::pair<uint32_t,uint32_t>, std::vector<std::pair<uint32_t,double> > > g_hop_hist;
 
 // eq:mldsa_sign's msg_id must uniquely identify "a message"; pkt_id alone
 // does not, because it is a per-flow counter that restarts at 1 for every
@@ -1483,6 +1487,7 @@ inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
                   << " pkt=" << pkt_id << "\n";
         return false;
     }
+    {   auto& _h = g_hop_hist[{signer, msg_id}]; _h.push_back({next_hop, ts}); if (_h.size() > 8) _h.erase(_h.begin()); }
     meta.sign_timestamp  = ts;
     meta.key_epoch       = g_key_epoch;
     meta.signed_next_hop = next_hop;
@@ -1787,7 +1792,11 @@ inline bool hop_proof_fails_peek(uint32_t receiver, uint32_t signer, uint32_t pk
     if (!enable_stark_hop || g_disable_crypto) return false;
     auto it = g_packet_crypto.find({signer, crypto_msg_key(pkt_id, flow_id)});
     if (it == g_packet_crypto.end() || it->second.sig_len == 0 || it->second.signed_next_hop == (uint32_t)-1) return false;
-    return receiver != it->second.signed_next_hop;
+    auto hh = g_hop_hist.find({signer, crypto_msg_key(pkt_id, flow_id)});
+    if (hh == g_hop_hist.end()) return receiver != it->second.signed_next_hop;
+    const double now = ns3::Simulator::Now().GetSeconds(); bool any = false;
+    for (const auto& e : hh->second) { if (now - e.second > 2.0) continue; any = true; if (e.first == receiver) return false; }
+    return any;
 }
 inline bool stark_verify_hop(uint32_t current_hop, uint32_t signer, uint32_t pkt_id,
                               uint32_t flow_id) {
