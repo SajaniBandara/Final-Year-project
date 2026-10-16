@@ -1,0 +1,6 @@
+{
+ "cutoff_s": 0.0075262298988398426,
+ "cutoff_ms": 7.526229898839842,
+ "rule": "median of S1's own computed threshold on benign 60 km/h, seeds 2 and 3, new baseline",
+ "n_cycles": 270
+}
