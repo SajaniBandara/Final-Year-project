@@ -275,6 +275,23 @@ inline void btmm(uint32_t node, bool b_batch, bool b_hop, bool timing_ok)
 // fires; do NOT call it again here (would double-count TP/FP metrics).
 // =========================================================================
 
+// RSU.Confirm for S5-S8 (Build 1, supervisor 2026-10-16, B2): a penalty on an accused node is charged only after DISTINCT reporters (this RSU or vehicle running lrad_rsu, plus
+// witness alerts naming the same node) have reached g_hf_confirm_k within one routing cycle, once per accused per cycle. The key is the accused's covering RSU, the unit the
+// witness already uses. S1 works the same way (--s1_confirm_k).
+static std::map<uint32_t, std::set<uint32_t> > g_hf_reporters; static int64_t g_hf_rep_cycle = -1; static std::set<uint32_t> g_hf_rep_done;
+inline void hf_note_reporter(uint32_t accused_key, uint32_t reporter) {
+    const int64_t c = (int64_t)ev_cycle(); if (c != g_hf_rep_cycle) { g_hf_rep_cycle = c; g_hf_reporters.clear(); g_hf_rep_done.clear(); }
+    g_hf_reporters[accused_key].insert(reporter);
+}
+inline bool hf_penalty_confirmed(uint32_t accused, uint32_t reporter) {
+    if (g_hf_confirm_k <= 1) return true;
+    uint32_t key = (accused < (uint32_t)N_Vehicles) ? hf_gt_attribution_node(accused) : accused;
+    if (key == UINT32_MAX) return false;
+    hf_note_reporter(key, reporter);
+    if ((uint32_t)g_hf_reporters[key].size() >= g_hf_confirm_k && !g_hf_rep_done.count(key)) { g_hf_rep_done.insert(key); return true; }
+    return false;
+}
+
 inline LRADRSUFlags lrad_rsu(
     uint32_t     rsu,                              // current_hop / receiving RSU
     uint32_t     prev_sender,                      // suspected sending node
@@ -292,7 +309,7 @@ inline LRADRSUFlags lrad_rsu(
     {
         const uint64_t _k = ((uint64_t)fid << 32) | (uint64_t)pkt_id;
         auto _e = g_hf_copy_emitter.find(_k); auto _tt = g_hf_copy_time.find(_k);
-        if (_e != g_hf_copy_emitter.end() && _tt != g_hf_copy_time.end() && (t_now - _tt->second) >= 0.0 && (t_now - _tt->second) < 1.0 && _e->second < (uint32_t)total_size)
+        if (!g_audit_no_oracle && _e != g_hf_copy_emitter.end() && _tt != g_hf_copy_time.end() && (t_now - _tt->second) >= 0.0 && (t_now - _tt->second) < 1.0 && _e->second < (uint32_t)total_size)
         { _acc = _e->second; g_ev_accused_override = _acc; }
     }
 
@@ -373,7 +390,7 @@ inline LRADRSUFlags lrad_rsu(
     // the A7/A8 ladder can express its specified "witness + R_anom" rung.
     // g_ranom_is_disabled() defaults to following g_disable_s7_s8, so every
     // pre-existing config behaves exactly as before (crypto_layer.h).
-    const bool _ranom_live = _ranom_rule && !g_ranom_is_disabled();
+    const bool _ranom_live = _ranom_rule && !g_ranom_is_disabled() && !g_audit_no_oracle;
 
     // s7_detect()/s8_detect() are still CALLED when S7/S8 are disabled -- both
     // self-gate their own record_detection_event() on !g_disable_s7_s8 -- so
@@ -390,7 +407,7 @@ inline LRADRSUFlags lrad_rsu(
     // been gated by g_disable_s7_s8 -- Q3 (S7/S8 off, LSTM on) relies on the
     // ungated value for eq:lstm_gate suppression. Switching it to _ranom_live
     // would silently change Q3's LSTM results, so item 5 leaves it alone.
-    g_ranom_rule_fired_this_pkt = _ranom_rule;
+    g_ranom_rule_fired_this_pkt = g_audit_no_oracle ? false : _ranom_rule;
 
     // Decision 2 (2026-08-21): the rule must REACH the confusion matrix, not
     // just raise the flag. record_detection_event() lives inside
@@ -670,7 +687,8 @@ inline LRADRSUFlags lrad_rsu(
         {
             g_current_trust_source = DSRC_BTMM_PACKET;
             g_trust_cause_mask = flags.flag_S2f ? (uint32_t)TC_DELAY : (uint32_t)TC_OTHER;
-            trust_update_negative(flags.flag_S2f ? prev_sender : _acc);
+            if (flags.flag_S2f || hf_penalty_confirmed(_acc, rsu)) trust_update_negative(flags.flag_S2f ? prev_sender : _acc);
+            g_trust_cause_mask = 0;     // an unconfirmed accusation leaves no stale cause behind
             g_current_trust_source = DSRC_NONE;
         }
         if (flags.flag_S2f) bc_write_detection_event(rsu, prev_sender, 2, t_now);
@@ -692,7 +710,7 @@ inline LRADRSUFlags lrad_rsu(
             // record frequently does not exist for the eavesdropper path and
             // that btmm() call would otherwise silently skip this penalty.
             g_trust_cause_mask = TC_S5;
-            trust_update_negative(_acc);
+            if (hf_penalty_confirmed(_acc, rsu)) trust_update_negative(_acc); else g_trust_cause_mask = 0;
         }
         if (flags.flag_S6)  bc_write_detection_event(rsu, prev_sender, 6, t_now);
         if (flags.flag_S7)  bc_write_detection_event(rsu, prev_sender, 7, t_now);

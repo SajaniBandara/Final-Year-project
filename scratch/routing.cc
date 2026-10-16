@@ -114963,6 +114963,7 @@ double   current_WAP_recall     = 0.0;
 // the authorization mechanism eq:ufcr measures.
 uint32_t g_ufcr_unauth_total = 0; // FM_unauth: attempted unauthorized FlowMods
 uint32_t g_ufcr_blocked      = 0; // of those, rejected before "installation"
+bool g_ufcr_per_rsu = true;   // Build 1 (B5): count the FlowMods compromised controllers actually issue
 double   current_UFCR        = 0.0;
 
 // === ATTACK 2: Selective Time Delay — Data Plane ===
@@ -115383,6 +115384,15 @@ inline uint32_t hf_gt_attribution_node(uint32_t node)
     uint32_t rsu_local = lookup_vehicle_associated_rsu_local_idx(node);
     if (rsu_local >= (uint32_t)N_RSUs) return UINT32_MAX; // no RSU in range
     return (uint32_t)N_Vehicles + rsu_local;
+}
+// Build 1 (B1): a diverted hidden copy as the RECEIVER can observe it, with no attacker bookkeeping: the frame is addressed to this node, this node is not the flow's destination,
+// and the signed next hop of the sender's record is some other node (hop proof fails). Normal relay traffic passes the third test.
+inline bool hf_obs_copy_reception(uint32_t prev_sender, uint32_t me, uint32_t intended, uint32_t legit_dest, uint32_t pkt, uint32_t fid)
+{
+    if (intended == UINT32_MAX || intended != me) return false;
+    if (me == legit_dest) return false;
+    if (prev_sender >= (uint32_t)total_size) return false;
+    return hop_proof_fails_peek(me, prev_sender, pkt, fid & 0xFFFFu);
 }
 void initialise_stub_attack_state()
 {
@@ -117430,7 +117440,8 @@ void calculate_average_latency_routing()
 				}
 				
 				//cout<<"packet "<<i<<"final timestamp "<<packet_final_timestamp[i]<<"initial timestamp: "<<packet_initial_timestamp[i]<<endl;
-				total_latency = total_latency + packet_delay_routing[fid][i];
+				if (!g_audit_metric_fix || _t_recv_anchored > _t_send_anchored)   // audit: only delivered packets carry a delay
+					total_latency = total_latency + packet_delay_routing[fid][i];
 			}
 		}
 	}
@@ -117925,27 +117936,35 @@ void ufcr_attempt_unauthorized_flowmod()
                           active_attack_variant == 4 || active_attack_variant == 6);
     if (is_cp_variant)
     {
+        // Build 1 (B5, supervisor 2026-10-16): M11 counts the poisoned FlowMods the compromised controllers ACTUALLY issue, each one put through the real endorsement path
+        // (flowmod_collect_endorsements + bc_commit_flowmod): one per RSU whose controller is compromised, per second, from the attack start. The earlier version
+        // submitted ONE synthetic FlowMod per second whatever p was, so the count was flat across p. --ufcr_per_rsu=0 restores it.
+        uint32_t _k_issue = 1;
+        if (g_ufcr_per_rsu) {
+            _k_issue = 0;
+            if (Simulator::Now().GetSeconds() >= attack_start_time)
+                for (uint32_t _r = 0; _r < (uint32_t)N_RSUs && _r < 300; _r++) { uint32_t _c = rsu_controller_assignment[_r]; if (_c < (uint32_t)N_Controllers && controller_compromised[_c]) ++_k_issue; }
+        }
+        uint32_t _blocked_now = 0;
+        for (uint32_t _k = 0; _k < _k_issue; ++_k)
+        {
         FlowModEndorsement fake_e; // unauthorized content: honest RSUs reject, Byzantine (<= f) endorse
         flowmod_collect_endorsements(fake_e, 0xFFFFu, 0xAu + (uint32_t)g_ufcr_unauth_total);
         size_t chain_len_before = g_rsu_commit_hashes.size();
         bool committed = bc_commit_flowmod(fake_e);
-        // This synthetic attempt must not pollute M7's rsu_chain_len: on a
-        // successful (AB8-A, unauthorized-bypass) commit, bc_commit_flowmod()
-        // pushes a hash onto the shared g_rsu_commit_hashes chain as a side
-        // effect. Undo exactly that push — UFCR only needs the block/allow
-        // outcome, not a chain entry (see docs/METRICS_DEVIATIONS_FROM_PROPOSAL.md).
+        // This attempt must not pollute M7's rsu_chain_len: on a successful (AB8-A, unauthorized-bypass) commit bc_commit_flowmod() pushes a hash onto the shared
+        // g_rsu_commit_hashes chain as a side effect. Undo exactly that push.
         if (committed && g_rsu_commit_hashes.size() > chain_len_before)
             g_rsu_commit_hashes.pop_back();
-        // AB12 (ab12_legitimize, p>=33): a compromised controller's read/write access lets it retroactively
-        // legitimise a FlowMod the quorum rejected. From 2026-10-09 the legitimised FlowMod COUNTS AS COMMITTED
-        // (so UFCR = blocked/unauth collapses), g_ufcr_legitimized counts them, and the controller penalty for
-        // it is not raised (committed is true below).
+        // AB12 (ab12_legitimize, p>=33): a compromised controller's read/write access lets it retroactively legitimise a FlowMod the quorum rejected.
         if (!committed && ab12_legitimize && ab_cap_active()) {
             for (uint32_t _c = 0; _c < (uint32_t)N_Controllers; _c++)
                 if (controller_compromised[_c]) { committed = true; g_ufcr_legitimized++; break; }
         }
         g_ufcr_unauth_total++;
-        if (!committed) g_ufcr_blocked++;
+        if (!committed) { g_ufcr_blocked++; ++_blocked_now; }
+        }
+        const bool committed = (_blocked_now == 0);     // controller trust below: conflict evidence if any issued FlowMod was blocked this second
         if (CRYPTO_DEBUG_LOG)
             std::cout << "[UFCR] unauthorized FlowMod attempt variant="
                       << active_attack_variant
@@ -118868,7 +118887,7 @@ void calculate_performance_evaluation_metrics()
 			     << "cycle,m7_signed_pkts,m7_crypto_bytes,m7_batch_calls,m7_batch_pkts,m7_batch_us,m7_consensus_n,m7_consensus_us,m7_stark_n,m7_stark_us,"
 			     << "m10_raw_ts,m11_attempts,m11_blocked,m11_legitimised,witness_tp,witness_fp,witness_fn,witness_precision,witness_recall,"
 			     << "ucr_undetected_copies,ucr_duplicates,ucr_all_copies,quarantined_nodes,revoked_controllers,"
-			     << "lat_delivered,lat_sum_ms,m6_crypto_sum_ms,tvr_violated,tvr_crit,allseen_pkts\n";
+			     << "lat_delivered,lat_sum_ms,m6_crypto_sum_ms,tvr_violated,tvr_crit,allseen_pkts" << (g_audit_metric_fix ? ",lat_delivered_inst,lat_sum_ms_inst,m6_crypto_sum_ms_inst" : "") << "\n";
 		}
 		auto d = [](double cur, double& prev) { double x = cur - prev; prev = cur; return x; };
 		uint32_t _qn = 0; for (int _i = 0; _i < total_size; ++_i) if (g_quarantined[_i]) ++_qn;
@@ -118887,7 +118906,9 @@ void calculate_performance_evaluation_metrics()
 		     << d((double)g_lat_deliv_cum, p_ld) << "," << 1000.0 * d(g_lat_sum_cum_s, p_ls) << "," << 1000.0 * d(g_m6_crypto_sum_cum_s, p_lc) << ","
 		     << ([&]{ static double p_tv = 0; return d((double)g_tvr_violated, p_tv); })() << ","
 		     << ([&]{ static double p_tc = 0; return d((double)g_tvr_crit_total, p_tc); })() << ","
-		     << ([&]{ static double p_as = 0; return d((double)fade_allseen_counter, p_as); })() << "\n";
+		     << ([&]{ static double p_as = 0; return d((double)fade_allseen_counter, p_as); })();
+		if (g_audit_metric_fix) _ser << "," << g_lat_deliv_cum << "," << 1000.0 * g_lat_sum_cum_s << "," << 1000.0 * g_m6_crypto_sum_cum_s;   // per-cycle values, not deltas
+		_ser << "\n";
 		_ser.flush();
 	}
 	// Event log, A3/A4 state label: attacker-injected TCAM entries currently held per RSU.
@@ -119420,6 +119441,7 @@ static void run_solver_script(const std::string& script, const std::string& tag)
 
 void optimize_subsequent()
 {
+	if (g_skip_optimization_py) return;     // Build 1 (B6): optimization.py's output is read by nothing
 	//calculate entropy of the network and compare with threshold.
 	std::string filename = "/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/scratch/optimization.py";
 	// 2026-07-25: --tag=g_sim_tag added so parallel attack runs don't race
@@ -119447,6 +119469,7 @@ void optimize_link_lifetime()
 
 void optimize_first_time()
 {
+	if (g_skip_optimization_py) return;     // Build 1 (B6)
 	std::string filename = "/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/scratch/optimization.py";
 	// 2026-07-25: --tag=g_sim_tag -- see optimize_subsequent() above.
     	run_solver_script(filename, g_sim_tag);
@@ -122228,6 +122251,10 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
 						// been released by RSU.Confirm, when T_hold has expired, or when
 						// the flow does not match the flagged signature — so the default
 						// build is bit-identical to before this change.
+						// Build 1 (B3): without the OBU stage (AB1) the RSU is the only evaluator, so every packet it forwards carries the measured per-packet RSU evaluation time.
+						// With the OBU stage the RSU analyses only escalated packets, off the forwarding path. --rsu_eval_us=0 disables.
+						if (g_rsu_eval_us > 0.0 && !enable_lrad_obu && enable_lrad_rsu && current_hop >= (uint32_t)N_Vehicles && current_hop < (uint32_t)(N_Vehicles + N_RSUs))
+							total_tx_delay += g_rsu_eval_us * 1e-6;
 						double _hold_defer = fwd_hold_remaining(current_hop, flow_id);
 						// eq:quarantine ENFORCEMENT (2026-08-30) -- "instructing all RSUs to
 						// drop flows originating from v". This is the equation as written: a
@@ -122553,10 +122580,9 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
             uint32_t prev_sender_check = tagmodified_routing.Getprevious_senderId();
             bool from_malicious_rsu = (prev_sender_check < (uint32_t)total_size &&
                                        passive_hf_malicious_nodes[prev_sender_check]);
-            if (present_passive_hf_attack &&
-                is_eavesdropper_node &&
-                current_hop != destination &&
-                from_malicious_rsu)
+            const bool _obs_copy_p = hf_obs_copy_reception(prev_sender_check, current_hop, tagmodified_routing.Getintended_recipient(), destination, packet_ID, fid);
+            if (g_audit_no_oracle ? (present_passive_hf_attack && _obs_copy_p)
+                                  : (present_passive_hf_attack && is_eavesdropper_node && current_hop != destination && from_malicious_rsu))
             {
                 cout << attack_tag() << " ⑥ Vehicle B (node " << current_hop
                      << ") RECEIVED hidden duplicate of packet ID " << packet_ID
@@ -122576,7 +122602,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                 // node.  This is per-packet reliable and needs no global staging slot.
                 uint32_t prev_sender = prev_sender_check;
                 if (prev_sender < (uint32_t)total_size &&
-                    passive_hf_malicious_nodes[prev_sender])
+                    (g_audit_no_oracle || passive_hf_malicious_nodes[prev_sender]))
                 {
                     // eq:ucr numerator: distinct PACKETS reaching an off-path
                     // receiver, identified by H(p) (main.tex:1306).
@@ -122672,7 +122698,9 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                 {
                     if (kv.second == current_hop) { is_active_eavesdropper = true; break; }
                 }
-                if (is_active_eavesdropper)
+                const bool _obs_copy_a = hf_obs_copy_reception(tagmodified_routing.Getprevious_senderId(), current_hop, tagmodified_routing.Getintended_recipient(),
+                                                                (delta_at_nodes_inst+fid)->destination_f, packet_ID, fid);
+                if (g_audit_no_oracle ? _obs_copy_a : is_active_eavesdropper)
                 {
                     cout << attack_tag() << " ⑥ Node " << current_hop
                          << " RECEIVED content-modified duplicate of packet ID " << packet_ID
@@ -122685,7 +122713,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                     // detection on its own.
                     uint32_t prev_sender = tagmodified_routing.Getprevious_senderId();
                     if (prev_sender < (uint32_t)total_size &&
-                        active_hf_malicious_nodes[prev_sender])
+                        (g_audit_no_oracle || active_hf_malicious_nodes[prev_sender]))
                     {
                         // eq:ucr numerator, H(p) identity — see the passive-HF
                         // receive block above.
@@ -122890,16 +122918,25 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 					uint32_t buf3[3] = {fid, packet_ID, current_hop};
 					sha3_512_hash(reinterpret_cast<const uint8_t*>(buf3), 12, pkt_hash);
 					uint32_t _w_prev = tagmodified_routing.Getprevious_senderId();
+					const bool _w_cur_hopfail = hop_proof_fails_peek(current_hop, _w_prev, packet_ID, fid & 0xFFFFu);
 					witness_log_packet(current_hop, pkt_hash, destination,
-					                   ns3::Simulator::Now().GetSeconds());
+					                   ns3::Simulator::Now().GetSeconds(), _w_prev, _w_cur_hopfail);
 					// Only fire duplication alert during HF attack variants (S5-S8).
 					// Flow destinations change during routing updates causing false positives
 					// in non-HF scenarios.
 					uint32_t _dup_prev_dst = UINT32_MAX;
 					double   _dup_age      = -1.0;
+					uint32_t _dup_prev_snd = UINT32_MAX; bool _dup_prev_fail = false;
 					if ((present_active_hf_attack || present_passive_hf_attack) &&
 					    witness_check_duplication(current_hop, pkt_hash, destination,
-					                              &_dup_prev_dst, &_dup_age)) {
+					                              &_dup_prev_dst, &_dup_age, &_dup_prev_snd, &_dup_prev_fail)) {
+						// Build 1 (B2): without the emitter map the witness accuses the first node on the path whose hop proof fails: of the two receptions of this packet at this
+						// witness, the one whose hop proof fails is the diverted copy and its sender is the accused. If neither (or both) fails there is nothing to accuse.
+						if (g_audit_no_oracle) {
+							if (_w_cur_hopfail && !_dup_prev_fail) { /* accuse this reception's sender: _w_prev */ }
+							else if (_dup_prev_fail && !_w_cur_hopfail) _w_prev = _dup_prev_snd;
+							else _w_prev = UINT32_MAX;
+						}
 						// Fix 1 (supervisor-approved 2026-08-25): attribute the DA
 						// alert to the true attacker's COVERING RSU via
 						// hf_gt_attribution_node(), the same function already
@@ -122916,7 +122953,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 						// a covering node that doesn't exist at this instant, same
 						// as the hf_send_gt sites do.
 						{   auto _ce = g_hf_copy_emitter.find(((uint64_t)fid << 32) | (uint64_t)packet_ID);
-						    if (_ce != g_hf_copy_emitter.end()) _w_prev = _ce->second;   // credit the node that emitted the copy, not the node that forwarded what this witness saw
+						    if (!g_audit_no_oracle && _ce != g_hf_copy_emitter.end()) _w_prev = _ce->second;   // credit the node that emitted the copy, not the node that forwarded what this witness saw
 						}
 						uint32_t _da_target = hf_gt_attribution_node(_w_prev);
 						// DIAGNOSTIC (2026-08-06, extended 2026-08-25 with da_target):
@@ -122946,6 +122983,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 							          << " t=" << Now().GetSeconds() << std::endl;
 						}
 						if (_da_target != UINT32_MAX) {
+							hf_note_reporter(_da_target, current_hop);      // a witness alert is a distinct reporter for RSU.Confirm
 							witness_submit_duplication_alert(current_hop, _da_target,
 							                                 packet_ID, fid, destination, current_hop);
 						}
@@ -142978,6 +143016,12 @@ int main(int argc, char *argv[])
 	cmd.AddValue("lstm_corroborate", "credit an LSTM alarm to a node only if a rule signature accused it within the window (1) or to any sender through the anomalous RSU (0)", g_lstm_corroborate);
 	cmd.AddValue("ride_baselines", "1 = eFADE runs inside the full MOBIGUARD run (TAP and SFTO already can): the baselines are scored from the same event log by their own alarm bit, so TP+FN match by construction", g_ride_baselines);
 	cmd.AddValue("fade_actual_path", "1 = eFADE judges the nodes that actually received/forwarded each flow in the epoch (default); 0 = the configured path snapshot", g_fade_actual_path);
+	cmd.AddValue("audit_no_oracle", "audit: remove R_anom and the copy-emitter map (attacker bookkeeping) from detection and attribution", g_audit_no_oracle);
+	cmd.AddValue("ufcr_per_rsu", "M11: count the poisoned FlowMods compromised controllers actually issue (one per RSU of a compromised controller per second); 0 = one synthetic FlowMod per second", g_ufcr_per_rsu);
+	cmd.AddValue("hf_confirm_k", "S5-S8 penalties are charged after this many distinct reporters in one cycle (1 = legacy)", g_hf_confirm_k);
+	cmd.AddValue("skip_optimization_py", "1 = do not call optimization.py (its output is read by nothing)", g_skip_optimization_py);
+	cmd.AddValue("rsu_eval_us", "measured per-packet RSU evaluation time (microseconds) charged as forwarding delay on every packet the RSU evaluates (all packets without the OBU stage, escalated ones with it); 0 = off", g_rsu_eval_us);
+	cmd.AddValue("audit_metric_fix", "audit: latency sums delivered packets only; series gains per-cycle latency columns", g_audit_metric_fix);
 	cmd.AddValue("crn", "common random numbers: flow endpoints and the A2 attacker order come from a hash of (seed, role, local index) so flow and attacker sets are nested across N and p", g_crn);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
@@ -145057,7 +145101,9 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
 					     << " local_susp=" << (enable_local_quarantine ? 1 : 0) << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
-					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0);
+					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0)
+					     << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
+					     << " hf_confirm_k=" << g_hf_confirm_k << " skip_opt_py=" << (g_skip_optimization_py ? 1 : 0) << " rsu_eval_us=" << g_rsu_eval_us;
 					ev_set_cfg(_cfg.str());
 				}
 				ev_init("/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/events" + g_sim_tag + ".csv", active_attack_variant);

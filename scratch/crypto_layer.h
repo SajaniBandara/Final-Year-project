@@ -644,7 +644,21 @@ static bool g_batch_passed = true;
 static bool g_batch_fallback = true;
 static bool g_hf_ctrl_penalty_per_copy = false;   // see routing.cc (active-HF eavesdropper path)
 static bool g_explicit_drsu_penalty = true;   // --explicit_drsu_penalty: D_RSU confirmed by S2f/S6/S7/S8 charges the accused directly
-static bool g_btmm_intended_only = true;   // see lrad.h (BTMM site inside D_RSU)
+static bool g_btmm_intended_only = true;
+// Audit 2026-10-16 (default off = unchanged behaviour). --audit_no_oracle=1 removes every detection/attribution input that is read from
+// attacker-side bookkeeping: (a) the R_anom rule (its counter is incremented only for receptions gated on *_hf_malicious_nodes[] and the
+// attacker's eavesdropper map), including its use in the LSTM redundancy gate; (b) the copy-emitter map g_hf_copy_emitter, written by
+// send_hidden_copy()/send_hidden_duplicate(), as the source of the accused node -- S5-S8 and the witness accuse the observable prev_sender.
+// --audit_metric_fix=1: latency only sums delivered packets; the series file gains true per-cycle latency columns.
+static bool g_audit_no_oracle = true;    // Build 1 (2026-10-16): no attacker-side bookkeeping in HF detection or attribution; --audit_no_oracle=0 restores the earlier inputs
+static bool g_audit_metric_fix = true;    // Build 1: latency sums delivered packets only; the series file writes per-cycle values, not differences
+// Build 1: S5-S8 penalties are charged only after RSU.Confirm from this many DISTINCT reporters in one cycle (S1 already works this way). --hf_confirm_k=1 = legacy.
+static uint32_t g_hf_confirm_k = 2;
+// Build 1: remove the optimization.py call (its output is read by nothing; supervisor 2026-10-16, B6). --skip_optimization_py=0 restores it.
+static bool g_skip_optimization_py = true;
+// Build 1 (B3): measured per-packet RSU evaluation time in microseconds, charged as forwarding delay on every packet the RSU evaluates (all packets without the OBU stage,
+// escalated packets with it). 0 = off. Value and measurement: docs/RSU_EVAL_TIME_2026-10-16.md.
+static double g_rsu_eval_us = 0.0;
 // AB4 (VANGUARD-HF) substitute, supervisor spec: "replace b_hop with a direct routing policy table lookup at the RSU ... the same binary signal is
 // produced and fed into flag_S5-S8 and the LSTM feature; no privacy preservation (the RSU learns the next-hop identity directly)". The legacy
 // --enable_stark_hop=0 removed the signal (vacuous pass), which measures a different thing. This switch keeps the signal and drops proof cost.
@@ -689,6 +703,8 @@ struct WitnessLogEntry {
     uint8_t  pkt_hash[64] = {};
     uint32_t dst;
     double   ts;
+    uint32_t prev_sender = UINT32_MAX;   // observable: the node the frame came from
+    bool     hop_fail    = false;        // observable: this reception's hop proof failed (receiver is not the signed next hop)
 };
 
 struct WitnessAlert {
@@ -1462,7 +1478,12 @@ inline bool mldsa87_sign(uint32_t signer, uint32_t pkt_id,
     // M7 eq:o_crypto — per-packet crypto bytes attached at this hop:
     // |σ_i| (real, measured sig_len) + |π_delay,i| + |π_hop,i|, both proofs
     // at the proposal's own modeled ≤100KB bound (main.tex:5124, eq:overhead_full).
-    g_m7_crypto_bytes_sum += (double)meta.sig_len + 2.0 * STARK_PROOF_SIZE_MODELED_BYTES;
+    {   // Build 1 (B4): the signature plus ONLY the proofs this arm produces: pi_delay unless AB4-delay (direct comparison), pi_hop unless AB4-hop (direct lookup) or stark_hop off;
+        // No-Crypto (HMAC for everything) produces neither. Each proof at the modelled size (main.tex:5124, 100 KB); the paper states this size.
+        const bool _pi_delay = !g_nocrypto_hmac && !ab4_direct_compare;
+        const bool _pi_hop   = !g_nocrypto_hmac && enable_stark_hop && !ab4_hop_direct;
+        g_m7_crypto_bytes_sum += (double)meta.sig_len + (_pi_delay ? STARK_PROOF_SIZE_MODELED_BYTES : 0.0) + (_pi_hop ? STARK_PROOF_SIZE_MODELED_BYTES : 0.0);
+    }
     ++g_m7_signed_pkts;
     if (CRYPTO_DEBUG_LOG) {
         std::cout << "[CRYPTO-SIGN] node=" << signer
@@ -1746,6 +1767,14 @@ inline bool stark_verify_timing(const StarkTimingProof& proof,
 // verification time is unreliable in a dynamic VANET because routing tables
 // change between send and receive. Using the signed_next_hop eliminates
 // false positives from routing churn while still catching misdirected packets.
+// Observable hop-proof outcome without side effects (no counters): true iff a signing record exists and the receiver is not the signed next hop. Used by the
+// no-oracle detection path and by the witness rule "accuse the first node on the path whose hop proof fails".
+inline bool hop_proof_fails_peek(uint32_t receiver, uint32_t signer, uint32_t pkt_id, uint32_t flow_id) {
+    if (!enable_stark_hop || g_disable_crypto) return false;
+    auto it = g_packet_crypto.find({signer, crypto_msg_key(pkt_id, flow_id)});
+    if (it == g_packet_crypto.end() || it->second.sig_len == 0 || it->second.signed_next_hop == (uint32_t)-1) return false;
+    return receiver != it->second.signed_next_hop;
+}
 inline bool stark_verify_hop(uint32_t current_hop, uint32_t signer, uint32_t pkt_id,
                               uint32_t flow_id) {
     if (!enable_stark_hop) return true; // AB4: π_hop removed — vacuously passes
@@ -2335,9 +2364,9 @@ inline void crypto_batch_verify_tick() {
 // ── Witness Mechanism — eq:da_sign, eq:nfa_sign, eq:bft_penalty ──────────────
 
 inline void witness_log_packet(uint32_t witness, const uint8_t* pkt_hash,
-                                uint32_t dst, double ts) {
+                                uint32_t dst, double ts, uint32_t prev_sender = UINT32_MAX, bool hop_fail = false) {
     WitnessLogEntry e;
-    memcpy(e.pkt_hash, pkt_hash, 64); e.dst = dst; e.ts = ts;
+    memcpy(e.pkt_hash, pkt_hash, 64); e.dst = dst; e.ts = ts; e.prev_sender = prev_sender; e.hop_fail = hop_fail;
     g_witness_log[witness].push_back(e);
     if (CRYPTO_DEBUG_LOG)
         std::cout << "[WITNESS-LOG] witness=" << witness
@@ -2351,7 +2380,9 @@ inline void witness_log_packet(uint32_t witness, const uint8_t* pkt_hash,
 inline bool witness_check_duplication(uint32_t witness, const uint8_t* pkt_hash,
                                        uint32_t dst_seen_now,
                                        uint32_t* matched_dst = nullptr,
-                                       double*   matched_age = nullptr) {
+                                       double*   matched_age = nullptr,
+                                       uint32_t* matched_prev = nullptr,
+                                       bool*     matched_hop_fail = nullptr) {
     auto it = g_witness_log.find(witness);
     if (it == g_witness_log.end()) return false;
     double cutoff = ns3::Simulator::Now().GetSeconds() - WITNESS_WINDOW;
@@ -2360,6 +2391,8 @@ inline bool witness_check_duplication(uint32_t witness, const uint8_t* pkt_hash,
             e.dst != dst_seen_now && e.ts >= cutoff) {
             if (matched_dst) *matched_dst = e.dst;
             if (matched_age) *matched_age = ns3::Simulator::Now().GetSeconds() - e.ts;
+            if (matched_prev) *matched_prev = e.prev_sender;
+            if (matched_hop_fail) *matched_hop_fail = e.hop_fail;
             if (CRYPTO_DEBUG_LOG)
                 std::cout << "[WITNESS-DUP] witness=" << witness
                           << " hash[0..3]=" << _hex4(pkt_hash)

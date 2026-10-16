@@ -17,13 +17,18 @@ Rules (supervisor 2026-10-08, amended 2026-10-09: rule 4 DROPPED -- every node i
 Headline M1 = MCC of counts summed over cycles >= warm-up. CI from per-cycle MCC values (cycles where MCC is
 undefined are skipped and counted).
 """
-import argparse, csv, math, sys
+import argparse, csv, math, os, sys
 from collections import defaultdict
 
 FLAG_NAMES = ["S1","S2","S3","S4","S5","S6","S7","S8","LSTM","WIT_DA","WIT_NFA","BTMM_PKT","QUAR","R_ANOM","TAP","SFTO","FADE"]
 WARMUP_S = 45.0   # one warm-up for all runs: after the last vehicle start (44 s in the N=200 trace)
 BASELINE_BITS = (1 << 14) | (1 << 15) | (1 << 16)   # TAP, SFTO, eFADE alarm sources
-WITNESS_BITS = (1 << 9) | (1 << 10)   # witness alerts are logged as alarms from their own source; excluded unless asked
+WITNESS_BITS = (1 << 9) | (1 << 10)
+# Audit 2026-10-16 (opt-in, default off): AUDIT_HF_LABEL forces the hidden-forwarding truth convention ("per_action",
+# "latched", "latched_to_end") instead of "auto"; AUDIT_WINDOW=w scores EVERY alarm source, baselines included, on the
+# same window w, so MOBIGUARD and the baselines are judged under one convention.
+AUDIT_HF_LABEL = os.environ.get("AUDIT_HF_LABEL", "")
+AUDIT_WINDOW = int(os.environ.get("AUDIT_WINDOW", "0") or 0)   # witness alerts are logged as alarms from their own source; excluded unless asked
 
 
 def mcc(tp, fp, fn, tn):
@@ -88,8 +93,15 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
         c_ = ev.get("cfg", {})
         if str(c_.get("tap", "0")) == "1" and str(c_.get("lrad_obu", "0")) == "0": alarm_mask = 1 << 14   # an isolated TAP run (LRAD off) is scored on TAP alone; TAP riding in a full run is scored by mask
         else: alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
+    if hf_label == "auto" and AUDIT_HF_LABEL:
+        hf_label = AUDIT_HF_LABEL
     if hf_label == "auto":
-        # VANGUARD-HF paper convention (audit a, 2026-10-10): hidden-forwarding truth is latched from the node's first attack action. In a
+        # Supervisor 2026-10-16 (A1): hidden-forwarding truth is the PER-ACTION label, the same as A1/A2. latched / latched_to_end are no longer the default.
+        # On the same A6 runs this moves DR 0.53 -> 0.95 and FPR 0.04 % -> 16.6 %; that FPR is real (Build 1 removes its source). Pass hf_label="latched_to_end"
+        # explicitly to reproduce the earlier convention.
+        hf_label = "per_action"
+    if hf_label == "auto":
+        # VANGUARD-HF paper convention (audit a, 2026-10-10) -- no longer reachable by default: hidden-forwarding truth is latched from the node's first attack action. In a
         # detection-only run the quarantine is only a trust state and the node keeps attacking, so it stays latched to the end of the run;
         # in a closed-loop run quarantine ends the attack, so it is latched until quarantine. Seeds 2,3 A5-A8: pooled M1 0.51 vs 0.42 per-action.
         hf_label = "latched_to_end" if str(ev.get("cfg", {}).get("enforcement", "0")) == "0" else "latched"
@@ -113,6 +125,7 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
                 acts = set(range(min(acts), max(min(acts), q_end) + 1))
         covered, fp_cycles = set(), {}
         for (c, w, mask) in ev["alm"].get(n, []):
+            if AUDIT_WINDOW: w = AUDIT_WINDOW
             if alarm_mask is not None and not (mask & alarm_mask):
                 continue          # score only the chosen detector(s), e.g. SFTO alone
             if contained_cut and n in ev["qua"] and c > ev["qua"][n] and (mask & ~BASELINE_BITS & 0xFFFFFFFF) and not (mask & BASELINE_BITS):
@@ -180,6 +193,32 @@ def check_same_positives(named_scores):
     ref_name, ref = next(iter(named_scores.items()))
     bad = [(n, s["TPFN"]) for n, s in named_scores.items() if s["TPFN"] != ref["TPFN"]]
     return (len(bad) == 0), dict(reference=(ref_name, ref["TPFN"]), differing=bad)
+
+
+def time_to_detection(ev, n_veh, n_rsu, alarm_mask=None, warmup=WARMUP_S):
+    """Time to detection (supervisor 2026-10-16, A6): for every attacker RSU node (a node with at least one attack action), cycles from its FIRST attack action to the
+    first TRUE alarm, i.e. an alarm (window w raised at cycle c covers c-w+1..c) whose window contains a cycle in which the node acted. Alarms before the first action
+    are false and do not count. Returns dict(n_attackers, n_detected, median, mean, undetected). Cycles are routing cycles (1 s)."""
+    if alarm_mask is None:
+        lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF
+        alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
+    ttd = []; n_att = 0
+    for n in range(n_veh, n_veh + n_rsu):
+        acts = sorted(c for (c, nn) in ev["act"] if nn == n)
+        if not acts and ev.get("variant", -1) in (2, 3):
+            acts = sorted(c for (c, nn), v in ev["state"].items() if nn == n and v > 0)
+        if not acts: continue
+        n_att += 1; first = acts[0]; aset = set(acts); best = None
+        for (c, w, mask) in ev["alm"].get(n, []):
+            if alarm_mask is not None and not (mask & alarm_mask): continue
+            win = range(max(0, c - w + 1), c + 1)
+            if any(x in aset for x in win):
+                t = max(c, first) - first
+                if best is None or t < best: best = t
+        if best is not None: ttd.append(best)
+    ttd.sort()
+    med = (ttd[len(ttd) // 2] if len(ttd) % 2 else 0.5 * (ttd[len(ttd) // 2 - 1] + ttd[len(ttd) // 2])) if ttd else float("nan")
+    return dict(n_attackers=n_att, n_detected=len(ttd), median=med, mean=(sum(ttd) / len(ttd) if ttd else float("nan")), undetected=n_att - len(ttd))
 
 
 def main():
