@@ -49,6 +49,8 @@ def row_from(paper, exp, point, a, p, method, do, cl, n, arm_key, mask=None, bas
         r["cl_M11_UFCR_pct"] = "n/a (data plane)" if a in DP[paper] else cl.get("UFCR_pct", "")
     if p == 100:
         r["M1"] = "n/a (p=100: DR only)"; r["FPR"] = "n/a (p=100: DR only)"
+    if paper == "vanguard" and method == "Lightweight":     # HF Lightweight has no hidden-forwarding detection by construction
+        for k in ("M1", "DR", "FPR", "TTD_median_cycles", "TTD_mean_cycles"): r[k] = "n/a (no HF detection by construction)"
     if arm_key in NO_M1:
         r["M1"] = "n/a (judged on " + OWN[arm_key] + ")"; r["own_metric"] = OWN[arm_key]
     return r
