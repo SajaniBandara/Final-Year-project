@@ -1,0 +1,194 @@
+[
+ {
+  "tag": "ph_b2_s1cal_v10_s2_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v10_s2",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl",
+  "seed": 2
+ },
+ {
+  "tag": "ph_b2_s1cal_v10_s3_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v10_s3",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 10,
+  "trace": "mobility_urban_v10.tcl",
+  "seed": 3
+ },
+ {
+  "tag": "ph_b2_s1cal_v40_s2_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v40_s2",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl",
+  "seed": 2
+ },
+ {
+  "tag": "ph_b2_s1cal_v40_s3_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v40_s3",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 40,
+  "trace": "mobility_urban_v40.tcl",
+  "seed": 3
+ },
+ {
+  "tag": "ph_b2_s1cal_v70_s2_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v70_s2",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl",
+  "seed": 2
+ },
+ {
+  "tag": "ph_b2_s1cal_v70_s3_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v70_s3",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 70,
+  "trace": "mobility_urban_v70.tcl",
+  "seed": 3
+ },
+ {
+  "tag": "ph_b2_s1cal_v100_s2_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v100_s2",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl",
+  "seed": 2
+ },
+ {
+  "tag": "ph_b2_s1cal_v100_s3_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v100_s3",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 100,
+  "trace": "mobility_urban_v100.tcl",
+  "seed": 3
+ },
+ {
+  "tag": "ph_b2_s1cal_v130_s2_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v130_s2",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl",
+  "seed": 2
+ },
+ {
+  "tag": "ph_b2_s1cal_v130_s3_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v130_s3",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 130,
+  "trace": "mobility_urban_v130.tcl",
+  "seed": 3
+ },
+ {
+  "tag": "ph_b2_s1cal_v150_s2_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v150_s2",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl",
+  "seed": 2
+ },
+ {
+  "tag": "ph_b2_s1cal_v150_s3_full_do",
+  "paper": "PHANTOM",
+  "exp": "b2",
+  "cfg": "s1cal_v150_s3",
+  "arm": "full",
+  "mode": "do",
+  "attack": 0,
+  "pct": 0,
+  "extra": [
+   "--ev_diag=1"
+  ],
+  "speed": 150,
+  "trace": "mobility_urban_v150.tcl",
+  "seed": 3
+ }
+]

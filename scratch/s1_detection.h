@@ -93,14 +93,14 @@ using namespace std;
 // k unchanged at 3.0 (still smallest k with FPR <= 1%, though no candidate
 // actually clears 1% on this data -- FPR=0.0287 at k=3.0, robustness
 // max|ΔFPR| = 0.0051). OLS R² ≈ 0.0074.
-double s1_delta0    = 0.00447305;   // s  — OLS intercept (≈4.473 ms)
-double s1_alpha_rho = 0.00011315;   // s/vehicle — density term
+double s1_delta0    = 0.00300105;   // s  — Build 2 NNLS intercept (3.001 ms; was 4.473 ms), docs/calibration/s1_baseline_nnls.json
+double s1_alpha_rho = 0.0;          // s/vehicle — density term: NNLS drives it to its bound 0 (the unconstrained OLS value is negative)
 double s1_alpha_v   = -0.00150238;  // s²/m — speed term
 // Build 2 (C1, supervisor 2026-10-16): Eq. 3.11 is re-specified as delta_bar = delta_0 + alpha_rho * rho + alpha_v * v_bar (INCREASING with speed). The inverse-speed form had a negative
 // fitted alpha_v (R^2 0.0035 under the paper's sign constraint) and benign per-hop delay rises with speed (4.7 / 15.6 / 26.5 ms at 10 / 60 / 140 km/h), the opposite of a 1/v term.
 // Coefficients: non-negative least squares on benign seeds 2 and 3 over the six speed traces (docs/calibration/s1_baseline_nnls.json). --s1_baseline_inverse=1 restores the legacy form.
 bool   s1_baseline_inverse = false;
-double s1_alpha_vlin  = 0.0;        // s per (m/s): set from the calibration below
+double s1_alpha_vlin  = 5.9737e-5;  // s per (m/s): NNLS, R^2 0.090 (docs/calibration/s1_baseline_nnls.json)
 double s1_k         = 3.0;          // sensitivity 2026-09-14: 60s A1 avg_MCC monotone (k=3 best 0.706); 30s k=1 was single-seed noise, reverted          // sigma multiplier — k sweep: smallest k with FPR ≤ 1%
 
 // ── Robust variance update (2026-08-24) ─────────────────────────────────
