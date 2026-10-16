@@ -32,7 +32,10 @@ def jobs():
         L.append(S(ph.J("sm1", f"A1_p{p}", "full", "cl", 1, p), 2, f"ph_sm1_A1_p{p}_s2_full_cl"))
     assert len({j["tag"] for j in L}) == len(L); return L
 if __name__ == "__main__":
-    L = jobs(); print(len(L), "jobs", flush=True)
+    L = jobs()
+    if "--hf-only" in sys.argv:      # re-run after the hop-history revision: every HF / NEXUS job that uses the new inputs (not the legacy 'before' twins, the old-LSTM twins or PHANTOM)
+        sys.argv.remove("--hf-only"); L = [j for j in L if j["tag"][:3] in ("vg_", "nx_") and any(k in j["tag"] for k in ("_off_", "_ab1_", "_ab6_"))]
+    print(len(L), "jobs", flush=True)
     rl.save_manifest(L, Path(__file__).resolve().parent.parent / "docs" / "smoke_build1_manifest.json")
     rl.run_jobs(L, sys.argv[1], workers=int(sys.argv[2]) if len(sys.argv) > 2 else 20)
     print("SMOKE ALL DONE", flush=True)
