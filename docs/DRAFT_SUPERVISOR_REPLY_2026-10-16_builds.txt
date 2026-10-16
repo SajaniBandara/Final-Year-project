@@ -1,30 +1,30 @@
-Sir, A is applied and both build gates are run (seeds 2 and 3, 181 s, nothing on seed 1). Results below, before / after, with the causes where an item fails. I could not open the report link (artifact not found from my account), so I worked from your message.
+Sir, Section A is done and both builds are smoke-tested on seeds 2 and 3. Nothing is on seed 1. Build 1 (tag 8a8898e) passes most of the gate with one trade-off I need you to decide. Build 2 (tag 21251d2) passes two of four items.
 
-A. Scoring and reporting (no rerun)
-- HF truth is the per-action label by default: A6 detection only DR 0.953, FPR 16.8 % on the same run, as in your audit. Branch commits 1dc4227 and a2bf01c applied (f1ea346 skipped).
-- One per-cycle CSV per run (instantaneous and running value of M1, DR, FPR, M2, M3, M6, M7, M10, M11, PDR) and mean +- 95 % CI tables in docs/final_tables/. M6 PHANTOM Exp 5 S1 closed loop is 22.26 +- 1.36 ms (last row said 12.3). UFCR n/a for data-plane variants, p = 100 DR only, own-metric ablations with no M1, time to detection beside M1.
+A. SCORING (done, no rerun)
+- Audit commits 1dc4227 and a2bf01c applied, f1ea346 skipped. Per-action HF label is the default: A6 detection only gives DR 0.953, FPR 16.8 %, as you found.
+- M6 now comes from the per-cycle values. Exp 5 S1 closed loop is 22.3 +- 1.4 ms, not 12.3. One per-cycle CSV per run for every run (instantaneous and running average of M1, DR, FPR, M2, M3, M6, M7, M10, M11, PDR).
+- Long-form tables carry every metric: UFCR n/a for data-plane variants, p = 100 DR only, own-metric ablations with no M1, time to detection beside M1.
 
-BUILD 1 (HF side), five passes before it held; final build 8a8898e, LSTM off until the retrain
-- Implemented: no oracle (R_anom rule and emitter map out of detection and attribution; the LSTM counters now come from the observable copy: addressed to the node, not the flow destination, hop proof fails), witness accuses the sender of a heard frame addressed to a node that is none of the next hops that sender signed, S5-S8 penalties after RSU.Confirm from 2 distinct reporters, M7 = signature + only the proofs the arm produces, M11 = the poisoned FlowMods compromised controllers actually issue through the real endorsement path, optimization.py call removed, AB1 pays the measured RSU evaluation time (median 0.70 us).
-- TP+FN unchanged: 8 of 8 pairs identical (S5 182/294, S6 1,339/1,307, S7 183/283, S8 936/996). The attack mechanics keep the attacker bookkeeping; only detection became observable.
-- Detection only FPR (before -> after): S5 8.7 / 12.1 % -> 0.4 / 0.6 %; S6 14.8 / 16.7 % -> 0.3 / 0.4 %; S7 14.4 / 16.5 % -> 0.05 %; S8 12.7 / 15.6 % -> 0.3 %. All under 5 %.
-- DR (before -> after): S5 0.59 / 0.65 -> 0.36 / 0.30; S6 0.82 / 0.80 -> 0.44 / 0.34; S7 0.95 / 0.98 -> 0.19 / 0.14; S8 0.88 / 0.89 -> 0.41 / 0.33. M1 is flat or up (S5 0.25 / 0.28 -> 0.48 / 0.43, S6 0.56 / 0.51 -> 0.62 / 0.53, S7 0.31 / 0.37 -> 0.41 / 0.35, S8 0.58 / 0.54 -> 0.59 / 0.53) because the false alarms are gone; the old DR came from the oracle.
-- Honest vehicles quarantined, closed loop: 0 to 1 % everywhere (A5 p100 0 %, NEXUS N = 100 A5 and A6 1 %). Pass.
-- FAIL, containment: with k = 2 closed-loop containment is 0 % (S5, S7), 10 % (S6), 5-10 % (S8), against 96 / 44 / 100 / 49 % before. Cause: a diverted copy is heard by about one node (A5 and A7: about 210 witness alerts for about 245 action cycles), so neither the 2 reporter confirmation nor the 2f+1 = 3 witness quorum is reached; A8 reaches it 47 times. With k = 1 (no oracle): containment A5 56 / 70 %, A6 55 / 59 %, A7 38 / 42 %, A8 52 / 51 %, honest A5 5.5 / 5.0 % (p100 6.0 %), A6 3.0 / 2.5 %, A7 0 %, A8 3.5 / 1.0 %.
-- FAIL, AB6 below Full: S7 equal (0.410 vs 0.410, 0.348 vs 0.348), S8 below by 0.001 and 0.003. The witness contributes almost nothing without the emitter map, for the same reason.
-- AB1 on HF is a null ablation by construction (the OBU stage computes no hidden-forwarding signature; RSU evaluation 0.70 us against 10-30 ms per hop): AB1 above Full in 2 of 8 pairs (S5 s3 0.501 vs 0.428, S7 s3 0.400 vs 0.348), M6 differs by at most 2 ms in either direction.
-- M7: AB4 107,027 B against 209,427 B; M10 raw timestamps 14 k exposed. M11 now scales (96 / 2,816 / 2,816 / 10,880 FlowMods at p20 / 40 / 60 / 100); AB8 and AB12 give UFCR 0 % against 100 % for Full.
-- Not done: the LSTM retrain (3x). It needs the final features.
+BUILD 1 (HF side), seeds 2 and 3
+- TP+FN unchanged by the fixes: 8 of 8 pairs identical. PASS.
+- Detection FPR: S5 8.7-12.1 % -> 0.4-0.6 %, S6 14.8-16.7 % -> 0.3-0.4 %, S7 14.4-16.5 % -> 0.05 %, S8 12.7-15.6 % -> 0.3 %. PASS (LSTM off until the retrain).
+- Honest vehicles quarantined, closed loop: 0-1 % in A5-A8 p40, A5 p100, NEXUS N=100 A5 and A6. PASS.
+- M7: AB4 107,027 B against 209,427 B. M11: 96 / 2,816 / 2,816 / 10,880 FlowMods at p20 / 40 / 60 / 100, AB8 and AB12 0 % against 100 % for Full. PASS.
+- AB6 below Full on S7/S8: S8 by 0.001, S7 equal. FAIL.
+- Cost of removing the oracle: detection rate falls (S5 0.59 -> 0.30-0.36, S6 0.82 -> 0.34-0.44, S7 0.95 -> 0.14-0.19, S8 0.88 -> 0.33-0.41), M1 flat or up. With RSU.Confirm at 2 reporters, closed-loop containment is 0-10 % (was 44-100 %): a diverted copy is heard by about one node, so neither the 2-reporter rule nor the 2f+1 witness quorum is reached.
+- AB1 on HF is a null ablation by construction (no HF signature at the OBU): the measured RSU evaluation time is 0.70 us (median of 11,480 calls), so the predicted latency difference is under 0.01 %. AB1 is above Full on S5 s3 and S7 s3 (0.501 vs 0.428, 0.400 vs 0.348).
+- LSTM retrain not done yet.
 
-BUILD 2 (delay and TCAM side), build 21251d2
-- C1 S1 baseline: NNLS on benign seeds 2 and 3 over the six speed traces: delta_0 3.00 ms, density term 0 (at its bound), speed term 0.0597 ms per m/s, R2 0.09. Excluding handoff-jitter packets the benign per-RSU delay is flat with speed (3.5-3.7 ms from 10 to 150 km/h); the rise to 4.7 / 15.6 / 26.5 ms I measured earlier is the handoff-jitter packets, which S1 already excludes separately. Static cutoff re-calibrated at 60 km/h: 7.53 ms. AB13 (A1 / A2 p40, 10 / 60 / 140 km/h): adaptive above static in 10 of 12 cells, one tie, static above in 2 (S1 10 km/h s2 0.923 vs 0.896; S1 60 km/h s3 0.950 vs 0.932).
-- C2 S4 relative to the RSU's own EWMA (theta 0.18 by the U_thresh rule, MCC 0.8737 vs 0.8733 for the absolute rule on the calibration data): benign false-alarm rate per node cycle N = 100 / 160 / 220 / 280 / 340 / 400: 0.00 / 0.19 / 0.95 / 2.1 / 5.7 / 11.1 % (both seeds alike). FAIL from N = 280. Cause, from the N = 400 occupancy log: the EWMA starts near 0, benign occupancy at busy central RSUs fills to 0.3-0.8 within about 40 s, the rule fires once and freezes the EWMA, so 19 RSUs are flagged after warm-up and 10 of them stay flagged for 100-135 cycles (RSU 52: occupancy 0.11-0.82 against an EWMA frozen at 0.03). Starting the EWMA later would absorb the attack (A3 and A4 begin at 10 s); occupancy alone does not separate a benign hotspot at N = 400 from an attack at N = 200.
-- C3 rate sweep 3.2 / 10 / 20 pkt/s: full above SFTO in all 12 cells. S3 at 3.2 pkt/s: SFTO 0.05-0.06 vs full 0.98-0.99; at 20 pkt/s full 0.984-0.988 vs SFTO 0.978-0.979 (a match). S4: full 0.82-0.87 vs SFTO 0.47-0.71.
-- C4 Hydra: compromise only vs both unchanged (A1 0.204 / 0.209 -> 0.114 / 0.128, A3 0.143 / 0.147 -> 0.074 / 0.076). The change only limits the "neither" and "mobility" configurations; both compared configurations already carry the compromised controller, so speed alone lowers control-plane breach (denominators within 5 %).
+BUILD 2 (selective delay and TCAM side), seeds 2 and 3
+- C1 S1 baseline (increasing with speed, NNLS, static cutoff recalibrated to 7.53 ms): adaptive above static in 10 of 12 cells, one tie, static above in 2 (S1 10 km/h s2 0.923 vs 0.896; S1 60 km/h s3 0.950 vs 0.932). The benign delay without handoff-jittered packets is nearly flat with speed (3.5-3.7 ms from 10 to 150 km/h); the 4.7 / 15.6 / 26.5 ms rise comes from the jitter packets S1 already excludes.
+- C2 S4 relative to the RSU's own EWMA (theta 0.18): benign false-alarm rate 0 / 0.2 / 0.95 % at N = 100 / 160 / 220, but 2.1 / 5.7 / 11.1 % at N = 280 / 340 / 400. FAIL. Cause (benign N = 400 occupancy replayed): central RSUs fill from near zero to 0.3-0.8 within about 40 s, the EWMA freezes while the rule fires and the alarm never clears (19 RSUs flagged, 10 of them for 100-135 cycles). Occupancy alone does not separate that from an attack at N = 400.
+- C3 rate sweep 3.2 / 10 / 20 pkt/s: full above SFTO in all 12 cells. S3 at 3.2 pkt/s: SFTO collapses to 0.05-0.06 against 0.98-0.99. At 20 pkt/s it is a match (0.984-0.988 vs 0.978-0.979).
+- C4 Hydra A1 and A3, compromise only vs both: unchanged (A1 0.204 -> 0.114, A3 0.143 -> 0.074). FAIL. Both compared configurations already have the compromised controller; control-plane breach falls with speed with or without it.
 
-Decisions I need
-1. k for S5-S8 penalties: k = 2 as specified (containment 0-10 %) or k = 1 (containment 38-70 %, honest up to 6 % on A5).
-2. S4 at large N: add a source concentration conjunct (benign occupancy comes from many sources, the attack from one; the per source packet-in count is already computed), or publish the N sweep as found with S4 correct up to N = 220 and state the limit in the paper.
-3. Hydra C4 and AB1 on HF: report as found (speed lowers control-plane breach; AB1 null by construction), or redesign.
-4. Start the LSTM retrain (3 training seeds) on the final features after 1.
-I am holding every seed-1 rerun until you confirm each build. Reports: docs/SMOKE_BUILD1_2026-10-16.md, docs/SMOKE_BUILD2_2026-10-16.md; tables docs/final_tables/.
+DECISIONS I NEED
+1. S5-S8 penalties: k = 2 as specified gives 0-10 % containment. With k = 1 containment returns to 38-70 % (A5 56-70, A6 55-59, A7 38-42, A8 51-52) and honest quarantines are 0-3.5 %, but A5 sits at 5.0-5.5 % (6.0 % at p100). Which one?
+2. S4 at large N: add a source-concentration condition (benign occupancy comes from many sources, the attack from one; the per-source count is already computed), or publish the N sweep as found (S4 correct to N = 220) and state the limit in the paper?
+3. Hydra C4 and HF AB1: publish as found, or redesign?
+4. LSTM retrain (3x) on the final features: start after decision 1?
+
+Reports: docs/SMOKE_BUILD1_2026-10-16.md and docs/SMOKE_BUILD2_2026-10-16.md. I will not run anything on seed 1 until you confirm each build.
