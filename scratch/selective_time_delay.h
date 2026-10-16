@@ -182,6 +182,7 @@ inline double calculate_unified_selective_delay(
         // poisoned FlowMod, so this is the RSU-attacker case A3 already proves
         // the mechanism on.
         if (std_delay_quarantine_blocks(current_hop)) return 0.0;
+        if (!hydra_window_try(current_hop)) return 0.0;   // Hydra (C4): the poisoned rule is not re-installed after the first residence without a compromised controller
 
         cout << attack_tag() << " RSU (node " << current_hop
              << ", UNAWARE it is compromised) obeying poisoned flowMod for packet ID "

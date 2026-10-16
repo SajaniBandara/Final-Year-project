@@ -129,6 +129,14 @@ double   T_SYNC_INTERVAL    = 1.0;
 uint32_t BATCH_SIZE         = 15;
 double   WITNESS_WINDOW     = 10.0;  // 2026-10-11: paper value (both papers: W = 10 s); the 2026-09-14 sensitivity optimum was 11.0  // sensitivity-optimum 2026-09-14: 60s A7 avg_MCC 0.722->0.765 (was 10.0; 30s gave 9)
 uint32_t WITNESS_F          = 1;    // 2026-10-11: paper value (both papers: f = 1, quorum 3); the 2026-09-14 sensitivity optimum was 2    // sensitivity-optimum 2026-09-14: 60s A7 avg_MCC 0.722->0.773, FPR 2.85%->0.73% (was 1)
+// Build 2 (C2, supervisor 2026-10-16): the absolute occupancy U_thresh makes benign FPR grow with N (0 % at N = 100, 7.1 % at N = 400). S4 now compares occupancy with the RSU's OWN
+// benign EWMA baseline: fire iff util - ewma > theta_rel; the EWMA is updated only while S4 is not firing (a sustained attack cannot absorb itself). theta_rel is calibrated once on
+// the default trace by the same rule as U_thresh (best MCC at FPR <= 1 %, benign + A3 + A4, validation seeds 2 and 3). --s4_relative=0 restores the absolute rule.
+bool     g_s4_relative   = true;
+double   g_s4_rel_theta  = 0.20;    // placeholder until the calibration (docs/calibration/s4_relative.json) sets it
+double   g_s4_rel_beta   = 0.95;    // same analytic N_eff = 20 as S1
+double   g_s4_ewma[total_size]   = {};
+bool     g_s4_ewma_init[total_size] = {};
 double   g_tcam_util_thresh = 0.37;   // FROZEN 2026-10-09: paper rule (best MCC at FPR <= 1 %) on validation seeds 2,3, benign + A3 + A4: 0.37 (MCC 0.873, FPR 0.85 %); the old 0.20 gave FPR 3.3 %
 // (previous value 0.20:  // sensitivity-optimum 2026-09-14 (was 0.216667; A4 30s avg_MCC best at 0.20) // S4 TCAM occupancy gate U_thresh; CLI --tcam_util_thresh (sensitivity-swept 2026-09-14)
 double   VOL_RATE_THRESH    = 5.0;
@@ -684,9 +692,15 @@ static uint64_t g_hydra_window_denied = 0, g_hydra_window_used = 0;
 inline bool hydra_window_try(uint32_t node)
 {
     if (!g_hydra_dwell || g_hydra_compromise) return true;
-    if (!(active_attack_variant == 1 || active_attack_variant == 3 || active_attack_variant == 5 || active_attack_variant == 7)) return true;
     if (node >= (uint32_t)total_size) return true;
     const double now = ns3::Simulator::Now().GetSeconds();
+    if (!(active_attack_variant == 1 || active_attack_variant == 3 || active_attack_variant == 5 || active_attack_variant == 7))
+    {   // Build 2 (C4): control-plane variants. A compromised controller re-poisons the victim's new RSU after every handoff; without compromise the poisoned rule dies with the first
+        // zone residence, L/s after the attack starts, and is not re-installed. So the compromise axis acts on all eight variants.
+        const double s_cp = g_hydra_speed_kmh / 3.6;
+        if (now < attack_start_time + g_hydra_zone_len_m / (s_cp > 0.1 ? s_cp : 0.1)) return true;
+        ++g_hydra_window_denied; return false;
+    }
     if (now < g_hydra_next_ok[node]) { ++g_hydra_window_denied; return false; }
     const double s_ms = g_hydra_speed_kmh / 3.6;
     g_hydra_next_ok[node] = now + g_hydra_zone_len_m / (s_ms > 0.1 ? s_ms : 0.1);

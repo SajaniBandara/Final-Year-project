@@ -1020,6 +1020,7 @@ inline void cp_attack_tick()
         if (!controller_compromised[owning_controller]) continue;
 
         uint32_t rsu_idx  = N_Vehicles + r;        // sim node index of RSU r
+        if (!hydra_window_try(rsu_idx)) continue;  // Hydra (C4): no re-poisoning without a compromised controller
         // Keep prior malicious rules on this RSU alive, then add one new rule ->
         // persistent accumulation toward capacity (slow exhaustion).
         tcam_refresh_malicious_on_node(rsu_idx);

@@ -143018,6 +143018,13 @@ int main(int argc, char *argv[])
 	cmd.AddValue("fade_actual_path", "1 = eFADE judges the nodes that actually received/forwarded each flow in the epoch (default); 0 = the configured path snapshot", g_fade_actual_path);
 	cmd.AddValue("audit_no_oracle", "audit: remove R_anom and the copy-emitter map (attacker bookkeeping) from detection and attribution", g_audit_no_oracle);
 	cmd.AddValue("ufcr_per_rsu", "M11: count the poisoned FlowMods compromised controllers actually issue (one per RSU of a compromised controller per second); 0 = one synthetic FlowMod per second", g_ufcr_per_rsu);
+	cmd.AddValue("s1_baseline_inverse", "1 = legacy S1 baseline with the inverse-speed term; 0 (default) = the re-specified baseline increasing with speed", s1_baseline_inverse);
+	cmd.AddValue("s1_alpha_vlin", "S1 baseline speed coefficient (s per m/s) of the re-specified equation", s1_alpha_vlin);
+	cmd.AddValue("s1_delta0", "S1 baseline intercept (s)", s1_delta0);
+	cmd.AddValue("s1_alpha_rho", "S1 baseline density coefficient (s per vehicle)", s1_alpha_rho);
+	cmd.AddValue("s4_relative", "1 (default) = S4 compares occupancy with the RSU's own benign EWMA baseline; 0 = the absolute U_thresh", g_s4_relative);
+	cmd.AddValue("s4_rel_theta", "S4 relative rule: occupancy minus the RSU's own EWMA above this value fires", g_s4_rel_theta);
+	cmd.AddValue("s4_rel_beta", "S4 relative rule: EWMA factor (updated only while S4 is not firing)", g_s4_rel_beta);
 	cmd.AddValue("hf_confirm_k", "S5-S8 penalties are charged after this many distinct reporters in one cycle (1 = legacy)", g_hf_confirm_k);
 	cmd.AddValue("skip_optimization_py", "1 = do not call optimization.py (its output is read by nothing)", g_skip_optimization_py);
 	cmd.AddValue("rsu_eval_us", "measured per-packet RSU evaluation time (microseconds) charged as forwarding delay on every packet the RSU evaluates (all packets without the OBU stage, escalated ones with it); 0 = off", g_rsu_eval_us);

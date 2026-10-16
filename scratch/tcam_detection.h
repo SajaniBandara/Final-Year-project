@@ -326,7 +326,14 @@ inline TcamCycleMetrics ComputeTcamDetection(
         const double _s4_thr = (g_tcam_util_thresh_rsu_loaded && node_id < (uint32_t)total_size
                                 && g_tcam_util_thresh_rsu[node_id] >= 0.0)
                                ? g_tcam_util_thresh_rsu[node_id] : tcam_util_thresh;
-        const bool flag_s4 = (tcam_util > _s4_thr);
+        bool flag_s4;
+        if (g_s4_relative && node_id < (uint32_t)total_size) {
+            if (!g_s4_ewma_init[node_id]) { g_s4_ewma[node_id] = tcam_util; g_s4_ewma_init[node_id] = true; flag_s4 = false; }
+            else {
+                flag_s4 = ((tcam_util - g_s4_ewma[node_id]) > g_s4_rel_theta);
+                if (!flag_s4) g_s4_ewma[node_id] = g_s4_rel_beta * g_s4_ewma[node_id] + (1.0 - g_s4_rel_beta) * tcam_util;
+            }
+        } else flag_s4 = (tcam_util > _s4_thr);
 
         // 8. Advance per-RSU baseline counters for the next cycle
         g_prev_rule_count[node_id]    = g_tcam_rule_count[node_id];
