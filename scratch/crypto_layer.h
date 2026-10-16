@@ -658,7 +658,7 @@ static uint32_t g_hf_confirm_k = 2;
 static bool g_skip_optimization_py = true;
 // Build 1 (B3): measured per-packet RSU evaluation time in microseconds, charged as forwarding delay on every packet the RSU evaluates (all packets without the OBU stage,
 // escalated packets with it). 0 = off. Value and measurement: docs/RSU_EVAL_TIME_2026-10-16.md.
-static double g_rsu_eval_us = 0.0;
+static double g_rsu_eval_us = 0.70;   // median wall time of one lrad_rsu call, 11,480 calls (docs/RSU_EVAL_TIME_2026-10-16.md)
 // AB4 (VANGUARD-HF) substitute, supervisor spec: "replace b_hop with a direct routing policy table lookup at the RSU ... the same binary signal is
 // produced and fed into flag_S5-S8 and the LSTM feature; no privacy preservation (the RSU learns the next-hop identity directly)". The legacy
 // --enable_stark_hop=0 removed the signal (vacuous pass), which measures a different thing. This switch keeps the signal and drops proof cost.
