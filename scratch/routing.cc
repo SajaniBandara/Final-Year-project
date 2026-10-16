@@ -122585,8 +122585,21 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                 std::ostringstream _o; _o << prev_sender_check << ":" << current_hop << ":" << ((is_eavesdropper_node && from_malicious_rsu) ? 1 : 0) << ":" << packet_ID << ":" << fid;
                 ev_misc(current_hop, "OBSCOPY", _o.str());
             }
-            if (g_audit_no_oracle ? (present_passive_hf_attack && _obs_copy_p)
-                                  : (present_passive_hf_attack && is_eavesdropper_node && current_hop != destination && from_malicious_rsu))
+            // Build 1 (B1), second revision: the attack MECHANICS below (the eavesdropper consuming the copy, the UCR numerator) keep the attacker-side bookkeeping, as they are the attack model
+            // and not detection. DETECTION (the LSTM counters and the lrad_rsu call) runs here, on the observable copy only, for every reception.
+            bool _obs_lrad_ran = false;
+            if (g_audit_no_oracle && (present_passive_hf_attack || present_active_hf_attack) && _obs_copy_p)
+            {
+                const uint32_t _node = hf_gt_attribution_node(prev_sender_check);
+                if (_node != UINT32_MAX) {
+                    g_lstm_stark_counts[_node].second++; g_lstm_pkt_counts[_node]++; g_lstm_ranom_count[_node]++;
+                    if (fid == 0) { g_lstm_flow0_dest_set.insert(current_hop); g_lstm_flow0_total_delivery_count++; lstm_flow0_record_delivery(_node, current_hop, false); }
+                }
+                if (present_passive_hf_attack) volume_record_delivery(current_hop);
+                lrad_rsu(current_hop, prev_sender_check, packet_ID, fid, LRADOBUFlags{}, Now().GetSeconds());
+                _obs_lrad_ran = true;
+            }
+            if (present_passive_hf_attack && is_eavesdropper_node && current_hop != destination && from_malicious_rsu)
             {
                 cout << attack_tag() << " ⑥ Vehicle B (node " << current_hop
                      << ") RECEIVED hidden duplicate of packet ID " << packet_ID
@@ -122636,13 +122649,13 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                     uint32_t _lstm_gt_node = hf_gt_attribution_node(prev_sender);
                     if (_lstm_gt_node != UINT32_MAX)
                     {
-                        g_lstm_stark_counts[_lstm_gt_node].second++;
-                        g_lstm_pkt_counts[_lstm_gt_node]++;
+                        if (!g_audit_no_oracle) g_lstm_stark_counts[_lstm_gt_node].second++;
+                        if (!g_audit_no_oracle) g_lstm_pkt_counts[_lstm_gt_node]++;
                         // R_anom (eq:feat_ranom): this unauthorized reception is
                         // exactly the "H(p) received at unauthorized destination"
                         // event the equation counts -- attribute it to the
                         // malicious forwarder's covering RSU, same as above.
-                        g_lstm_ranom_count[_lstm_gt_node]++;
+                        if (!g_audit_no_oracle) g_lstm_ranom_count[_lstm_gt_node]++;
                     }
                     }
                     // D_div/A_tp (eq:feat_ddiv, eq:feat_atp): this is an
@@ -122651,7 +122664,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                     // g_lstm_flow0_legit_count's fid==0 gate below. Was never
                     // wired up despite the counters existing (2026-07-28), so
                     // D_div/A_tp silently defaulted to 1.0 every cycle.
-                    if (fid == 0) {
+                    if (fid == 0 && !g_audit_no_oracle) {
                         g_lstm_flow0_dest_set.insert(current_hop);
                         g_lstm_flow0_total_delivery_count++;
                         // Item 3 (2026-09-05): the spec-conformant per-RSU form of
@@ -122674,9 +122687,9 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                 // live data when lrad_rsu() → s7_detect() evaluates Vol(d',t).
                 {
                     uint32_t _s78_prev = tagmodified_routing.Getprevious_senderId();
-                    volume_record_delivery(current_hop);
+                    if (!g_audit_no_oracle) { volume_record_delivery(current_hop);
                     lrad_rsu(current_hop, _s78_prev, packet_ID, fid,
-                             LRADOBUFlags{}, Now().GetSeconds());
+                             LRADOBUFlags{}, Now().GetSeconds()); }
                 }
                 // === END LRAD at eavesdropper (Passive HF) ===
                 // Drop it here — Vehicle B is not a legitimate hop,
@@ -122704,7 +122717,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                 }
                 const bool _obs_copy_a = hf_obs_copy_reception(tagmodified_routing.Getprevious_senderId(), current_hop, tagmodified_routing.Getintended_recipient(),
                                                                 (delta_at_nodes_inst+fid)->destination_f, packet_ID, fid);
-                if (g_audit_no_oracle ? _obs_copy_a : is_active_eavesdropper)
+                if (is_active_eavesdropper)
                 {
                     cout << attack_tag() << " ⑥ Node " << current_hop
                          << " RECEIVED content-modified duplicate of packet ID " << packet_ID
@@ -122737,14 +122750,14 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                         uint32_t _lstm_gt_node = hf_gt_attribution_node(prev_sender);
                         if (_lstm_gt_node != UINT32_MAX)
                         {
-                            g_lstm_stark_counts[_lstm_gt_node].second++;
-                            g_lstm_pkt_counts[_lstm_gt_node]++;
+                            if (!g_audit_no_oracle) g_lstm_stark_counts[_lstm_gt_node].second++;
+                            if (!g_audit_no_oracle) g_lstm_pkt_counts[_lstm_gt_node]++;
                             // R_anom (eq:feat_ranom) -- see passive-HF block above.
-                            g_lstm_ranom_count[_lstm_gt_node]++;
+                            if (!g_audit_no_oracle) g_lstm_ranom_count[_lstm_gt_node]++;
                         }
                         }
                         // D_div/A_tp -- see passive-HF block above.
-                        if (fid == 0) {
+                        if (fid == 0 && !g_audit_no_oracle) {
                             g_lstm_flow0_dest_set.insert(current_hop);
                             g_lstm_flow0_total_delivery_count++;
                             // Item 3 (2026-09-05) -- see passive-HF block above.
@@ -122761,7 +122774,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                     {
                         uint32_t _s56_prev = tagmodified_routing.Getprevious_senderId();
                         s6_log_recv(fid, packet_ID, current_hop); // logging helper — kept
-                        lrad_rsu(current_hop, _s56_prev, packet_ID, fid,
+                        if (!g_audit_no_oracle) lrad_rsu(current_hop, _s56_prev, packet_ID, fid,
                                  LRADOBUFlags{}, Now().GetSeconds());
                         _active_hf_lrad_already_ran = true;
                         // §7.4 — Controller trust penalty for unauthorized FlowMod (eq:ctrl_trust)
@@ -122934,16 +122947,17 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 					uint32_t _dup_prev_dst = UINT32_MAX;
 					double   _dup_age      = -1.0;
 					uint32_t _dup_prev_snd = UINT32_MAX; bool _dup_prev_fail = false;
+					const uint32_t _w_intended = tagmodified_routing.Getintended_recipient();
+					// Build 1, second revision: a witness (any node that hears the frame, addressed to it or overheard) accuses the sender of a frame addressed to a node that is none of the next
+					// hops that sender signed for this packet: the first node on the path whose hop proof fails. Alerts from distinct witnesses for the same packet reach the 2f+1 quorum.
+					const bool _w_diverted = (_w_intended != UINT32_MAX) && (_w_intended < (uint32_t)total_size) && hop_proof_fails_peek(_w_intended, _w_prev, packet_ID, fid & 0xFFFFu);
 					if ((present_active_hf_attack || present_passive_hf_attack) &&
-					    witness_check_duplication(current_hop, pkt_hash, destination,
-					                              &_dup_prev_dst, &_dup_age, &_dup_prev_snd, &_dup_prev_fail)) {
+					    (g_audit_no_oracle ? (_dup_prev_dst = destination, _dup_age = 0.0, _w_diverted)
+					                       : witness_check_duplication(current_hop, pkt_hash, destination,
+					                              &_dup_prev_dst, &_dup_age, &_dup_prev_snd, &_dup_prev_fail))) {
 						// Build 1 (B2): without the emitter map the witness accuses the first node on the path whose hop proof fails: of the two receptions of this packet at this
 						// witness, the one whose hop proof fails is the diverted copy and its sender is the accused. If neither (or both) fails there is nothing to accuse.
-						if (g_audit_no_oracle) {
-							if (_w_cur_hopfail && !_dup_prev_fail) { /* accuse this reception's sender: _w_prev */ }
-							else if (_dup_prev_fail && !_w_cur_hopfail) _w_prev = _dup_prev_snd;
-							else _w_prev = UINT32_MAX;
-						}
+						// no_oracle: the accused is the sender of the diverted frame (_w_prev); nothing to select
 						// Fix 1 (supervisor-approved 2026-08-25): attribute the DA
 						// alert to the true attacker's COVERING RSU via
 						// hf_gt_attribution_node(), the same function already
@@ -123035,7 +123049,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 						         _hi_pri, Now().GetSeconds(), _delta_p, _assoc_rsu);
 					}
 
-					if (_is_rsu && !_active_hf_lrad_already_ran) {
+					if (_is_rsu && !_active_hf_lrad_already_ran && !_obs_lrad_ran) {
 						// RSU path (normal delivery): evaluate S2-full, S5–S8.
 						// S5–S8 return false for non-eavesdropped packets — no false positives.
 						// Skipped when the active-HF eavesdropper block above already
