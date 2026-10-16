@@ -1,16 +1,16 @@
-## Build 1 smoke (seeds 2 and 3, 181 s, build 63951a0, LSTM off until the retrain)
+## Build 1 smoke (seeds 2 and 3, 181 s, build 8a8898e after five passes, LSTM off until the retrain)
 
 ### B1 / B2 detection only, A5-A8 p40: before (legacy inputs) -> after (no oracle, witness first failing hop, k = 2)
-| variant | seed | M1 before | M1 after | DR before | DR after | FPR before | FPR after | TP+FN before | TP+FN after | FPR <= 5 % | FP sources after |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| S5 | 2 | 0.245 | 0.484 | 0.593 | 0.363 | 0.0865 | 0.0039 | 0 | | PASS | {'S5': 33, 'FADE': 1} |
-| S5 | 3 | 0.275 | 0.428 | 0.646 | 0.303 | 0.1206 | 0.0059 | 0 | | PASS | {'S5': 50, 'FADE': 2} |
-| S6 | 2 | 0.557 | 0.618 | 0.819 | 0.439 | 0.1484 | 0.0027 | 0 | | PASS | {'S6': 20, 'WIT_DA': 2, 'FADE': 4} |
-| S6 | 3 | 0.512 | 0.526 | 0.796 | 0.337 | 0.1666 | 0.0041 | 0 | | PASS | {'S6': 30, 'WIT_DA': 2, 'FADE': 4} |
-| S7 | 2 | 0.313 | 0.410 | 0.945 | 0.191 | 0.1441 | 0.0005 | 0 | | PASS | {'S7': 4} |
-| S7 | 3 | 0.367 | 0.348 | 0.979 | 0.141 | 0.1651 | 0.0006 | 0 | | PASS | {'S7': 5} |
-| S8 | 2 | 0.575 | 0.593 | 0.880 | 0.408 | 0.1268 | 0.0033 | 0 | | PASS | {'S8': 26, 'WIT_DA': 2} |
-| S8 | 3 | 0.544 | 0.532 | 0.885 | 0.330 | 0.1558 | 0.0026 | 0 | | PASS | {'S8': 20, 'FADE': 2} |
+| variant | seed | M1 before | M1 after | DR before | DR after | FPR before | FPR after | FPR <= 5 % | FP sources after |
+|---|---|---|---|---|---|---|---|---|---|
+| S5 | 2 | 0.245 | 0.484 | 0.593 | 0.363 | 0.0865 | 0.0039 | PASS | {'S5': 33, 'FADE': 1} |
+| S5 | 3 | 0.275 | 0.428 | 0.646 | 0.303 | 0.1206 | 0.0059 | PASS | {'S5': 50, 'FADE': 2} |
+| S6 | 2 | 0.557 | 0.618 | 0.819 | 0.439 | 0.1484 | 0.0027 | PASS | {'S6': 20, 'WIT_DA': 2, 'FADE': 4} |
+| S6 | 3 | 0.512 | 0.526 | 0.796 | 0.337 | 0.1666 | 0.0041 | PASS | {'S6': 30, 'WIT_DA': 2, 'FADE': 4} |
+| S7 | 2 | 0.313 | 0.410 | 0.945 | 0.191 | 0.1441 | 0.0005 | PASS | {'S7': 4} |
+| S7 | 3 | 0.367 | 0.348 | 0.979 | 0.141 | 0.1651 | 0.0006 | PASS | {'S7': 5} |
+| S8 | 2 | 0.575 | 0.593 | 0.880 | 0.408 | 0.1268 | 0.0033 | PASS | {'S8': 26, 'WIT_DA': 2} |
+| S8 | 3 | 0.544 | 0.532 | 0.885 | 0.330 | 0.1558 | 0.0026 | PASS | {'S8': 20, 'FADE': 2} |
 
 ### TP + FN unchanged by the fixes (same attack, before and after)
 - S5 seed 2: TP+FN before 182, after 182 -> PASS
@@ -49,6 +49,18 @@
 - S8 seed 2: M1 0.650 DR 0.804 FPR 0.0820
 - S8 seed 3: M1 0.557 DR 0.700 FPR 0.0877
 
+### Decision item: penalties on one reporter (k = 1) against two (k = 2, as specified), closed loop
+- S5 seed 2: k=2 honest 0.0 % contained 0 % | k=1 honest 5.5 % contained 56 %
+- S5 seed 3: k=2 honest 0.0 % contained 0 % | k=1 honest 5.0 % contained 70 %
+- S6 seed 2: k=2 honest 0.0 % contained 10 % | k=1 honest 3.0 % contained 55 %
+- S6 seed 3: k=2 honest 0.0 % contained 10 % | k=1 honest 2.5 % contained 59 %
+- S7 seed 2: k=2 honest 0.0 % contained 0 % | k=1 honest 0.0 % contained 38 %
+- S7 seed 3: k=2 honest 0.0 % contained 0 % | k=1 honest 0.0 % contained 42 %
+- S8 seed 2: k=2 honest 0.0 % contained 10 % | k=1 honest 3.5 % contained 52 %
+- S8 seed 3: k=2 honest 0.0 % contained 5 % | k=1 honest 1.0 % contained 51 %
+- S5 p100 seed 2: k=1 honest 6.0 % contained 46 %
+- S5 p100 seed 3: k=1 honest 6.0 % contained 46 %
+
 ### B3 AB1 against Full on HF (latency M6, M1, M3, M4), detection only and closed loop
 - S5 seed 2: M1 full 0.484 vs AB1 0.472 (AB1 not above); M6 DO 21.10 vs 20.19 ms; CL M3 0.716 vs 0.661, M4 0 vs 0
 - S5 seed 3: M1 full 0.428 vs AB1 0.501 (AB1 ABOVE); M6 DO 20.48 vs 20.14 ms; CL M3 0.626 vs 0.608, M4 0 vs 0
@@ -66,11 +78,11 @@
 - S8 seed 3: Full 0.532 vs AB6 0.529 -> PASS (AB6 below)
 
 ### B4 M7 per arm and B5 M11 (closed loop, A1 / A3 p40)
-- A1 seed 2: full: M7 209427 B, M10 ts 0, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab4: M7 107027 B, M10 ts 14383, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab8: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series | ab12: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series
-- A1 seed 3: full: M7 209427 B, M10 ts 0, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab4: M7 107027 B, M10 ts 14049, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab8: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series | ab12: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series
-- A3 seed 2: full: M7 209427 B, M10 ts 0, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab4: M7 107027 B, M10 ts 15332, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab8: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series | ab12: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series
-- A3 seed 3: full: M7 209427 B, M10 ts 0, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab4: M7 107027 B, M10 ts 14314, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab8: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series | ab12: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series
+- A1 seed 2: full: M7 209427 B, M10 ts 0, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab4: M7 107027 B, M10 ts 14383, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab8: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 0 | ab12: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 5440
+- A1 seed 3: full: M7 209427 B, M10 ts 0, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab4: M7 107027 B, M10 ts 14049, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab8: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 0 | ab12: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 5440
+- A3 seed 2: full: M7 209427 B, M10 ts 0, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab4: M7 107027 B, M10 ts 15332, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab8: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 0 | ab12: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 5440
+- A3 seed 3: full: M7 209427 B, M10 ts 0, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab4: M7 107027 B, M10 ts 14314, FlowMods issued 2816 / blocked 2816 / legitimised 0 | ab8: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 0 | ab12: M7 209427 B, M10 ts 0, FlowMods issued 5440 / blocked 0 / legitimised 5440
 
-- M11 scaling A1 p20: UFCR 100 ; poisoned FlowMods issued (ufcr_unauth_total) 
-- M11 scaling A1 p60: UFCR 100 ; poisoned FlowMods issued (ufcr_unauth_total) 
-- M11 scaling A1 p100: UFCR 100 ; poisoned FlowMods issued (ufcr_unauth_total) 
+- M11 scaling A1 p20 seed 2: poisoned FlowMods issued 96, blocked 96, UFCR 100 %
+- M11 scaling A1 p60 seed 2: poisoned FlowMods issued 2816, blocked 2816, UFCR 100 %
+- M11 scaling A1 p100 seed 2: poisoned FlowMods issued 10880, blocked 10880, UFCR 100 %

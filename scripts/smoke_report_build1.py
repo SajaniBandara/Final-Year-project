@@ -19,14 +19,14 @@ def fpsrc(tag, n=200):
     if not f: return {}
     return es.score(es.parse(f[0]), n, 64, 181, es.WARMUP_S, False, None, "per_action")[1]["fp_by_src"]
 out = []; P = out.append
-P("## Build 1 smoke (seeds 2 and 3, 181 s, build 63951a0, LSTM off until the retrain)"); P("")
+P("## Build 1 smoke (seeds 2 and 3, 181 s, build 8a8898e after five passes, LSTM off until the retrain)"); P("")
 P("### B1 / B2 detection only, A5-A8 p40: before (legacy inputs) -> after (no oracle, witness first failing hop, k = 2)")
-P("| variant | seed | M1 before | M1 after | DR before | DR after | FPR before | FPR after | TP+FN before | TP+FN after | FPR <= 5 % | FP sources after |"); P("|---|---|---|---|---|---|---|---|---|---|---|---|")
+P("| variant | seed | M1 before | M1 after | DR before | DR after | FPR before | FPR after | FPR <= 5 % | FP sources after |"); P("|---|---|---|---|---|---|---|---|---|---|")
 for a in (5, 6, 7, 8):
     for s in (2, 3):
         b = m(f"vg_sm1_A{a}_p40_s{s}_before_do"); x = m(f"vg_sm1_A{a}_p40_s{s}_off_do")
         if not (b and x): continue
-        P(f"| S{a} | {s} | {fv(b['M1_pooled'])} | {fv(x['M1_pooled'])} | {fv(b['DR_pooled'])} | {fv(x['DR_pooled'])} | {fv(b['FPR_pooled'],4)} | {fv(x['FPR_pooled'],4)} | {fv(b.get('TTD_median_cycles'),0)} | | {'PASS' if float(x['FPR_pooled']) <= 0.05 else 'FAIL'} | {fpsrc(f'vg_sm1_A{a}_p40_s{s}_off_do')} |")
+        P(f"| S{a} | {s} | {fv(b['M1_pooled'])} | {fv(x['M1_pooled'])} | {fv(b['DR_pooled'])} | {fv(x['DR_pooled'])} | {fv(b['FPR_pooled'],4)} | {fv(x['FPR_pooled'],4)} | {'PASS' if float(x['FPR_pooled']) <= 0.05 else 'FAIL'} | {fpsrc(f'vg_sm1_A{a}_p40_s{s}_off_do')} |")
 P("")
 P("### TP + FN unchanged by the fixes (same attack, before and after)")
 for a in (5, 6, 7, 8):
@@ -53,6 +53,14 @@ for a in (5, 6, 7, 8):
     for s in (2, 3):
         x = m(f"vg_sm1_A{a}_p40_s{s}_lstmold_do")
         if x: P(f"- S{a} seed {s}: M1 {fv(x['M1_pooled'])} DR {fv(x['DR_pooled'])} FPR {fv(x['FPR_pooled'],4)}")
+P(""); P("### Decision item: penalties on one reporter (k = 1) against two (k = 2, as specified), closed loop")
+for a in (5, 6, 7, 8):
+    for s_ in (2, 3):
+        k2 = m(f"vg_sm1_A{a}_p40_s{s_}_off_cl"); k1 = m(f"vg_sm1_A{a}_p40_s{s_}_k1_cl")
+        if k1 and k2: P(f"- S{a} seed {s_}: k=2 honest {k2['honest_pct']:.1f} % contained {k2['contained_pct']:.0f} % | k=1 honest {k1['honest_pct']:.1f} % contained {k1['contained_pct']:.0f} %")
+for s_ in (2, 3):
+    k1 = m(f"vg_sm1_A5_p100_s{s_}_k1_cl")
+    if k1: P(f"- S5 p100 seed {s_}: k=1 honest {k1['honest_pct']:.1f} % contained {k1['contained_pct']:.0f} %")
 P(""); P("### B3 AB1 against Full on HF (latency M6, M1, M3, M4), detection only and closed loop")
 for a in (5, 6, 7, 8):
     for s in (2, 3):
@@ -70,10 +78,13 @@ for a in (1, 3):
         row = []
         for arm in ("full", "ab4", "ab8", "ab12"):
             x = m(f"ph_sm1_A{a}_p40_s{s}_{arm}_cl")
-            if x: row.append(f"{arm}: M7 {fv(x['M7_bytes_per_pkt_mean'],0)} B, M10 ts {x['M10_raw_ts_exposed']}, M11 UFCR {fv(x['M11_UFCR_mean'])}, FlowMods issued/blocked: see series")
+            if x:
+                c = am.last_row(f"ph_sm1_A{a}_p40_s{s}_{arm}_cl")
+                row.append(f"{arm}: M7 {fv(x['M7_bytes_per_pkt_mean'],0)} B, M10 ts {x['M10_raw_ts_exposed']}, FlowMods issued {c.get('ufcr_unauth_total','?')} / blocked {c.get('ufcr_blocked','?')} / legitimised {c.get('ufcr_legitimized','?')}")
         if row: P(f"- A{a} seed {s}: " + " | ".join(row))
 P("")
 for p in (20, 60, 100):
     x = m(f"ph_sm1_A1_p{p}_s2_full_cl")
-    if x: P(f"- M11 scaling A1 p{p}: UFCR {x['UFCR_pct']} ; poisoned FlowMods issued (ufcr_unauth_total) {glob.glob(str(R / f'MOBIGUARD_Attack*_ph_sm1_A1_p{p}_s2_full_cl.csv')) and ''}")
+    if x:
+        c = am.last_row(f"ph_sm1_A1_p{p}_s2_full_cl"); P(f"- M11 scaling A1 p{p} seed 2: poisoned FlowMods issued {c.get('ufcr_unauth_total','?')}, blocked {c.get('ufcr_blocked','?')}, UFCR {x['UFCR_pct']} %")
 txt = "\n".join(out); Path(__file__).resolve().parent.parent.joinpath("docs/SMOKE_BUILD1_2026-10-16.md").write_text(txt + "\n"); print(txt)
