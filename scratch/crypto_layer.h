@@ -133,7 +133,7 @@ uint32_t WITNESS_F          = 1;    // 2026-10-11: paper value (both papers: f =
 // benign EWMA baseline: fire iff util - ewma > theta_rel; the EWMA is updated only while S4 is not firing (a sustained attack cannot absorb itself). theta_rel is calibrated once on
 // the default trace by the same rule as U_thresh (best MCC at FPR <= 1 %, benign + A3 + A4, validation seeds 2 and 3). --s4_relative=0 restores the absolute rule.
 bool     g_s4_relative   = true;
-double   g_s4_rel_theta  = 0.20;    // placeholder until the calibration (docs/calibration/s4_relative.json) sets it
+double   g_s4_rel_theta  = 0.18;    // calibrated: docs/calibration/s4_relative.json (best MCC 0.8737 at FPR 0.86 %, same rule as U_thresh; absolute 0.37 gives 0.8733 on the same data)
 double   g_s4_rel_beta   = 0.95;    // same analytic N_eff = 20 as S1
 double   g_s4_ewma[total_size]   = {};
 bool     g_s4_ewma_init[total_size] = {};
