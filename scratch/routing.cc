@@ -122922,7 +122922,10 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 					uint32_t buf3[3] = {fid, packet_ID, current_hop};
 					sha3_512_hash(reinterpret_cast<const uint8_t*>(buf3), 12, pkt_hash);
 					uint32_t _w_prev = tagmodified_routing.Getprevious_senderId();
-					const bool _w_cur_hopfail = hop_proof_fails_peek(current_hop, _w_prev, packet_ID, fid & 0xFFFFu);
+					// The hop proof is evaluated only on a frame ADDRESSED to this node: on an overheard broadcast the receiver is trivially not the signed next hop, so every overheard frame
+					// would "fail" (smoke 2026-10-16: 76 % of A7 witness accusations named an honest node).
+					const bool _w_addr = (tagmodified_routing.Getintended_recipient() == current_hop);
+					const bool _w_cur_hopfail = _w_addr && hop_proof_fails_peek(current_hop, _w_prev, packet_ID, fid & 0xFFFFu);
 					witness_log_packet(current_hop, pkt_hash, destination,
 					                   ns3::Simulator::Now().GetSeconds(), _w_prev, _w_cur_hopfail);
 					// Only fire duplication alert during HF attack variants (S5-S8).
