@@ -122581,6 +122581,10 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
             bool from_malicious_rsu = (prev_sender_check < (uint32_t)total_size &&
                                        passive_hf_malicious_nodes[prev_sender_check]);
             const bool _obs_copy_p = hf_obs_copy_reception(prev_sender_check, current_hop, tagmodified_routing.Getintended_recipient(), destination, packet_ID, fid);
+            if (g_ev_diag && present_passive_hf_attack && _obs_copy_p) {   // observable-gate audit: does the ground-truth gate also hold (diagnosis only)?
+                std::ostringstream _o; _o << prev_sender_check << ":" << current_hop << ":" << ((is_eavesdropper_node && from_malicious_rsu) ? 1 : 0) << ":" << packet_ID << ":" << fid;
+                ev_misc(current_hop, "OBSCOPY", _o.str());
+            }
             if (g_audit_no_oracle ? (present_passive_hf_attack && _obs_copy_p)
                                   : (present_passive_hf_attack && is_eavesdropper_node && current_hop != destination && from_malicious_rsu))
             {
@@ -122981,6 +122985,11 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 							          << " dst_prev=" << _dup_prev_dst
 							          << " dt=" << _dup_age
 							          << " t=" << Now().GetSeconds() << std::endl;
+						}
+						if (g_ev_diag && _da_target != UINT32_MAX) {   // witness accusation audit: accused, both hop outcomes, age, and (diagnosis only) whether the accused is an attacker
+							std::ostringstream _w; _w << _w_prev << ":" << (_w_cur_hopfail ? 1 : 0) << ":" << (_dup_prev_fail ? 1 : 0) << ":" << std::fixed << std::setprecision(2) << _dup_age << ":"
+							    << (((_w_prev < (uint32_t)total_size) && (passive_hf_malicious_nodes[_w_prev] || active_hf_malicious_nodes[_w_prev])) ? 1 : 0) << ":" << current_hop << ":" << packet_ID << ":" << fid;
+							ev_misc(_da_target, "WITD", _w.str());
 						}
 						if (_da_target != UINT32_MAX) {
 							hf_note_reporter(_da_target, current_hop);      // a witness alert is a distinct reporter for RSU.Confirm
