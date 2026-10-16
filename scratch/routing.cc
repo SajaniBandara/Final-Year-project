@@ -122599,6 +122599,21 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
                 lrad_rsu(current_hop, prev_sender_check, packet_ID, fid, LRADOBUFlags{}, Now().GetSeconds());
                 _obs_lrad_ran = true;
             }
+            // Build 1, second revision: the witness rule runs on EVERY frame this node hears, before the once-per-packet delivery flag below (a node that heard the legitimate frame first would
+            // otherwise never evaluate the diverted copy). A frame from X addressed to a node that is none of the next hops X signed for this packet is evidence against X.
+            if (g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack))
+            {
+                const uint32_t _wi = tagmodified_routing.Getintended_recipient();
+                if (_wi != UINT32_MAX && _wi < (uint32_t)total_size && hop_proof_fails_peek(_wi, prev_sender_check, packet_ID, fid & 0xFFFFu))
+                {
+                    const uint32_t _tgt = hf_gt_attribution_node(prev_sender_check);
+                    if (_tgt != UINT32_MAX) {
+                        if (g_ev_diag) { std::ostringstream _w; _w << prev_sender_check << ":" << _wi << ":" << current_hop << ":" << packet_ID << ":" << fid << ":" << (((prev_sender_check < (uint32_t)total_size) && (passive_hf_malicious_nodes[prev_sender_check] || active_hf_malicious_nodes[prev_sender_check])) ? 1 : 0); ev_misc(_tgt, "WITD2", _w.str()); }
+                        hf_note_reporter(_tgt, current_hop);
+                        witness_submit_duplication_alert(current_hop, _tgt, packet_ID, fid, _wi, current_hop);
+                    }
+                }
+            }
             if (present_passive_hf_attack && is_eavesdropper_node && current_hop != destination && from_malicious_rsu)
             {
                 cout << attack_tag() << " ⑥ Vehicle B (node " << current_hop
@@ -122952,7 +122967,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 					// hops that sender signed for this packet: the first node on the path whose hop proof fails. Alerts from distinct witnesses for the same packet reach the 2f+1 quorum.
 					const bool _w_diverted = (_w_intended != UINT32_MAX) && (_w_intended < (uint32_t)total_size) && hop_proof_fails_peek(_w_intended, _w_prev, packet_ID, fid & 0xFFFFu);
 					if ((present_active_hf_attack || present_passive_hf_attack) &&
-					    (g_audit_no_oracle ? (_dup_prev_dst = destination, _dup_age = 0.0, _w_diverted)
+					    (g_audit_no_oracle ? false
 					                       : witness_check_duplication(current_hop, pkt_hash, destination,
 					                              &_dup_prev_dst, &_dup_age, &_dup_prev_snd, &_dup_prev_fail))) {
 						// Build 1 (B2): without the emitter map the witness accuses the first node on the path whose hop proof fails: of the two receptions of this packet at this
