@@ -6,11 +6,11 @@
 | S5 | 2 | 0.245 | 0.484 | 0.593 | 0.363 | 0.0865 | 0.0039 | 0 | | PASS | {'S5': 33, 'FADE': 1} |
 | S5 | 3 | 0.275 | 0.428 | 0.646 | 0.303 | 0.1206 | 0.0059 | 0 | | PASS | {'S5': 50, 'FADE': 2} |
 | S6 | 2 | 0.557 | 0.618 | 0.819 | 0.439 | 0.1484 | 0.0027 | 0 | | PASS | {'S6': 20, 'WIT_DA': 2, 'FADE': 4} |
-| S6 | 3 | 0.512 | 0.526 | 0.796 | 0.337 | 0.1666 | 0.0041 | 0 | | PASS | {'S6': 30, 'WIT_DA': 1, 'FADE': 4} |
+| S6 | 3 | 0.512 | 0.526 | 0.796 | 0.337 | 0.1666 | 0.0041 | 0 | | PASS | {'S6': 30, 'WIT_DA': 2, 'FADE': 4} |
 | S7 | 2 | 0.313 | 0.410 | 0.945 | 0.191 | 0.1441 | 0.0005 | 0 | | PASS | {'S7': 4} |
 | S7 | 3 | 0.367 | 0.348 | 0.979 | 0.141 | 0.1651 | 0.0006 | 0 | | PASS | {'S7': 5} |
-| S8 | 2 | 0.575 | 0.592 | 0.880 | 0.406 | 0.1268 | 0.0033 | 0 | | PASS | {'S8': 26} |
-| S8 | 3 | 0.544 | 0.529 | 0.885 | 0.330 | 0.1558 | 0.0030 | 0 | | PASS | {'S8': 23, 'FADE': 2} |
+| S8 | 2 | 0.575 | 0.593 | 0.880 | 0.408 | 0.1268 | 0.0033 | 0 | | PASS | {'S8': 26, 'WIT_DA': 2} |
+| S8 | 3 | 0.544 | 0.532 | 0.885 | 0.330 | 0.1558 | 0.0026 | 0 | | PASS | {'S8': 20, 'FADE': 2} |
 
 ### TP + FN unchanged by the fixes (same attack, before and after)
 - S5 seed 2: TP+FN before 182, after 182 -> PASS
@@ -25,12 +25,12 @@
 ### Closed loop A5-A8 p40: honest vehicles quarantined and containment, before -> after
 - S5 seed 2: honest 1.5 % -> 0.0 % (PASS); contained 96 % -> 0 %; M6 20.3 -> 21.1 ms
 - S5 seed 3: honest 4.5 % -> 0.0 % (PASS); contained 96 % -> 0 %; M6 20.6 -> 20.5 ms
-- S6 seed 2: honest 1.5 % -> 0.0 % (PASS); contained 44 % -> 8 %; M6 20.5 -> 20.9 ms
-- S6 seed 3: honest 1.5 % -> 0.0 % (PASS); contained 45 % -> 5 %; M6 21.0 -> 21.2 ms
+- S6 seed 2: honest 1.5 % -> 0.0 % (PASS); contained 44 % -> 10 %; M6 20.5 -> 21.1 ms
+- S6 seed 3: honest 1.5 % -> 0.0 % (PASS); contained 45 % -> 10 %; M6 21.0 -> 21.7 ms
 - S7 seed 2: honest 0.0 % -> 0.0 % (PASS); contained 100 % -> 0 %; M6 20.1 -> 19.7 ms
 - S7 seed 3: honest 0.0 % -> 0.0 % (PASS); contained 100 % -> 0 %; M6 20.8 -> 21.2 ms
-- S8 seed 2: honest 0.5 % -> 0.0 % (PASS); contained 49 % -> 6 %; M6 22.0 -> 23.6 ms
-- S8 seed 3: honest 0.5 % -> 0.0 % (PASS); contained 48 % -> 1 %; M6 22.7 -> 23.3 ms
+- S8 seed 2: honest 0.5 % -> 0.0 % (PASS); contained 49 % -> 10 %; M6 22.0 -> 22.4 ms
+- S8 seed 3: honest 0.5 % -> 0.0 % (PASS); contained 48 % -> 5 %; M6 22.7 -> 21.1 ms
 
 - A5 p100 CL seed 2: honest 0.0 % (PASS), contained 0 %
 - A5 p100 CL seed 3: honest 0.0 % (PASS), contained 0 %
@@ -52,18 +52,18 @@
 ### B3 AB1 against Full on HF (latency M6, M1, M3, M4), detection only and closed loop
 - S5 seed 2: M1 full 0.484 vs AB1 0.472 (AB1 not above); M6 DO 21.10 vs 20.19 ms; CL M3 0.716 vs 0.661, M4 0 vs 0
 - S5 seed 3: M1 full 0.428 vs AB1 0.501 (AB1 ABOVE); M6 DO 20.48 vs 20.14 ms; CL M3 0.626 vs 0.608, M4 0 vs 0
-- S6 seed 2: M1 full 0.618 vs AB1 0.596 (AB1 not above); M6 DO 21.78 vs 22.27 ms; CL M3 0.435 vs 0.422, M4 63037 vs 48869
-- S6 seed 3: M1 full 0.526 vs AB1 0.524 (AB1 not above); M6 DO 22.24 vs 22.49 ms; CL M3 0.563 vs 0.578, M4 63046 vs 42096
+- S6 seed 2: M1 full 0.618 vs AB1 0.596 (AB1 not above); M6 DO 21.78 vs 22.27 ms; CL M3 0.529 vs 0.451, M4 38704 vs 45498
+- S6 seed 3: M1 full 0.526 vs AB1 0.524 (AB1 not above); M6 DO 22.24 vs 22.49 ms; CL M3 0.593 vs 0.577, M4 54482 vs 42988
 - S7 seed 2: M1 full 0.410 vs AB1 0.386 (AB1 not above); M6 DO 19.72 vs 20.73 ms; CL M3 0.242 vs 0.202, M4 0 vs 0
 - S7 seed 3: M1 full 0.348 vs AB1 0.400 (AB1 ABOVE); M6 DO 21.23 vs 19.95 ms; CL M3 0.217 vs 0.217, M4 0 vs 0
-- S8 seed 2: M1 full 0.592 vs AB1 0.569 (AB1 not above); M6 DO 21.68 vs 23.53 ms; CL M3 0.075 vs 0.115, M4 0 vs 104881
-- S8 seed 3: M1 full 0.529 vs AB1 0.516 (AB1 not above); M6 DO 21.96 vs 23.27 ms; CL M3 0.068 vs 0.103, M4 0 vs 149265
+- S8 seed 2: M1 full 0.593 vs AB1 0.569 (AB1 not above); M6 DO 21.68 vs 23.53 ms; CL M3 0.102 vs 0.118, M4 61779 vs 54268
+- S8 seed 3: M1 full 0.532 vs AB1 0.519 (AB1 not above); M6 DO 21.96 vs 23.27 ms; CL M3 0.107 vs 0.107, M4 77140 vs 78267
 
 ### B2 AB6 against Full, A7 and A8 (M1)
 - S7 seed 2: Full 0.410 vs AB6 0.410 -> FAIL (AB6 not below)
 - S7 seed 3: Full 0.348 vs AB6 0.348 -> FAIL (AB6 not below)
-- S8 seed 2: Full 0.592 vs AB6 0.592 -> FAIL (AB6 not below)
-- S8 seed 3: Full 0.529 vs AB6 0.529 -> FAIL (AB6 not below)
+- S8 seed 2: Full 0.593 vs AB6 0.592 -> PASS (AB6 below)
+- S8 seed 3: Full 0.532 vs AB6 0.529 -> PASS (AB6 below)
 
 ### B4 M7 per arm and B5 M11 (closed loop, A1 / A3 p40)
 - A1 seed 2: full: M7 209427 B, M10 ts 0, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab4: M7 107027 B, M10 ts 14383, M11 UFCR 1.000, FlowMods issued/blocked: see series | ab8: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series | ab12: M7 209427 B, M10 ts 0, M11 UFCR 0.000, FlowMods issued/blocked: see series
