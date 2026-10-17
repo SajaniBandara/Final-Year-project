@@ -468,6 +468,9 @@ inline LRADRSUFlags lrad_rsu(
         // (its own detector output only, no variant knowledge). Removes the head's residual-occupancy false alarms at high N (A3 N280: 0.969 -> 0.973 offline).
         if (g_audit_lstm_gate_hold > 0.0 && rsu < (uint32_t)total_size && g_tcam_s34_ever[rsu] && (Simulator::Now().GetSeconds() - g_tcam_s34_last_t[rsu]) <= g_audit_lstm_gate_hold + 1e-6)
             tcam_covers_this_rsu = true;
+        // audit 2026-10-17 (--audit_lstm_gate_off, default 0): the S3/S4 silence was added for the reconstruction-error LSTM, which false-alarmed on
+        // residual table occupancy. The retrained head scores the flooding attacks itself; this switch tests whether the silence still helps.
+        if (g_audit_lstm_gate_off) tcam_covers_this_rsu = false;
         // Decision 2 (2026-08-21): the R_anom zero-tolerance rule covers S7/S8
         // the same way S3/S4 cover the TCAM family, so suppress the LSTM's
         // redundant contribution on those RSUs too. Variable name kept
