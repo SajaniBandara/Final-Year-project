@@ -537,7 +537,7 @@ inline std::string lstm_weights_bin_path()
     std::string dir = "/home/sdvn_hidden_attacks/ns3_g13/g13_project_repo/Final-Year-project/";
     const char* home = std::getenv("HOME");
     if (home)
-        (void)0; // audit: $HOME path disabled (pointed into the student tree): dir = std_string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
+        dir = std::string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
     return dir + "lstm_pipeline/lstm_weights_cpp.bin";
 }
 
@@ -546,7 +546,7 @@ inline std::string lstm_hf_theta_json_path()
     std::string dir = "/home/sdvn_hidden_attacks/ns3_g13/g13_project_repo/Final-Year-project/";
     const char* home = std::getenv("HOME");
     if (home)
-        (void)0; // audit: $HOME path disabled (pointed into the student tree): dir = std_string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
+        dir = std::string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
     return dir + "lstm_pipeline/hf_theta.json";
 }
 
@@ -580,7 +580,7 @@ inline std::string lstm_cls_theta_json_path()
     if (!g_cls_theta_file.empty()) return g_cls_theta_file;
     std::string dir = "/home/sdvn_hidden_attacks/ns3_g13/g13_project_repo/Final-Year-project/";
     const char* home = std::getenv("HOME");
-    if (home) (void)0; // audit: $HOME path disabled (pointed into the student tree): dir = std_string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
+    if (home) dir = std::string(home) + "/ns3_g13/g13_project_repo/Final-Year-project/";
     return dir + "lstm_pipeline/cls_theta.json";
 }
 

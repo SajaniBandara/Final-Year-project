@@ -38,7 +38,7 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 # Must include "ns3_g13": HOME/ns-allinone-3.35 resolves through a
 # symlink into a DIFFERENT group's ns-3 checkout on this shared account
 # (same issue found and fixed in lstm_logger.h's C++ path helpers).
-BASE = Path(os.environ.get("MOBIGUARD_RESULTS", "/home/sdvn_hidden_attacks/audit_mobiguard/ns-3.35/results_routing")) / \
+BASE = Path(os.environ.get("MOBIGUARD_RESULTS", os.path.expanduser("~/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing"))) / \
        ""
 WINDOW = 10
 

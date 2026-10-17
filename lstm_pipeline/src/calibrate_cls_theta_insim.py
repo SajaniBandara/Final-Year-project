@@ -55,7 +55,7 @@ from pathlib import Path
 
 import numpy as np
 
-BASE = Path(os.environ.get("MOBIGUARD_RESULTS", "/home/sdvn_hidden_attacks/audit_mobiguard/ns-3.35/results_routing")) / \
+BASE = Path(os.environ.get("MOBIGUARD_RESULTS", os.path.expanduser("~/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing"))) / \
        "lstm_training"
 
 
