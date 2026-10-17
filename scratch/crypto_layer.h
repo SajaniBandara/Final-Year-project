@@ -676,6 +676,10 @@ static bool g_m4_undefined_when_none = false;
 // Audit prototype (decision 34): --s1_confirm_temporal=1 confirms an S1 accusation once g_s1_confirm_k DISTINCT PACKETS from the same
 // accused sender are reported within --s1_confirm_window cycles, by any vehicle (instead of k distinct reporting vehicles in one cycle).
 static bool g_s1_confirm_temporal = false;
+// Audit (2026-10-17): --audit_all_detectors=1 runs EVERY detector in every run, as a deployment would: S3/S4 for all variants (they ran only for
+// A3/A4/benign), S5-S8 without hf_variant_guard, the witness without the HF-presence gate, and TCAM detection even when TAP rides (it ran
+// inside the CSV writer, after the early return for enable_tap). Default off = unchanged.
+static bool g_audit_all_detectors = false;
 static int  g_s1_confirm_window = 1;   // audit diagnostic: per RSU-cycle S4ENT rows (rule counts by packet count / idle age, split by ground truth for DIAGNOSIS ONLY)
 static uint64_t g_audit_promisc_frames = 0, g_audit_promisc_alerts = 0;
 static bool g_audit_no_oracle = true;    // Build 1 (2026-10-16): no attacker-side bookkeeping in HF detection or attribution; --audit_no_oracle=0 restores the earlier inputs

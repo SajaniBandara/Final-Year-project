@@ -118289,7 +118289,7 @@ void write_security_metrics_csv()
 	// Safe for AB1 (enable_lrad_obu/rsu ablation): AB1-A/B each disable only
 	// one of the two flags, never both, so this never fires during AB1's own
 	// data collection.
-	if (enable_tap || (!enable_lrad_obu && !enable_lrad_rsu)) return;
+	if ((enable_tap && !g_audit_all_detectors) || (!enable_lrad_obu && !enable_lrad_rsu)) return;   // audit: with all detectors on, TCAM detection must run in TAP-riding runs too
 
 	fstream fout;
 	string filename;
@@ -118346,7 +118346,7 @@ void write_security_metrics_csv()
 	}
 
 	TcamCycleMetrics tcam_metrics{};
-	if (active_attack_variant == 2 || active_attack_variant == 3 || active_attack_variant == -1) {
+	if (g_audit_all_detectors || active_attack_variant == 2 || active_attack_variant == 3 || active_attack_variant == -1) {
 		// Fix 2: REAL per-RSU zone density ρ_r(t) — same computation as the density
 		// loop below (linklifetimeMatrix_dsrc[v][rsu_sim_idx] > 0, d_max_dsrc=270 m),
 		// hoisted here because the detector call precedes that loop in this function.
@@ -122602,7 +122602,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
             }
             // Build 1, second revision: the witness rule runs on EVERY frame this node hears, before the once-per-packet delivery flag below (a node that heard the legitimate frame first would
             // otherwise never evaluate the diverted copy). A frame from X addressed to a node that is none of the next hops X signed for this packet is evidence against X.
-            if (g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack))
+            if (g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack || g_audit_all_detectors))
             {
                 const uint32_t _wi = tagmodified_routing.Getintended_recipient();
                 if (_wi != UINT32_MAX && _wi < (uint32_t)total_size && hop_proof_fails_peek(_wi, prev_sender_check, packet_ID, fid & 0xFFFFu))
@@ -142998,7 +142998,7 @@ void AuditPromiscWitness (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t, c
 	static uint64_t _calls[6] = {0,0,0,0,0,0}; if ((int)type < 6) ++_calls[(int)type];
 	static bool _reg = false; if (!_reg) { _reg = true; std::atexit ([] { std::cout << "[AUDIT-PROMISC-TYPES] host=" << _calls[1] << " bcast=" << _calls[2] << " mcast=" << _calls[3] << " otherhost=" << _calls[4] << std::endl; }); }
 	if (!g_audit_promisc_witness || type != NetDevice::PACKET_OTHERHOST) return;
-	if (!(g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack))) return;   // same gate as the MacRx witness block
+	if (!(g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack || g_audit_all_detectors))) return;   // same gate as the MacRx witness block
 	CustomDataUnicastTag_ModifiedRouting tag;
 	if (!pkt->PeekPacketTag (tag)) return;
 	const uint32_t nid = dev->GetNode ()->GetId ();
@@ -143105,6 +143105,7 @@ int main(int argc, char *argv[])
 	cmd.AddValue("m4_undefined_when_none", "audit: write M4 as nan when no attacker was contained by that route (instead of 0)", g_m4_undefined_when_none);
 	cmd.AddValue("s1_confirm_temporal", "audit prototype: confirm S1 after k distinct packets from the accused within the window, any reporter", g_s1_confirm_temporal);
 	cmd.AddValue("s1_confirm_window", "audit prototype: window (cycles) for --s1_confirm_temporal", g_s1_confirm_window);
+	cmd.AddValue("audit_all_detectors", "audit: run every detector in every run (S3/S4 for all variants, S5-S8 without the variant guard, witness without the HF gate, TCAM detection with TAP riding)", g_audit_all_detectors);
 	cmd.AddValue("crn", "common random numbers: flow endpoints and the A2 attacker order come from a hash of (seed, role, local index) so flow and attacker sets are nested across N and p", g_crn);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
@@ -143200,6 +143201,7 @@ int main(int argc, char *argv[])
                  attack_delay_pseudo_random);
 
     cmd.Parse (argc, argv);
+    if (g_audit_all_detectors) hf_variant_guard = false;   // audit: S5-S8 run in every variant's run
     crypto_apply_lightweight();   // --lightweight_mode: switch the heavy layers off before anything reads them
 
     // Per-RSU S4 threshold load (SFTO-style local calibration). CSV "node,thresh".
@@ -145185,7 +145187,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " local_susp=" << (enable_local_quarantine ? 1 : 0) << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
 					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0)
-					     << " s1_confirm_temporal=" << (g_s1_confirm_temporal ? 1 : 0) << ":" << g_s1_confirm_window << " n_comp_override=" << g_n_comp_override << " m4_nan=" << (g_m4_undefined_when_none ? 1 : 0) << " s4_warmup_free=" << (g_s4_warmup_free ? 1 : 0) << " audit_promisc_witness=" << (g_audit_promisc_witness ? 1 : 0) << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
+					     << " all_detectors=" << (g_audit_all_detectors ? 1 : 0) << " s1_confirm_temporal=" << (g_s1_confirm_temporal ? 1 : 0) << ":" << g_s1_confirm_window << " n_comp_override=" << g_n_comp_override << " m4_nan=" << (g_m4_undefined_when_none ? 1 : 0) << " s4_warmup_free=" << (g_s4_warmup_free ? 1 : 0) << " audit_promisc_witness=" << (g_audit_promisc_witness ? 1 : 0) << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
 					     << " hf_confirm_k=" << g_hf_confirm_k << " skip_opt_py=" << (g_skip_optimization_py ? 1 : 0) << " rsu_eval_us=" << g_rsu_eval_us;
 					ev_set_cfg(_cfg.str());
 				}
