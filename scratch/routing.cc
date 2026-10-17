@@ -118071,7 +118071,7 @@ void ufcr_attempt_unauthorized_flowmod()
                     if (g_audit_ctrl_evidence_weighted && c < _blocked_by.size() && _blocked_by[c] > 0) {
                         // Evidence-weighted: each blocked FlowMod signed by c costs TRUST_DELTA_P_CTRL / |R_c| (one push per RSU per cycle = today's
                         // penalty); delay evidence still costs one full step. Capped at one revocation's worth per cycle.
-                        const double w = std::min(5.0, (double)_blocked_by[c] / (double)std::max<uint32_t>(1, rsu_count[c]));
+                        const double _w = (double)_blocked_by[c] / (double)(rsu_count[c] > 0 ? rsu_count[c] : 1u); const double w = (_w < 5.0 ? _w : 5.0);   // no std::min/max: a max macro is live here
                         ctrl_trust_update_negative_scaled(c, w + (delay_evidence ? 1.0 : 0.0));
                     } else
                     if ((c < _blocked_by.size() && _blocked_by[c] > 0) || delay_evidence) ctrl_trust_update_negative(c);
