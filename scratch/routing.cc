@@ -115649,15 +115649,24 @@ inline void ev_alarm_attributed(uint32_t raw_node, uint32_t src_bit, int window_
 	// LSTM corroboration (supervisor 2026-10-12, "the blame lands on the node that saw or sent the packet"): the per-RSU LSTM signal describes an
 	// RSU's window, not a sender, so on its own it accuses whichever node happened to forward through an anomalous RSU. It is credited to a node only
 	// when a rule signature (S1-S8, R_anom, witness quorum) accused that node within the alarm window. --lstm_corroborate=0 restores the old crediting.
-	static std::map<uint32_t, int> s_last_rule_accused;
+	static std::map<uint32_t, int> s_last_rule_accused, s_last_delay_accused, s_last_table_accused;
 	if (sn != UINT32_MAX && src_bit != DSRC_LSTM && src_bit < EV_SRC_TAP) s_last_rule_accused[sn] = (int)ev_cycle();
+	if (sn != UINT32_MAX && (src_bit & (DSRC_RULE_S1 | DSRC_RULE_S2))) s_last_delay_accused[sn] = (int)ev_cycle();
+	if (sn != UINT32_MAX && (src_bit & (DSRC_RULE_S3 | DSRC_RULE_S4))) s_last_table_accused[sn] = (int)ev_cycle();
 	if (src_bit == DSRC_LSTM && g_lstm_corroborate)
 	{
 		auto ia = s_last_rule_accused.find(sn);
 		if (sn == UINT32_MAX || ia == s_last_rule_accused.end() || (int)ev_cycle() - ia->second >= window_cycles) return;
 	}
 	const bool contained = (src_bit < EV_SRC_TAP) && (quarantine_blocks(raw_node) || (sn != UINT32_MAX && quarantine_blocks(sn)));
-	if (!contained && sn != UINT32_MAX && sn >= N_Vehicles && sn < N_Vehicles + N_RSUs) ev_alarm(sn, src_bit, window_cycles);
+	if (!contained && sn != UINT32_MAX && sn >= N_Vehicles && sn < N_Vehicles + N_RSUs) {
+		ev_alarm(sn, src_bit, window_cycles);
+		if (src_bit == DSRC_LSTM) {   // audit 2026-10-18: same-family corroboration sources (see EV_SRC_LSTM_D / _T in event_log.h)
+			auto idl = s_last_delay_accused.find(sn), itb = s_last_table_accused.find(sn);
+			if (idl != s_last_delay_accused.end() && (int)ev_cycle() - idl->second < window_cycles) ev_alarm(sn, EV_SRC_LSTM_D, window_cycles);
+			if (itb != s_last_table_accused.end() && (int)ev_cycle() - itb->second < window_cycles) ev_alarm(sn, EV_SRC_LSTM_T, window_cycles);
+		}
+	}
 }
 
 inline bool node_flagged_any(uint32_t n)

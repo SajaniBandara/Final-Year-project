@@ -73,6 +73,11 @@ static uint32_t g_ev_flushed_upto = 0;     // cycles < this are on disk
 static const uint32_t EV_SRC_TAP  = 1u << 14;
 static const uint32_t EV_SRC_SFTO = 1u << 15;
 static const uint32_t EV_SRC_FADE = 1u << 16;
+// audit 2026-10-18 (supervisor decision: same-family corroboration for the delay and flow-table families): an LSTM alarm that a rule of that family
+// also raised against the same node within the window is logged a second time under these sources. Family scoring counts LSTM_D (delay: S1, S2)
+// and LSTM_T (flow table: S3, S4); hidden forwarding keeps the plain LSTM source (any-rule corroboration). Logging only: no detector reads them.
+static const uint32_t EV_SRC_LSTM_D = 1u << 17;
+static const uint32_t EV_SRC_LSTM_T = 1u << 18;
 // Defined in routing.cc after hf_gt_attribution_node(): maps a vehicle to its covering RSU, then ev_alarm().
 inline void ev_alarm_attributed(uint32_t raw_node, uint32_t src_bit, int window_cycles);
 

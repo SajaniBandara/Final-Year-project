@@ -20,7 +20,7 @@ undefined are skipped and counted).
 import argparse, csv, math, os, sys
 from collections import defaultdict
 
-FLAG_NAMES = ["S1","S2","S3","S4","S5","S6","S7","S8","LSTM","WIT_DA","WIT_NFA","BTMM_PKT","QUAR","R_ANOM","TAP","SFTO","FADE"]
+FLAG_NAMES = ["S1","S2","S3","S4","S5","S6","S7","S8","LSTM","WIT_DA","WIT_NFA","BTMM_PKT","QUAR","R_ANOM","TAP","SFTO","FADE","LSTM_D","LSTM_T"]   # audit 2026-10-18: + same-family corroborated LSTM (delay, flow table)
 WARMUP_S = 45.0   # one warm-up for all runs: after the last vehicle start (44 s in the N=200 trace)
 BASELINE_BITS = (1 << 14) | (1 << 15) | (1 << 16)   # TAP, SFTO, eFADE alarm sources
 WITNESS_BITS = (1 << 9) | (1 << 10)
