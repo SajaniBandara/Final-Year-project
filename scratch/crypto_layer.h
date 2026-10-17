@@ -662,6 +662,11 @@ static bool g_btmm_intended_only = true;
 // attacker's eavesdropper map), including its use in the LSTM redundancy gate; (b) the copy-emitter map g_hf_copy_emitter, written by
 // send_hidden_copy()/send_hidden_duplicate(), as the source of the accused node -- S5-S8 and the witness accuse the observable prev_sender.
 // --audit_metric_fix=1: latency only sums delivered packets; the series file gains true per-cycle latency columns.
+// Audit prototype 2026-10-16 (default off): --audit_promisc_witness=1 lets every node overhear unicast frames addressed to someone else
+// (ns-3 promiscuous receive, as in watchdog schemes) and run the same witness check on them. Hidden copies are MAC-unicast to the
+// accomplice, so without this the only node that ever 'witnesses' a copy is the accomplice itself and the 2f+1 quorum is unreachable.
+static bool g_audit_promisc_witness = false;
+static uint64_t g_audit_promisc_frames = 0, g_audit_promisc_alerts = 0;
 static bool g_audit_no_oracle = true;    // Build 1 (2026-10-16): no attacker-side bookkeeping in HF detection or attribution; --audit_no_oracle=0 restores the earlier inputs
 static bool g_audit_metric_fix = true;    // Build 1: latency sums delivered packets only; the series file writes per-cycle values, not differences
 // Build 1: S5-S8 penalties are charged only after RSU.Confirm from this many DISTINCT reporters in one cycle (S1 already works this way). --hf_confirm_k=1 = legacy.

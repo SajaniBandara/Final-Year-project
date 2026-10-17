@@ -142989,6 +142989,31 @@ void seed_routing_test_tables()
     std::cout << "[FADE SEED] 8->19->9 at t=" << Simulator::Now().GetSeconds() << "s" << std::endl;
 }
 
+// Audit prototype: witness evaluation on OVERHEARD frames only (PACKET_OTHERHOST). Identical check to the witness block in MacRx:
+// a frame from X addressed to a node that is none of the next hops X signed for this packet is evidence against X. The overhearing
+// node does nothing else with the frame (no forwarding, no delivery, no detection pipeline).
+bool AuditPromiscWitness (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t, const Address&, const Address&, NetDevice::PacketType type)
+{
+	if (!g_audit_promisc_witness || type != NetDevice::PACKET_OTHERHOST) return true;
+	if (!(g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack))) return true;   // same gate as the MacRx witness block
+	CustomDataUnicastTag_ModifiedRouting tag;
+	if (!pkt->PeekPacketTag (tag)) return true;
+	const uint32_t nid = dev->GetNode ()->GetId ();
+	if (nid < (uint32_t)N_Controllers) return true;
+	const uint32_t me = nid - N_Controllers;
+	if (me >= (uint32_t)(N_Vehicles + N_RSUs)) return true;
+	++g_audit_promisc_frames;
+	const uint32_t wi = tag.Getintended_recipient (), prev = tag.Getprevious_senderId (), pid = tag.GetpacketId (), fid = tag.GetflowId ();
+	if (wi == me || wi == UINT32_MAX || wi >= (uint32_t)total_size || prev >= (uint32_t)total_size || prev == me) return true;
+	if (!hop_proof_fails_peek (wi, prev, pid, fid & 0xFFFFu)) return true;
+	const uint32_t tgt = hf_gt_attribution_node (prev);
+	if (tgt == UINT32_MAX) return true;
+	++g_audit_promisc_alerts;
+	hf_note_reporter (tgt, me);
+	witness_submit_duplication_alert (me, tgt, pid, fid, wi, me);
+	return true;
+}
+
 int main(int argc, char *argv[])
 {        
     initialize_empty();
@@ -143070,6 +143095,7 @@ int main(int argc, char *argv[])
 	cmd.AddValue("skip_optimization_py", "1 = do not call optimization.py (its output is read by nothing)", g_skip_optimization_py);
 	cmd.AddValue("rsu_eval_us", "measured per-packet RSU evaluation time (microseconds) charged as forwarding delay on every packet the RSU evaluates (all packets without the OBU stage, escalated ones with it); 0 = off", g_rsu_eval_us);
 	cmd.AddValue("audit_metric_fix", "audit: latency sums delivered packets only; series gains per-cycle latency columns", g_audit_metric_fix);
+	cmd.AddValue("audit_promisc_witness", "audit prototype: nodes overhear unicast frames and run the witness check on them (promiscuous receive)", g_audit_promisc_witness);
 	cmd.AddValue("crn", "common random numbers: flow endpoints and the A2 attacker order come from a hash of (seed, role, local index) so flow and attacker sets are nested across N and p", g_crn);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
@@ -145150,7 +145176,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " local_susp=" << (enable_local_quarantine ? 1 : 0) << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
 					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0)
-					     << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
+					     << " audit_promisc_witness=" << (g_audit_promisc_witness ? 1 : 0) << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
 					     << " hf_confirm_k=" << g_hf_confirm_k << " skip_opt_py=" << (g_skip_optimization_py ? 1 : 0) << " rsu_eval_us=" << g_rsu_eval_us;
 					ev_set_cfg(_cfg.str());
 				}
@@ -145520,6 +145546,10 @@ if (architecture == 3 && N_Vehicles > 0)
  
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/MonitorSnifferRx", MakeCallback (&Rx) );
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/MacRx", MakeCallback (&MacRx) );
+  if (g_audit_promisc_witness)   // audit prototype: promiscuous overhearing on the data-channel devices
+      for (uint32_t _i = 0; _i < wifidevices.GetN (); ++_i)
+          if (Ptr<WifiNetDevice> _wd = DynamicCast<WifiNetDevice> (wifidevices.Get (_i))) _wd->SetPromiscReceiveCallback (MakeCallback (&AuditPromiscWitness));
+  if (g_audit_promisc_witness) std::atexit ([] { std::cout << "[AUDIT-PROMISC] overheard_frames=" << g_audit_promisc_frames << " witness_alerts=" << g_audit_promisc_alerts << std::endl; });
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/MacTx", MakeCallback (&MacTx) );
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/ns3::RegularWifiMac/DcaTxop/Queue/Enqueue",MakeCallback (&Enqueue));
   Config::ConnectFailSafe("/NodeList/*/$ns3::Ipv4L3Protocol/Tx", MakeCallback (&Ipv4Tx));
