@@ -43,6 +43,16 @@ for p in model.parameters(): p.requires_grad = False
 for p in model.fc_cls.parameters(): p.requires_grad = True
 opt = torch.optim.Adam(model.fc_cls.parameters(), lr=1e-3); lf = nn.BCELoss(reduction="none")
 w = torch.tensor([(1 - pos) / max(pos, 1e-6)], device=DEV)
+# audit 2026-10-17 (supervisor: fine-tune the head for the variants it under-serves): MOBIGUARD_VARIANT_BALANCE=1 gives every attack variant the
+# same total weight among the positive windows (A3/A4's state label makes them dominate otherwise). Benign/negative windows keep weight 1.
+VB = os.environ.get("MOBIGUARD_VARIANT_BALANCE", "0") == "1"
+if VB:
+    av_tr = tr["m"][:, 1].astype(int); ypos = tr["y"] > 0.5; vw = np.ones(ntr, np.float32)
+    vs = sorted(set(av_tr[ypos].tolist())); tot = float(ypos.sum())
+    for v in vs:
+        mv = ypos & (av_tr == v); vw[mv] = tot / (len(vs) * max(1, mv.sum()))
+    print("variant balance: positive weight per variant", {int(v): round(float(vw[ypos & (av_tr == v)][0]), 3) for v in vs})
+    VW = torch.from_numpy(vw).to(DEV)
 Xtr = torch.from_numpy(tr["X"]).float(); ytr = torch.from_numpy(tr["y"]).float().to(DEV)
 with torch.no_grad():
     Ztr = torch.cat([model.encode(Xtr[i:i + 2048].to(DEV)) for i in range(0, ntr, 2048)])
@@ -52,6 +62,7 @@ for ep in range(1, 41):
         b = perm[i:i + 512]; opt.zero_grad()
         p = model.fc_cls(Ztr[b]).squeeze(-1).clamp(1e-7, 1 - 1e-7)
         wt = torch.where(ytr[b] > 0.5, w, torch.ones_like(w))
+        if VB: wt = wt * VW[b]
         l = (lf(p, ytr[b]) * wt).mean(); l.backward(); opt.step(); tot += l.item() * len(b)
     if ep % 10 == 0: print(f"  epoch {ep}/40 loss {tot / ntr:.5f}")
 model.eval()
