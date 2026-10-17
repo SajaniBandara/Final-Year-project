@@ -2254,6 +2254,15 @@ extern bool active_hf_malicious_nodes[];
 extern bool passive_hf_malicious_nodes[];
 inline void ctrl_complete_rsu_reassign(uint32_t r, uint32_t best,
                                        uint32_t revoked_ctrl, double t_revoke) {
+    // audit 2026-10-17 (with --audit_revoke_flush): the target was chosen at t_revoke; if it has been revoked since (two compromised controllers
+    // revoked in the same cycle), re-attach to the nearest controller that is still trusted. Before, those RSUs ended up on a revoked,
+    // compromised controller that kept re-poisoning them for the rest of the run.
+    if (g_audit_revoke_flush && best < (uint32_t)N_Controllers && g_ctrl_revoked[best]) {
+        uint32_t zone_size = N_RSUs / N_Controllers, rz = r / (zone_size > 0 ? zone_size : 1), alt = UINT32_MAX, md = UINT32_MAX;
+        for (uint32_t c = 0; c < (uint32_t)N_Controllers; ++c)
+            if (!g_ctrl_revoked[c]) { uint32_t d = (rz > c) ? rz - c : c - rz; if (d < md) { md = d; alt = c; } }
+        if (alt != UINT32_MAX) best = alt;
+    }
     rsu_controller_assignment[r] = (int)best;
     // audit 2026-10-17 (--audit_revoke_flush): re-attaching to the new controller replaces the revoked controller's rules on this RSU. Before,
     // nothing was removed: A1's poisoned delay, A3's injected TCAM rules and A5/A7's hidden-forwarding rules kept acting after "containment".
