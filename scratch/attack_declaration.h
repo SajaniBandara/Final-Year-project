@@ -268,6 +268,7 @@ inline void declare_attackers()
             if (num_to_compromise > max_compromisable) num_to_compromise = max_compromisable;
         }
 
+        if (g_n_comp_override > 0) num_to_compromise = std::min<uint32_t>(g_n_comp_override, N_Controllers);   // audit: x = compromised controllers
         for (uint32_t c = 0; c < num_to_compromise; c++)
         {
             controller_compromised[c] = true;
@@ -289,6 +290,7 @@ inline void declare_attackers()
         uint32_t max_compromisable = (attack_percentage == 100) ? N_Controllers : N_Controllers - 1;
         uint32_t n_comp = (step * max_compromisable) / 3;
         if (n_comp > max_compromisable) n_comp = max_compromisable;
+        if (g_n_comp_override > 0) n_comp = std::min<uint32_t>(g_n_comp_override, N_Controllers);   // audit: x = compromised controllers
         for (uint32_t c = 0; c < n_comp; c++) controller_compromised[c] = true;
         cout << attack_tag() << " [AB-COMPROMISE] p=" << attack_percentage << "% -> " << n_comp
              << " of " << N_Controllers << " controllers compromised (model only; no attack change)." << endl;
