@@ -20,8 +20,8 @@ from pathlib import Path
 # from before that commit are A{N}_pct{P}_seed{S}. Accept both rather than
 # silently globbing zero files if an older archive is ever pointed at this.
 FNAME_RES = [
-    re.compile(r"^Attack(?P<attack_v>\d+)_(?P<pct>\d+)(?:_d\d+ms)?_seed(?P<seed>\d+)$"),
-    re.compile(r"^A(?P<attack_v>\d+)_pct(?P<pct>\d+)(?:_d\d+ms)?_seed(?P<seed>\d+)$"),
+    re.compile(r"^Attack(?P<attack_v>\d+)_(?P<pct>\d+)(?:_d\d+ms)?_seed(?P<seed>\d+)(?:_.+)?$"),
+    re.compile(r"^A(?P<attack_v>\d+)_pct(?P<pct>\d+)(?:_d\d+ms)?_seed(?P<seed>\d+)(?:_.+)?$"),
 ]
 
 
