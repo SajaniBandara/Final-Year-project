@@ -12,7 +12,7 @@ import rerun_lib as rl
 REPO = Path(__file__).resolve().parent.parent
 TRACE = "mobility_manhattan_N400_perm.tcl"
 THETA = str(REPO / "lstm_pipeline" / "cls_theta_manhattan.json"); P99 = str(REPO / "lstm_pipeline" / "feature_p99.json")
-P5 = [20, 40, 60, 80, 100]; NS = [100, 160, 220, 280, 340, 400]; WIT = ["--witness_f=1", "--witness_window=10"]
+P5 = [20, 40, 60, 80, 100]; NS = [100, 160, 220, 280, 340]; WIT = ["--witness_f=1", "--witness_window=10"]   # supervisor 2026-10-17: N capped at 340
 # Manhattan re-calibration on benign + attack validation seeds 2,3 with the LA rules (docs/calibration_manhattan/): U_thresh by best MCC at FPR <= 1 %,
 # S1 jitter suppression ON (OFF raises 4.3 % S1 false alarms per node-cycle there), SFTO theta matched to LRAD's benign rate (1.08 %), TAP margin
 # unchanged (the same grid point matches LRAD at 0.93 %).

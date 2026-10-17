@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rerun_lib as rl
 
 HF = (5, 6, 7, 8); CP = (5, 7)
-P5 = [20, 40, 60, 80, 100]; INTENS = [0.25, 0.50, 1.0]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340, 400]
+P5 = [20, 40, 60, 80, 100]; INTENS = [0.25, 0.50, 1.0]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340]   # supervisor 2026-10-17: N capped at 340
 DEF_P, DEF_I = 40, 1.0
 SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 %; Exp 3 and Exp 5 stay at 40 %
 # Exp 4 (full AOEI, selectivity ratio AND copy destination divergence): the spec gives four anchors (AOEI, targeting ratio, d_div/d_max) =

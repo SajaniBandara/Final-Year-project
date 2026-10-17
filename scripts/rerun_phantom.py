@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """rerun_phantom.py -- the PHANTOM paper (S1-S4, attacks A1-A4), seed 1, 181 s, frozen build (supervisor 2026-10-10).
-Experiments: Exp1 penetration x intensity (delays 25 near-threshold, 55, 100, 200 ms), Exp2 speed (10,40,70,100,130,150 km/h), Exp3 scale (N = 100,160,220,280,340,400
+Experiments: Exp1 penetration x intensity (delays 55, 100, 200 ms = 1.1/2/4 x Delta_max; A1/A3 also over K = 1..4 compromised controllers), Exp2 speed (10,40,70,100,130,150 km/h), Exp3 scale (N = 100,160,220,280,340
 from the nested 400-vehicle trace), Exp4 AOEI (0.10,0.28,0.46,0.64,0.82,1.0), Exp5 default point (its own runs), ablations AB1,AB4,AB7,AB8,AB9,AB10,AB11,AB12,AB13
 (AB2, AB3, AB5 are offline). Every LRAD configuration runs in detection-only (DO: M1/DR/FPR) and closed loop (CL: M2,M4,M5,M6,M11); TAP (A1,A2) is DO only; SFTO
 rides in the A3/A4 LRAD runs (--enable_sfto, alarms separated by source).   usage: rerun_phantom.py [--count] [--smoke] [--run] [--assert COMMIT]"""
@@ -9,7 +9,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rerun_lib as rl
 
-P5 = [20, 40, 60, 80, 100]; DELAYS = [25, 55, 100, 200]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340, 400]
+# Supervisor 2026-10-17/18: delay levels = the spec's 1.1/2/4 x Delta_max only (25 ms dropped); N capped at 340 (beyond it benign hotspots approach TCAM capacity).
+P5 = [20, 40, 60, 80, 100]; DELAYS = [55, 100, 200]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340]
+KS = [1, 2, 3, 4]   # Supervisor 2026-10-18: Exp 1 x-axis for the controller attacks A1/A3 = number of compromised controllers
 RATIOS = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]; DEF_P, DEF_D = 40, 100
 SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 % (spec); Exp 3 and Exp 5 stay at the paper's 40 %
 ENV = {}   # filled for AB13 (static threshold)
@@ -39,6 +41,11 @@ def jobs():
         for a in (1, 2):
             for d in DELAYS: L += trio("e1", f"A{a}_p{p}_d{d}", a, p, delay=d)
         for a in (3, 4): L += trio("e1", f"A{a}_p{p}", a, p)
+    # Supervisor 2026-10-18: for the controller attacks (A1 delay, A3 flooding) p is quantised to whole controllers by the compromise ladder (p40 = p60),
+    # so their Exp 1 curve is reported over K = 1..4 compromised controllers. The p runs above stay (the ablations' Full arm uses them).
+    for K in KS:
+        for d in DELAYS: L += trio("e1", f"A1_K{K}_d{d}", 1, DEF_P, delay=d, extra=[f"--n_compromised_controllers={K}"])
+        L += trio("e1", f"A3_K{K}", 3, DEF_P, extra=[f"--n_compromised_controllers={K}"])
     # ---- Exp2 speed (limit label; trace + maxspeed set together)
     for s in SPEEDS:
         kw = dict(speed=s, trace=f"mobility_urban_v{s}.tcl")

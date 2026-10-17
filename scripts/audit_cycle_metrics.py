@@ -52,10 +52,13 @@ def build(res, tag, hf_label="per_action", warm=int(es.WARMUP_S), n_veh=None):
                  TVR_inst=ratio(z.get("tvr_v", 0), z.get("tvr_c", 0)), UCR_inst=ratio(z.get("ucr_u", 0), z.get("ucr_a", 0)),
                  M7_bytes_per_pkt_inst=ratio(z.get("m7_bytes", 0), z.get("m7_pkts", 0)), M10_raw_ts_inst=z.get("m10", float("nan")),
                  M11_UFCR_inst=ratio(z.get("m11_blk", 0), z.get("m11_att", 0)), quarantined_nodes=z.get("quar", float("nan")))
+        # Supervisor 2026-10-18: M11 is counted from the attack start (the attacks are now contained before the warm-up ends); no poisoned FlowMod
+        # exists before the attack, so accumulating every cycle is the same as starting at the attack.
+        for k, v in (("m11a", z.get("m11_att", 0)), ("m11b", z.get("m11_blk", 0))): acc[k] += v if v == v else 0
         if post:
             for k, v in (("TP", p["TP"]), ("FP", p["FP"]), ("FN", p["FN"]), ("TN", p["TN"]), ("deliv", z.get("deliv", 0)), ("lat", z.get("lat_sum", 0)),
                          ("m6", z.get("m6_sum", 0)), ("tv", z.get("tvr_v", 0)), ("tc", z.get("tvr_c", 0)), ("uu", z.get("ucr_u", 0)), ("ua", z.get("ucr_a", 0)),
-                         ("mb", z.get("m7_bytes", 0)), ("mp", z.get("m7_pkts", 0)), ("m11a", z.get("m11_att", 0)), ("m11b", z.get("m11_blk", 0))):
+                         ("mb", z.get("m7_bytes", 0)), ("mp", z.get("m7_pkts", 0))):
                 acc[k] += v if v == v else 0
             r.update(M1_run=es.mcc(acc["TP"], acc["FP"], acc["FN"], acc["TN"]), DR_run=ratio(acc["TP"], acc["TP"] + acc["FN"]), FPR_run=ratio(acc["FP"], acc["FP"] + acc["TN"]),
                      lat_ms_run=ratio(acc["lat"], acc["deliv"]), M6_ms_run=ratio(acc["m6"], acc["deliv"]), TVR_run=ratio(acc["tv"], acc["tc"]), UCR_run=ratio(acc["uu"], acc["ua"]),
