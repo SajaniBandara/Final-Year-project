@@ -491,6 +491,7 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
+double g_audit_lstm_gate_hold         = 0.0;   // audit 2026-10-17: seconds the S3/S4 LSTM gate is held after the RSU's own S3/S4 fired (lrad.h)
 double g_audit_lstm_hc_theta          = -1.0;  // audit 2026-10-17: >0 overrides LSTM_HC_THETA (bar threshold)
 
 // FPR fix 2 (2026-09-01) — CLI: --dw_mark_suspect (default false).
@@ -3042,6 +3043,7 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("dw_mark_suspect",               "FPR fix 2 (2026-09-01): mark the SUSPECT (prev_sender) in the M1 "
                                                   "window grid instead of the observing RSU, matching the 2026-08-22 "
                                                   "fix already applied to score_primary. Measurement-only", dw_mark_suspect);
+    cmd.AddValue("audit_lstm_gate_hold", "audit: hold the S3/S4 LSTM gate W s after the RSU's own S3/S4 fired (0 = off)", g_audit_lstm_gate_hold);
     cmd.AddValue("audit_lstm_rule", "audit: LSTM decision rule 0 unchanged, 1 head, 2 bar, 3 head OR bar", g_audit_lstm_rule);
     cmd.AddValue("audit_lstm_hc_theta", "audit: bar threshold override (>0)", g_audit_lstm_hc_theta);
     cmd.AddValue("require_lstm_high_conf",        "FPR fix 1 (2026-08-31): admit the LSTM into D_RSU only at "

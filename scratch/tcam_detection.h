@@ -113,6 +113,8 @@ static bool     g_tcam_dbg_trace = true;         // print per-RSU (ρ,E,λ) vali
 // noisy signal (residual TCAM occupancy) on top of an already-covered event.
 static bool g_tcam_flag_s3_last[total_size] = {false};
 static bool g_tcam_flag_s4_last[total_size] = {false};
+static double g_tcam_s34_last_t[total_size] = {0};   // audit 2026-10-17: last time this RSU's own S3 or S4 fired (0 = never; read by lrad.h gate hold)
+static bool g_tcam_s34_ever[total_size] = {false};
 
 // ── Structs ───────────────────────────────────────────────────────────────────
 
@@ -362,6 +364,7 @@ inline TcamCycleMetrics ComputeTcamDetection(
         // (see g_tcam_flag_s3_last/g_tcam_flag_s4_last declaration above).
         g_tcam_flag_s3_last[node_id] = flag_s3;
         g_tcam_flag_s4_last[node_id] = flag_s4;
+        if (flag_s3 || flag_s4) { g_tcam_s34_last_t[node_id] = Simulator::Now().GetSeconds(); g_tcam_s34_ever[node_id] = true; }
 
         // Accumulate into cycle-level aggregate
         util_sum                += tcam_util;

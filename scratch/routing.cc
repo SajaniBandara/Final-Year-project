@@ -122589,7 +122589,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
             // Build 1 (B1), second revision: the attack MECHANICS below (the eavesdropper consuming the copy, the UCR numerator) keep the attacker-side bookkeeping, as they are the attack model
             // and not detection. DETECTION (the LSTM counters and the lrad_rsu call) runs here, on the observable copy only, for every reception.
             bool _obs_lrad_ran = false;
-            if (g_audit_no_oracle && (present_passive_hf_attack || present_active_hf_attack) && _obs_copy_p)
+            if (g_audit_no_oracle && (present_passive_hf_attack || present_active_hf_attack || g_audit_all_detectors) && _obs_copy_p)   // audit 2026-10-17: all-detectors mode feeds the HF counters in every run
             {
                 const uint32_t _node = hf_gt_attribution_node(prev_sender_check);
                 if (_node != UINT32_MAX) {

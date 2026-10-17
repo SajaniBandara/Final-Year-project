@@ -462,8 +462,12 @@ inline LRADRSUFlags lrad_rsu(
     // into D_RSU.
     if (rsu >= (uint32_t)N_Vehicles) {
         uint32_t rsu_local_idx = rsu - (uint32_t)N_Vehicles;
-        bool tcam_covers_this_rsu = (rsu < 300) &&
+        bool tcam_covers_this_rsu = (rsu < (uint32_t)total_size) &&   // audit 2026-10-17: was rsu < 300, which skipped every RSU id >= 300 (N >= 237)
             (g_tcam_flag_s3_last[rsu] || g_tcam_flag_s4_last[rsu]);
+        // audit 2026-10-17 (--audit_lstm_gate_hold=W s, default 0 = unchanged): keep the LSTM silenced for W s after THIS RSU's own S3/S4 last fired
+        // (its own detector output only, no variant knowledge). Removes the head's residual-occupancy false alarms at high N (A3 N280: 0.969 -> 0.973 offline).
+        if (g_audit_lstm_gate_hold > 0.0 && rsu < (uint32_t)total_size && g_tcam_s34_ever[rsu] && (Simulator::Now().GetSeconds() - g_tcam_s34_last_t[rsu]) <= g_audit_lstm_gate_hold + 1e-6)
+            tcam_covers_this_rsu = true;
         // Decision 2 (2026-08-21): the R_anom zero-tolerance rule covers S7/S8
         // the same way S3/S4 cover the TCAM family, so suppress the LSTM's
         // redundant contribution on those RSUs too. Variable name kept
