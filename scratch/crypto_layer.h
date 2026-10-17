@@ -671,9 +671,6 @@ static bool g_audit_s4_entdiag = false;
 // before the warm-up ends (45 s), so the benign start-up ramp is part of the baseline instead of freezing it. Replayed exactly on logged
 // occupancy: benign S4 FPR 0.87 / 1.65 / 3.83 / 6.6 % at N = 220 / 280 / 340 / 400 (was 0.96 / 2.08 / 5.8 / 11.2 %).
 static bool g_s4_warmup_free = false;
-// Audit (decision 16): --n_compromised_controllers=K (1..N_Controllers) overrides the p ladder at all three compromise sites, so control-plane
-// sweeps can use the number of compromised controllers as their x-variable. 0 = the paper's ladder (unchanged).
-static uint32_t g_n_comp_override = 0;
 // Audit (B4): --m4_undefined_when_none=1 writes M4 as nan (undefined) when no attacker was contained by that route, instead of 0.
 static bool g_m4_undefined_when_none = false;   // audit diagnostic: per RSU-cycle S4ENT rows (rule counts by packet count / idle age, split by ground truth for DIAGNOSIS ONLY)
 static uint64_t g_audit_promisc_frames = 0, g_audit_promisc_alerts = 0;
