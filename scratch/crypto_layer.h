@@ -666,6 +666,7 @@ static bool g_btmm_intended_only = true;
 // (ns-3 promiscuous receive, as in watchdog schemes) and run the same witness check on them. Hidden copies are MAC-unicast to the
 // accomplice, so without this the only node that ever 'witnesses' a copy is the accomplice itself and the 2f+1 quorum is unreachable.
 static bool g_audit_promisc_witness = false;
+static bool g_audit_s4_entdiag = false;   // audit diagnostic: per RSU-cycle S4ENT rows (rule counts by packet count / idle age, split by ground truth for DIAGNOSIS ONLY)
 static uint64_t g_audit_promisc_frames = 0, g_audit_promisc_alerts = 0;
 static bool g_audit_no_oracle = true;    // Build 1 (2026-10-16): no attacker-side bookkeeping in HF detection or attribution; --audit_no_oracle=0 restores the earlier inputs
 static bool g_audit_metric_fix = true;    // Build 1: latency sums delivered packets only; the series file writes per-cycle values, not differences

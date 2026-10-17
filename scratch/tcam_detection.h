@@ -197,8 +197,16 @@ inline TcamCycleMetrics ComputeTcamDetection(
         int unauth_orphan_count  = 0;  // BOTH eq:rule_s3 conjuncts: f_unauth=1 AND
                                         // no active flow backs it (eq:sig_s3's
                                         // nexists v: flow(r) in F_active(v) term)
+        uint32_t _ed[2][6] = {{0,0,0,0,0,0},{0,0,0,0,0,0}};   // audit diag: [benign/malicious][pc0, pc1, pc2-3, pc4+, idle>2s, idle>5s]
+        const double _now_ed = Simulator::Now().GetSeconds();
         for (const auto& entry : g_tcam_table) {
             if (entry.node_id != node_id) continue;
+            if (g_audit_s4_entdiag && entry.counts_capacity) {
+                const int m = entry.is_malicious ? 1 : 0; const uint64_t pc = entry.packet_count;
+                ++_ed[m][pc == 0 ? 0 : pc == 1 ? 1 : pc <= 3 ? 2 : 3];
+                if (_now_ed - entry.last_seen_time > 2.0) ++_ed[m][4];
+                if (_now_ed - entry.last_seen_time > 5.0) ++_ed[m][5];
+            }
             if (entry.is_malicious) ++malicious_count;
             if (entry.counts_capacity && !entry.authorized) {
                 ++unauth_count;
@@ -219,6 +227,7 @@ inline TcamCycleMetrics ComputeTcamDetection(
             }
         }
 
+        if (g_audit_s4_entdiag) { std::ostringstream _o; for (int m = 0; m < 2; ++m) for (int k = 0; k < 6; ++k) _o << (m || k ? ":" : "") << _ed[m][k]; ev_misc(node_id, "S4ENT", _o.str()); }
         // 5. Windowed install count (new + reinstall) over the sliding window, and
         //    density-normalised anomalous excess (Eq. 3.3) using the EMPIRICAL
         //    E[λ_l|ρ] curve with the REAL per-RSU density ρ_r(t) (Fix 2 + Fix 3).

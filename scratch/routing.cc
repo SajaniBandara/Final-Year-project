@@ -143098,6 +143098,7 @@ int main(int argc, char *argv[])
 	cmd.AddValue("rsu_eval_us", "measured per-packet RSU evaluation time (microseconds) charged as forwarding delay on every packet the RSU evaluates (all packets without the OBU stage, escalated ones with it); 0 = off", g_rsu_eval_us);
 	cmd.AddValue("audit_metric_fix", "audit: latency sums delivered packets only; series gains per-cycle latency columns", g_audit_metric_fix);
 	cmd.AddValue("audit_promisc_witness", "audit prototype: nodes overhear unicast frames and run the witness check on them (promiscuous receive)", g_audit_promisc_witness);
+	cmd.AddValue("audit_s4_entdiag", "audit diagnostic: per RSU-cycle S4ENT rows (TCAM rules by packet count and idle age)", g_audit_s4_entdiag);
 	cmd.AddValue("crn", "common random numbers: flow endpoints and the A2 attacker order come from a hash of (seed, role, local index) so flow and attacker sets are nested across N and p", g_crn);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
