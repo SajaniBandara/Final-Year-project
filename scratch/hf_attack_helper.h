@@ -699,6 +699,10 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
 
         // Register in the eavesdropper map so hf_resolve_eavesdropper() works
         passive_hf_rsu_to_eavesdropper[mal_node] = eaves_node;
+        if (is_cp && mal_node >= (uint32_t)N_Vehicles && mal_node < (uint32_t)(N_Vehicles + N_RSUs)) {   // audit: the controller's poisoned FlowMod
+            uint32_t _c = rsu_controller_assignment[mal_node - N_Vehicles];
+            if (_c < 16 && controller_compromised[_c]) ++g_cp_push[_c];
+        }
 
         // Flag as malicious
         if (is_active)

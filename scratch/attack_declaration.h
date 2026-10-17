@@ -378,6 +378,7 @@ inline void reapply_cp_selective_delay()
         // Install (or refresh) the poisoned flowMod on this RSU.
         bool first_install = (cp_poisoned_flowmod_delay[rsu_node_id] == 0.0);
         cp_poisoned_flowmod_delay[rsu_node_id] = variable_delay;
+        if (owning_controller < 16) ++g_cp_push[owning_controller];   // audit: one pushed poisoned FlowMod
 
         // Log the install once per RSU: this task re-fires every 1s and would
         // otherwise emit an identical line per compromised RSU per second.

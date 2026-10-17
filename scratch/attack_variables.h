@@ -131,6 +131,9 @@ bool ab10_false_keys     = false;
 // Audit (decision 16): --n_compromised_controllers=K (1..N_Controllers) overrides the p ladder at all three compromise sites, so control-plane
 // sweeps can use the number of compromised controllers as their x-variable. 0 = the paper's ladder (unchanged).
 uint32_t g_n_comp_override = 0;
+// audit 2026-10-17 (--audit_ctrl_evidence_weighted): poisoned rules each controller actually pushed since the last trust cycle (A1 re-install,
+// A3 flooding, A5/A7 hidden-forwarding install). Read and cleared by ufcr_attempt_unauthorized_flowmod() (routing.cc).
+uint32_t g_cp_push[16] = {0};
 bool ab12_legitimize     = false;
 // AB8 substitute (plan: "single roadside unit, immediate commitment"): FlowMod commit quorum of 1 instead of f+1.
 bool ab8_single_rsu      = false;

@@ -117957,6 +117957,11 @@ void ufcr_attempt_unauthorized_flowmod()
         // audit 2026-10-17 (--audit_ctrl_observable): each issued FlowMod is signed by its issuing controller, so a blocked one is attributable
         // to that signer -- the blockchain's view. _issuer[] lists the signer of each issued FlowMod (one per RSU of a compromised controller).
         std::vector<uint32_t> _issuer; std::vector<uint32_t> _blocked_by(N_Controllers, 0);
+        if (g_audit_ctrl_evidence_weighted) {
+            // audit 2026-10-17: issue exactly the poisoned FlowMods the controllers pushed this cycle (counted at the attack sites), each one signed by its issuer
+            for (uint32_t _c = 0; _c < (uint32_t)N_Controllers && _c < 16; ++_c) { for (uint32_t _q = 0; _q < g_cp_push[_c]; ++_q) _issuer.push_back(_c); g_cp_push[_c] = 0; }
+            _k_issue = (uint32_t)_issuer.size();
+        } else
         if (is_cp_variant && g_ufcr_per_rsu && Simulator::Now().GetSeconds() >= attack_start_time)
             for (uint32_t _r = 0; _r < (uint32_t)N_RSUs && _r < 300; _r++) { uint32_t _c = rsu_controller_assignment[_r]; if (_c < (uint32_t)N_Controllers && controller_compromised[_c]) _issuer.push_back(_c); }
         for (uint32_t _k = 0; _k < _k_issue; ++_k)
@@ -118063,6 +118068,12 @@ void ufcr_attempt_unauthorized_flowmod()
                 if (g_audit_ctrl_observable) {
                     // Observable rule: penalise on a blocked FlowMod SIGNED BY c (AB12's retroactive legitimisation means none is blocked) or on delay
                     // evidence >= f+1; otherwise reward. No controller_compromised[] in the decision.
+                    if (g_audit_ctrl_evidence_weighted && c < _blocked_by.size() && _blocked_by[c] > 0) {
+                        // Evidence-weighted: each blocked FlowMod signed by c costs TRUST_DELTA_P_CTRL / |R_c| (one push per RSU per cycle = today's
+                        // penalty); delay evidence still costs one full step. Capped at one revocation's worth per cycle.
+                        const double w = std::min(5.0, (double)_blocked_by[c] / (double)std::max<uint32_t>(1, rsu_count[c]));
+                        ctrl_trust_update_negative_scaled(c, w + (delay_evidence ? 1.0 : 0.0));
+                    } else
                     if ((c < _blocked_by.size() && _blocked_by[c] > 0) || delay_evidence) ctrl_trust_update_negative(c);
                     else ctrl_trust_update_positive(c);
                 } else

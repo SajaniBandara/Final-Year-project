@@ -491,6 +491,7 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
+bool   g_audit_ctrl_evidence_weighted = false; // audit 2026-10-17: controller penalty per blocked FlowMod actually pushed (routing.cc UFCR)
 bool   g_audit_lstm_gate_off          = false; // audit 2026-10-17: never silence the LSTM for S3/S4 (lrad.h)
 // Supervisor audit 2026-10-17: the audit fixes below are ON by default; pass =0 to reproduce the earlier behaviour.
 bool   g_audit_revoke_flush           = true;  // audit 2026-10-17: revocation flushes the revoked controller's rules from reassigned RSUs; M4 counts act-after-containment as uncontained
@@ -2209,6 +2210,16 @@ inline void ctrl_trust_update_positive(uint32_t ctrl) {
     g_ctrl_trust_score[ctrl] = (v < 1.0 ? v : 1.0);
 }
 
+inline void ctrl_trust_update_negative(uint32_t ctrl);
+// audit 2026-10-17: penalty of `w` standard steps (w may be fractional), same revocation path as ctrl_trust_update_negative().
+inline void ctrl_trust_update_negative_scaled(uint32_t ctrl, double w) {
+    if (!enable_controller_failover || ab9_isolation_blocked() || !enable_quarantine_enforcement || ctrl >= N_Controllers || w <= 0.0) return;
+    const double full = TRUST_DELTA_P_CTRL;
+    double v = g_ctrl_trust_score[ctrl] - full * w;
+    // reuse the standard path for the threshold crossing: set the score just above the step, then apply one standard step
+    g_ctrl_trust_score[ctrl] = v + full;
+    ctrl_trust_update_negative(ctrl);
+}
 inline void ctrl_trust_update_negative(uint32_t ctrl) {
     if (!enable_controller_failover || ab9_isolation_blocked()) return; // AB9-A: no trust scoring, no revoke/failover
     if (!enable_quarantine_enforcement) return;   // detection-only run (supervisor 2026-10-09): no revocation, failover or isolation
@@ -3062,6 +3073,7 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("dw_mark_suspect",               "FPR fix 2 (2026-09-01): mark the SUSPECT (prev_sender) in the M1 "
                                                   "window grid instead of the observing RSU, matching the 2026-08-22 "
                                                   "fix already applied to score_primary. Measurement-only", dw_mark_suspect);
+    cmd.AddValue("audit_ctrl_evidence_weighted", "audit: controller penalty proportional to the blocked FlowMods it actually pushed", g_audit_ctrl_evidence_weighted);
     cmd.AddValue("audit_lstm_gate_off", "audit: do not silence the LSTM where S3/S4 fired", g_audit_lstm_gate_off);
     cmd.AddValue("audit_revoke_flush", "audit: flush the revoked controller's rules at reassignment; M4 counts acting after containment as uncontained", g_audit_revoke_flush);
     cmd.AddValue("audit_ctrl_observable", "audit: controller penalty attributed to the signer of each blocked FlowMod (no compromise flag)", g_audit_ctrl_observable);
