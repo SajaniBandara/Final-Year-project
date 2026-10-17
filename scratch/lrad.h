@@ -796,7 +796,23 @@ inline void process_escalation_at_rsu(uint32_t rsu_id)
                  ev.obu_flags, ns3::Simulator::Now().GetSeconds(),
                  ev.orig_prev_sender);
         // S1 confirmation: the alarm is scored against the accused sender once g_s1_confirm_k DISTINCT reporters accuse it in one cycle.
-        if (g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
+        if (g_s1_confirm_temporal && g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
+            ev.orig_prev_sender != UINT32_MAX && ev.orig_prev_sender < (uint32_t)total_size)
+        {   // audit prototype: k distinct packets about the same accused within the window, from any reporter
+            static std::map<uint32_t, std::map<uint64_t, int64_t> > s_pk;   // accused -> (flow<<32|pkt) -> cycle last reported
+            static std::map<uint32_t, int64_t> s_last_alarm;                 // accused -> cycle of last alarm
+            const int64_t cyc = (int64_t)ev_cycle();
+            auto& M = s_pk[ev.orig_prev_sender];
+            M[((uint64_t)ev.flow_id << 32) | (uint64_t)ev.pkt_id] = cyc;
+            for (auto it = M.begin(); it != M.end(); ) { if (cyc - it->second >= g_s1_confirm_window) it = M.erase(it); else ++it; }
+            auto la = s_last_alarm.find(ev.orig_prev_sender);
+            if ((int)M.size() >= g_s1_confirm_k && (la == s_last_alarm.end() || la->second != cyc))
+            {
+                s_last_alarm[ev.orig_prev_sender] = cyc;
+                ev_alarm_attributed(ev.orig_prev_sender, DSRC_RULE_S1, 1);
+            }
+        }
+        else if (g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
             ev.orig_prev_sender != UINT32_MAX && ev.orig_prev_sender < (uint32_t)total_size)
         {
             static int64_t s_cyc = -1;

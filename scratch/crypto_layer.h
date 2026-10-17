@@ -672,7 +672,11 @@ static bool g_audit_s4_entdiag = false;
 // occupancy: benign S4 FPR 0.87 / 1.65 / 3.83 / 6.6 % at N = 220 / 280 / 340 / 400 (was 0.96 / 2.08 / 5.8 / 11.2 %).
 static bool g_s4_warmup_free = false;
 // Audit (B4): --m4_undefined_when_none=1 writes M4 as nan (undefined) when no attacker was contained by that route, instead of 0.
-static bool g_m4_undefined_when_none = false;   // audit diagnostic: per RSU-cycle S4ENT rows (rule counts by packet count / idle age, split by ground truth for DIAGNOSIS ONLY)
+static bool g_m4_undefined_when_none = false;
+// Audit prototype (decision 34): --s1_confirm_temporal=1 confirms an S1 accusation once g_s1_confirm_k DISTINCT PACKETS from the same
+// accused sender are reported within --s1_confirm_window cycles, by any vehicle (instead of k distinct reporting vehicles in one cycle).
+static bool g_s1_confirm_temporal = false;
+static int  g_s1_confirm_window = 1;   // audit diagnostic: per RSU-cycle S4ENT rows (rule counts by packet count / idle age, split by ground truth for DIAGNOSIS ONLY)
 static uint64_t g_audit_promisc_frames = 0, g_audit_promisc_alerts = 0;
 static bool g_audit_no_oracle = true;    // Build 1 (2026-10-16): no attacker-side bookkeeping in HF detection or attribution; --audit_no_oracle=0 restores the earlier inputs
 static bool g_audit_metric_fix = true;    // Build 1: latency sums delivered packets only; the series file writes per-cycle values, not differences
