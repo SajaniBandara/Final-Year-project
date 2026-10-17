@@ -5,7 +5,7 @@ A job is a dict: tag, paper, exp, cfg, arm, mode ('do' = detection only, 'cl' = 
 Every run: seed 1, 181 s (cycles 45..179 = 135 scored cycles), crypto ON (except an arm that ablates it), --aux_logs=0, the frozen thresholds
 (compiled in), the LSTM flags decided by the head/bar comparison (LSTM_FLAGS below). The commit tag of the binary is read from the build.
 Resumable: a job whose events file reaches cycle 179, whose rc file is 0 and whose commit equals the expected one is skipped."""
-import glob, json, os, shutil, subprocess, sys, time
+import glob, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 NS3 = Path.home() / "ns3_g13/ns-allinone-3.35/ns-3.35"
 BIN, LIB, RES = NS3 / "build/scratch/routing/routing", str(NS3 / "build/lib"), NS3 / "results_routing"
@@ -67,7 +67,11 @@ def run_jobs(jobs, commit, workers=12, logdir=None, min_free_gb=8):
         running = still
         while queue and len(running) < workers and os.getloadavg()[0] < 28 and shutil.disk_usage("/").free > min_free_gb * 1e9 and mem_available_gb() > 5:
             j = queue.pop(0)
-            for f in glob.glob(str(RES / f"*_{j['tag']}.*")): os.remove(f)           # run-tag rule: never append
+            # run-tag rule: never append. Audit 2026-10-17: match the EXACT tag (after "seed<N>_" or "seed<N>_<BASELINE>_", or "rc_"); the old
+            # "*_{tag}.*" also deleted other runs whose tag merely ends with this one (e.g. v2_benign_s2 removed cal_v2_benign_s2).
+            _rx = re.compile(r"(?:seed\d+_(?:[A-Z]+_)?|^rc_)" + re.escape(j["tag"]) + r"\.[^.]+$")
+            for f in glob.glob(str(RES / f"*_{j['tag']}.*")):
+                if _rx.search(os.path.basename(f)): os.remove(f)
             p = subprocess.Popen(cmd(j), stdout=open(logdir / (j["tag"] + ".log"), "w"), stderr=subprocess.STDOUT, env=env)
             running.append((p, j))
         time.sleep(5)
