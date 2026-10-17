@@ -338,6 +338,9 @@ inline TcamCycleMetrics ComputeTcamDetection(
         bool flag_s4;
         if (g_s4_relative && node_id < (uint32_t)total_size) {
             if (!g_s4_ewma_init[node_id]) { g_s4_ewma[node_id] = tcam_util; g_s4_ewma_init[node_id] = true; flag_s4 = false; }
+            else if (g_s4_warmup_free && Simulator::Now().GetSeconds() < 45.0) {   // warm-up: baseline follows, S4 silent
+                g_s4_ewma[node_id] = g_s4_rel_beta * g_s4_ewma[node_id] + (1.0 - g_s4_rel_beta) * tcam_util; flag_s4 = false;
+            }
             else {
                 flag_s4 = ((tcam_util - g_s4_ewma[node_id]) > g_s4_rel_theta);
                 if (!flag_s4) g_s4_ewma[node_id] = g_s4_rel_beta * g_s4_ewma[node_id] + (1.0 - g_s4_rel_beta) * tcam_util;

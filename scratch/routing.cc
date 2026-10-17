@@ -143099,6 +143099,7 @@ int main(int argc, char *argv[])
 	cmd.AddValue("audit_metric_fix", "audit: latency sums delivered packets only; series gains per-cycle latency columns", g_audit_metric_fix);
 	cmd.AddValue("audit_promisc_witness", "audit prototype: nodes overhear unicast frames and run the witness check on them (promiscuous receive)", g_audit_promisc_witness);
 	cmd.AddValue("audit_s4_entdiag", "audit diagnostic: per RSU-cycle S4ENT rows (TCAM rules by packet count and idle age)", g_audit_s4_entdiag);
+	cmd.AddValue("s4_warmup_free", "S4 relative EWMA follows occupancy and S4 stays silent before the 45 s warm-up ends (audit fix, decision 30)", g_s4_warmup_free);
 	cmd.AddValue("crn", "common random numbers: flow endpoints and the A2 attacker order come from a hash of (seed, role, local index) so flow and attacker sets are nested across N and p", g_crn);
 	cmd.AddValue("ev_diag", "1 = write per-alarm S1D and per-source S4SRC diagnostic rows into the event log (attribution audit; large)", g_ev_diag);
     cmd.AddValue("fade_force", "1 = run eFADE cross-attack on A1-A4 for the SOTA 'eFADE (cross-attack)' line (scored externally vs is_malicious_node; per-packet HF baseline untouched).", g_fade_force);
@@ -145179,7 +145180,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " local_susp=" << (enable_local_quarantine ? 1 : 0) << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
 					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0)
-					     << " audit_promisc_witness=" << (g_audit_promisc_witness ? 1 : 0) << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
+					     << " s4_warmup_free=" << (g_s4_warmup_free ? 1 : 0) << " audit_promisc_witness=" << (g_audit_promisc_witness ? 1 : 0) << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
 					     << " hf_confirm_k=" << g_hf_confirm_k << " skip_opt_py=" << (g_skip_optimization_py ? 1 : 0) << " rsu_eval_us=" << g_rsu_eval_us;
 					ev_set_cfg(_cfg.str());
 				}
