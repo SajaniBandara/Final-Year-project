@@ -491,10 +491,11 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
-bool   g_audit_revoke_flush           = false; // audit 2026-10-17: revocation flushes the revoked controller's rules from reassigned RSUs; M4 counts act-after-containment as uncontained
-bool   g_audit_ctrl_observable        = false; // audit 2026-10-17: controller trust penalty from blocked FlowMods signed by that controller (routing.cc UFCR)
-bool   g_audit_s3_observable          = false; // audit 2026-10-17: S3 f_unauth from observable PACKET_IN-solicited endorsement (tcam_attack_helper.h)
-double g_audit_lstm_gate_hold         = 0.0;   // audit 2026-10-17: seconds the S3/S4 LSTM gate is held after the RSU's own S3/S4 fired (lrad.h)
+// Supervisor audit 2026-10-17: the audit fixes below are ON by default; pass =0 to reproduce the earlier behaviour.
+bool   g_audit_revoke_flush           = true;  // audit 2026-10-17: revocation flushes the revoked controller's rules from reassigned RSUs; M4 counts act-after-containment as uncontained
+bool   g_audit_ctrl_observable        = true;  // audit 2026-10-17: controller trust penalty from blocked FlowMods signed by that controller (routing.cc UFCR)
+bool   g_audit_s3_observable          = true;  // audit 2026-10-17: S3 f_unauth from observable PACKET_IN-solicited endorsement (tcam_attack_helper.h)
+double g_audit_lstm_gate_hold         = 10.0;  // audit 2026-10-17: seconds the S3/S4 LSTM gate is held after the RSU's own S3/S4 fired (lrad.h)
 double g_audit_lstm_hc_theta          = -1.0;  // audit 2026-10-17: >0 overrides LSTM_HC_THETA (bar threshold)
 
 // FPR fix 2 (2026-09-01) — CLI: --dw_mark_suspect (default false).
@@ -671,21 +672,21 @@ static bool g_btmm_intended_only = true;
 // Audit prototype 2026-10-16 (default off): --audit_promisc_witness=1 lets every node overhear unicast frames addressed to someone else
 // (ns-3 promiscuous receive, as in watchdog schemes) and run the same witness check on them. Hidden copies are MAC-unicast to the
 // accomplice, so without this the only node that ever 'witnesses' a copy is the accomplice itself and the 2f+1 quorum is unreachable.
-static bool g_audit_promisc_witness = false;
+static bool g_audit_promisc_witness = true; 
 static bool g_audit_s4_entdiag = false;
 // Audit fix (2026-10-16, supervisor decision 30): --s4_warmup_free=1 lets the S4 relative EWMA follow occupancy freely and keeps S4 silent
 // before the warm-up ends (45 s), so the benign start-up ramp is part of the baseline instead of freezing it. Replayed exactly on logged
 // occupancy: benign S4 FPR 0.87 / 1.65 / 3.83 / 6.6 % at N = 220 / 280 / 340 / 400 (was 0.96 / 2.08 / 5.8 / 11.2 %).
-static bool g_s4_warmup_free = false;
+static bool g_s4_warmup_free = true; 
 // Audit (B4): --m4_undefined_when_none=1 writes M4 as nan (undefined) when no attacker was contained by that route, instead of 0.
-static bool g_m4_undefined_when_none = false;
+static bool g_m4_undefined_when_none = true; 
 // Audit prototype (decision 34): --s1_confirm_temporal=1 confirms an S1 accusation once g_s1_confirm_k DISTINCT PACKETS from the same
 // accused sender are reported within --s1_confirm_window cycles, by any vehicle (instead of k distinct reporting vehicles in one cycle).
-static bool g_s1_confirm_temporal = false;
+static bool g_s1_confirm_temporal = true; 
 // Audit (2026-10-17): --audit_all_detectors=1 runs EVERY detector in every run, as a deployment would: S3/S4 for all variants (they ran only for
 // A3/A4/benign), S5-S8 without hf_variant_guard, the witness without the HF-presence gate, and TCAM detection even when TAP rides (it ran
 // inside the CSV writer, after the early return for enable_tap). Default off = unchanged.
-static bool g_audit_all_detectors = false;
+static bool g_audit_all_detectors = true; 
 static int  g_s1_confirm_window = 1;   // audit diagnostic: per RSU-cycle S4ENT rows (rule counts by packet count / idle age, split by ground truth for DIAGNOSIS ONLY)
 static uint64_t g_audit_promisc_frames = 0, g_audit_promisc_alerts = 0;
 static bool g_audit_no_oracle = true;    // Build 1 (2026-10-16): no attacker-side bookkeeping in HF detection or attribution; --audit_no_oracle=0 restores the earlier inputs
