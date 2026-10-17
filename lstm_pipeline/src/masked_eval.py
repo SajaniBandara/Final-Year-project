@@ -70,7 +70,7 @@ def window_traffic(meta: np.ndarray, seed_suffix_delay=(1, 2)) -> np.ndarray:
     cache = {}
     out = np.full(len(meta), np.nan)
     for i in range(len(meta)):
-        rsu, av, pct, seed, c0 = (int(x) for x in meta[i])
+        rsu, av, pct, seed, c0 = (int(x) for x in meta[i][:5])
         key = (rsu, av, pct, seed)
         d = cache.get(key)
         if d is None:

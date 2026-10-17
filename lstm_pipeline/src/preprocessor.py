@@ -163,6 +163,12 @@ def load_all_csvs(lstm_dir: Path) -> pd.DataFrame:
         df["pct"]      = pct
         df["seed"]     = seed
         df["rsu_id"]   = rsu_id
+        # audit 2026-10-17: one group per RUN. Several runs can share (rsu, attack, pct, seed) -- e.g. the same attack and seed at
+        # N = 100..340 or with Byzantine clocks -- and grouping on those four keys alone concatenated different runs into one sequence.
+        df["run"]      = p.stem
+        _mn = re.search(r"_N(\d+)_", p.stem)
+        df["n_veh"]    = int(_mn.group(1)) if _mn else 200
+        df["byz"]      = 1 if "_byz_" in p.stem else 0
         dfs.append(df)
     n_a34 = sum(1 for f in files if parse_run_name(Path(f).stem)[0] in (3, 4))
     if n_missing_tcam:
@@ -232,8 +238,8 @@ def make_windows(df: pd.DataFrame, window: int, stride: int):
     # Used to train/evaluate the classification head without the label
     # being trivially recoverable from an input column.
     yi_list = []
-    groups = df.groupby(["rsu_id", "attack_v", "pct", "seed"], sort=False)
-    for (rsu, av, pct, seed), grp in groups:
+    groups = df.groupby(["rsu_id", "attack_v", "pct", "seed", "run"], sort=False)
+    for (rsu, av, pct, seed, _run), grp in groups:
         grp = grp.sort_values("cycle").reset_index(drop=True)
         vals   = grp[FEATURES].values.astype(np.float32)
         spikes = grp["is_spike"].values.astype(np.int8)   # per-row attack-active flag
@@ -290,12 +296,12 @@ def make_windows(df: pd.DataFrame, window: int, stride: int):
                        tcamgt[i:i+window].max())
             yi_list.append(win_pos if EVENT_LABELS else (1 if (av > 0 and _inj > 0) else 0))
             ym_list.append(int(av) if win_pos else 0)
-            meta_list.append((rsu, av, pct, seed, int(cycles[i])))
+            meta_list.append((rsu, av, pct, seed, int(cycles[i]), int(grp["n_veh"].iloc[0]), int(grp["byz"].iloc[0])))   # audit: + vehicles, Byzantine clocks
     if not X_list:
         return (np.empty((0, window, len(FEATURES)), dtype=np.float32),
                 np.empty(0, dtype=np.int8),
                 np.empty(0, dtype=np.int8),
-                np.empty((0, 5), dtype=np.int32),
+                np.empty((0, 7), dtype=np.int32),
                 np.empty(0, dtype=np.int8))
     return (np.stack(X_list),
             np.array(yb_list, dtype=np.int8),

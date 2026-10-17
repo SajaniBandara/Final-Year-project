@@ -89,14 +89,22 @@ def head_and_eval(model, D):
     for r in range(64):
         m = (rv == r) & (yv == 0); theta[r] = max(FLOOR, float(np.quantile(Pv[m], 1 - ALPHA)) if m.sum() >= 20 else FLOOR)
     res = {}
-    for s, Ps in (("val", Pv), ("test", P("test"))):
+    # audit 2026-10-17: the test split (seed 1) may be empty; AB3 is read on the Byzantine-clock validation runs (meta column 6), which is
+    # where raw timestamps lie and the anchored proof column carries the information (supervisor decision 25).
+    evals = [("val", "val", Pv, None)]
+    if len(D["test"]["y"]) > 0: evals.append(("test", "test", P("test"), None))
+    if D["val"]["m"].shape[1] >= 7:
+        byz = D["val"]["m"][:, 6] == 1
+        if byz.any(): evals += [("val_byz", "val", Pv, byz), ("val_clean", "val", Pv, ~byz)]
+    for name_s, s, Ps, keep in evals:
         r = D[s]["m"][:, 0].astype(int); av = D[s]["m"][:, 1].astype(int); yy = D[s]["y"].astype(int)
+        if keep is not None: r, av, yy, Ps = r[keep], av[keep], yy[keep], Ps[keep]
         pred = (Ps >= np.array([theta[x] for x in r])).astype(int); out = {}
         for name, sel in (("pooled_A1A2A5-8+benign", np.isin(av, [0, 1, 2, 5, 6, 7, 8])), ("pooled_all8+benign", np.ones(len(av), bool))):
             tp, fp, fn, tn = counts(yy[sel], pred[sel]); out[name] = dict(MCC=mcc(tp, fp, fn, tn), DR=tp / max(1, tp + fn), FPR=fp / max(1, fp + tn))
         for a in range(1, 9):
             sel = np.isin(av, [0, a]); tp, fp, fn, tn = counts(yy[sel], pred[sel]); out[f"A{a}"] = dict(MCC=mcc(tp, fp, fn, tn), DR=tp / max(1, tp + fn), FPR=fp / max(1, fp + tn))
-        res[s] = out
+        res[name_s] = out
     return res
 
 def main():
@@ -109,6 +117,6 @@ def main():
     res = head_and_eval(model, D)
     res.update(arm=a.arm, agg=a.agg, rho=a.rho, seed=a.seed, rounds=R_ROUNDS, raw_rows_leaving_rsus=raw_rows, seconds=round(time.time() - t0, 1))
     name = f"{a.arm}_{a.agg}_rho{a.rho:.2f}_seed{a.seed}.json"; json.dump(res, open(OUT / name, "w"), indent=1)
-    o = res["val"]["pooled_A1A2A5-8+benign"]; t = res["test"]["pooled_A1A2A5-8+benign"]
-    print(f"{name}: val pooled MCC {o['MCC']:.3f} DR {o['DR']:.3f} FPR {o['FPR']:.4f} | test {t['MCC']:.3f} | {res['seconds']} s")
+    o = res["val"]["pooled_A1A2A5-8+benign"]; b = res.get("val_byz", {}).get("pooled_A1A2A5-8+benign")
+    print(f"{name}: val pooled MCC {o['MCC']:.3f} DR {o['DR']:.3f} FPR {o['FPR']:.4f}" + (f" | Byzantine-clock val {b['MCC']:.3f}" if b else "") + f" | {res['seconds']} s")
 if __name__ == "__main__": main()

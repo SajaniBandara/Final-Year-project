@@ -59,7 +59,7 @@ def latched(meta, y_indep):
     """Latched HF label, derived offline from hf_send_gt (no re-run needed)."""
     cache, out = {}, y_indep.copy()
     for i in np.where(np.isin(meta[:, 1], HF))[0]:
-        rsu, av, pct, seed, c0 = (int(x) for x in meta[i])
+        rsu, av, pct, seed, c0 = (int(x) for x in meta[i][:5])
         k = (rsu, av, pct, seed)
         d = cache.get(k)
         if d is None:
