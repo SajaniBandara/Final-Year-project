@@ -134,6 +134,11 @@ uint32_t g_n_comp_override = 0;
 // audit 2026-10-17 (--audit_ctrl_evidence_weighted): poisoned rules each controller actually pushed since the last trust cycle (A1 re-install,
 // A3 flooding, A5/A7 hidden-forwarding install). Read and cleared by ufcr_attempt_unauthorized_flowmod() (routing.cc).
 uint32_t g_cp_push[16] = {0};
+// audit 2026-10-18 (--audit_ctrl_evidence_event): each pushed poisoned FlowMod is endorsed and, if blocked, penalises its signer AT ONCE
+// (ufcr_event_push, routing.cc) instead of at the next 1-s trust tick, so revocation latency is not floored at one cycle.
+bool g_audit_ctrl_evidence_event = false;
+void ufcr_event_push(uint32_t c);
+inline void cp_push_evidence(uint32_t c) { if (c >= 16) return; if (g_audit_ctrl_evidence_event) ufcr_event_push(c); else ++g_cp_push[c]; }
 bool ab12_legitimize     = false;
 // AB8 substitute (plan: "single roadside unit, immediate commitment"): FlowMod commit quorum of 1 instead of f+1.
 bool ab8_single_rsu      = false;

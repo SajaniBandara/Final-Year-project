@@ -117944,6 +117944,27 @@ void calculate_mitigation_latency_metric()
 // eq:endorsed_commit's authorization gate — this only needs to attempt an
 // unauthorized commit and record the outcome, not build a new pipeline.
 // ============================================================
+// audit 2026-10-18 (--audit_ctrl_evidence_event): one pushed poisoned FlowMod through the real endorsement path; if blocked, its signer loses
+// TRUST_DELTA_P_CTRL / |R_c| immediately (one push per RSU = one standard step, as with the per-cycle rule). The 1-s tick below then only
+// handles delay evidence and the reward.
+static uint32_t g_evt_blocked_since_tick[16] = {0};
+void ufcr_event_push(uint32_t c)
+{
+    if (c >= (uint32_t)N_Controllers || c >= 16) return;
+    FlowModEndorsement fake_e;
+    flowmod_collect_endorsements(fake_e, 0xFFFFu, 0xAu + (uint32_t)g_ufcr_unauth_total);
+    size_t chain_len_before = g_rsu_commit_hashes.size();
+    bool committed = bc_commit_flowmod(fake_e);
+    if (committed && g_rsu_commit_hashes.size() > chain_len_before) g_rsu_commit_hashes.pop_back();
+    if (!committed && ab12_legitimize && ab_cap_active() && controller_compromised[c]) { committed = true; g_ufcr_legitimized++; }
+    g_ufcr_unauth_total++;
+    if (committed) return;
+    g_ufcr_blocked++; ++g_evt_blocked_since_tick[c];
+    if (!enable_controller_failover || g_ctrl_revoked[c] || Simulator::Now().GetSeconds() < attack_start_time) return;
+    uint32_t rc = 0; for (uint32_t r = 0; r < (uint32_t)N_RSUs; ++r) if ((uint32_t)rsu_controller_assignment[r] == c) ++rc;
+    ctrl_trust_update_negative_scaled(c, 1.0 / (double)(rc ? rc : 1u));
+}
+
 void ufcr_attempt_unauthorized_flowmod()
 {
     bool is_cp_variant = (active_attack_variant == 0 || active_attack_variant == 2 ||
@@ -117966,6 +117987,10 @@ void ufcr_attempt_unauthorized_flowmod()
         // audit 2026-10-17 (--audit_ctrl_observable): each issued FlowMod is signed by its issuing controller, so a blocked one is attributable
         // to that signer -- the blockchain's view. _issuer[] lists the signer of each issued FlowMod (one per RSU of a compromised controller).
         std::vector<uint32_t> _issuer; std::vector<uint32_t> _blocked_by(N_Controllers, 0);
+        if (g_audit_ctrl_evidence_event) {
+            _k_issue = 0;   // pushes were endorsed and judged as they happened (ufcr_event_push); only the reward decision needs them
+            for (uint32_t _c = 0; _c < (uint32_t)N_Controllers && _c < 16; ++_c) { _blocked_by[_c] = g_evt_blocked_since_tick[_c]; g_evt_blocked_since_tick[_c] = 0; }
+        } else
         if (g_audit_ctrl_evidence_weighted) {
             // audit 2026-10-17: issue exactly the poisoned FlowMods the controllers pushed this cycle (counted at the attack sites), each one signed by its issuer
             for (uint32_t _c = 0; _c < (uint32_t)N_Controllers && _c < 16; ++_c) { for (uint32_t _q = 0; _q < g_cp_push[_c]; ++_q) _issuer.push_back(_c); g_cp_push[_c] = 0; }
@@ -118077,6 +118102,10 @@ void ufcr_attempt_unauthorized_flowmod()
                 if (g_audit_ctrl_observable) {
                     // Observable rule: penalise on a blocked FlowMod SIGNED BY c (AB12's retroactive legitimisation means none is blocked) or on delay
                     // evidence >= f+1; otherwise reward. No controller_compromised[] in the decision.
+                    if (g_audit_ctrl_evidence_event) {   // penalties for blocked FlowMods were applied as they happened
+                        if (delay_evidence) ctrl_trust_update_negative(c);
+                        else if (!(c < _blocked_by.size() && _blocked_by[c] > 0)) ctrl_trust_update_positive(c);
+                    } else
                     if (g_audit_ctrl_evidence_weighted && c < _blocked_by.size() && _blocked_by[c] > 0) {
                         // Evidence-weighted: each blocked FlowMod signed by c costs TRUST_DELTA_P_CTRL / |R_c| (one push per RSU per cycle = today's
                         // penalty); delay evidence still costs one full step. Capped at one revocation's worth per cycle.
@@ -123092,8 +123121,10 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 						// docs/METRICS_DEVIATIONS_FROM_PROPOSAL.md). node_clock_offset()
 						// is the same per-RSU model driving M9's eps_ref, so a
 						// Byzantine-compromised _prev's claim is genuinely corrected here.
+						// audit 2026-10-18 (--audit_ab3_raw_time, AB3 redesign): without the time proof the claim cannot be anchored, so the
+						// forwarder's raw (possibly Byzantine) clock reading is used as is -- by S1/S2 and the LSTM's delay input alike.
 						double _t_claimed_anchored = (_t_claimed > 0.0)
-						    ? (_t_claimed - node_clock_offset(_prev)) : 0.0;
+						    ? (g_audit_ab3_raw_time ? _t_claimed : (_t_claimed - node_clock_offset(_prev))) : 0.0;
 						double _delta_p = (_t_claimed > 0.0)
 						    ? (Now().GetSeconds() - _t_claimed_anchored) : 0.0;
 						bool   _hi_pri    = is_safety_critical_flow[fid];

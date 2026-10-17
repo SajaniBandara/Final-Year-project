@@ -1058,7 +1058,7 @@ inline void cp_attack_tick()
         tcam_refresh_malicious_on_node(rsu_idx);
         uint32_t fake_fid = g_cp_attack_fid_counter++;
         tcam_install_malicious(rsu_idx, rsu_idx, fake_fid); // attacker == victim RSU, same as before
-        if (owning_controller < 16) ++g_cp_push[owning_controller];   // audit: one pushed poisoned FlowMod
+        cp_push_evidence(owning_controller);   // audit: one pushed poisoned FlowMod
     }
 
     double interval = 1.0 / attack_rate_pps;
