@@ -35,6 +35,7 @@ fed = json.load(open(REPO / "lstm_pipeline" / "fed_summary.json")); gth = fed.ge
 per = {int(k): v["theta"] for k, v in fed.get("per_rsu", {}).items() if isinstance(v, dict) and "theta" in v}
 
 D = {s: dict(X=np.load(PRE / f"{s}_X.npy"), y=np.load(PRE / f"{s}_y_indep.npy").astype(np.float32), m=np.load(PRE / f"{s}_meta.npy")) for s in ("train", "val", "test")}
+EVAL_SPLITS = [s for s in ("val", "test") if len(D[s]["y"]) > 0]   # audit: the test split (seed 1) may be absent
 tr = D["train"]; ntr, pos = len(tr["y"]), float(tr["y"].mean())
 print(f"train windows {ntr}, positive rate {pos:.3f}  (attack windows must be present: run the seed 6-8 attack collection first)")
 if pos == 0.0: raise SystemExit("no positive training windows: collect A1-A8 on seeds 6-8 and run preprocessor.py")
@@ -60,7 +61,7 @@ def score(s):
         for i in range(0, len(X), 2048):
             xb = X[i:i + 2048].to(DEV); P.append(model.fc_cls(model.encode(xb)).squeeze(-1).cpu().numpy()); R.append(model.anomaly_score(xb).cpu().numpy())
     return np.concatenate(P), np.concatenate(R)
-S = {s: score(s) for s in D}
+S = {s: score(s) for s in D if len(D[s]["y"]) > 0}   # audit: skip an empty split
 rv = D["val"]["m"][:, 0].astype(int); yv = D["val"]["y"].astype(int); Pv, Rv = S["val"]
 theta = {}
 for r in range(64):
@@ -76,7 +77,7 @@ def decide(s, kind):
     if kind == "bar": return (R > HC_BAR).astype(int)
     return (R > np.array([per.get(x, gth) for x in r])).astype(int)
 res = {}
-for s in ("val", "test"):
+for s in EVAL_SPLITS:
     y = D[s]["y"].astype(int); av = D[s]["m"][:, 1].astype(int); res[s] = {}
     for kind in ("head", "bar", "recon"):
         p = decide(s, kind); out = {}
@@ -89,7 +90,7 @@ best = max(("head", "bar"), key=lambda k: res["val"][k]["pooled_A1A2A5-8+benign"
 res["choice"] = dict(rule="better pooled MCC (A1,A2,A5-A8 + benign) on validation seeds 2,3", chosen=best, hc_bar=HC_BAR, alpha=ALPHA, floor=FLOOR)
 json.dump(res, open(REPO / "lstm_pipeline" / "cls_event_results.json", "w"), indent=1)
 ck["weights"] = model.state_dict(); torch.save(ck, MODELS / "global.pt")
-for s in ("val", "test"):
+for s in EVAL_SPLITS:
     print(f"--- {s}")
     for kind in ("head", "bar", "recon"):
         o = res[s][kind]["pooled_A1A2A5-8+benign"]; print(f"  {kind:5s} pooled MCC {o['MCC']:.3f}  DR {o['DR']:.3f}  FPR {o['FPR']:.4f}")
