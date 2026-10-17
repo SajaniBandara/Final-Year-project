@@ -142992,26 +142992,28 @@ void seed_routing_test_tables()
 // Audit prototype: witness evaluation on OVERHEARD frames only (PACKET_OTHERHOST). Identical check to the witness block in MacRx:
 // a frame from X addressed to a node that is none of the next hops X signed for this packet is evidence against X. The overhearing
 // node does nothing else with the frame (no forwarding, no delivery, no detection pipeline).
-bool AuditPromiscWitness (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t, const Address&, const Address&, NetDevice::PacketType type)
+void AuditPromiscWitness (Ptr<NetDevice> dev, Ptr<const Packet> pkt, uint16_t, const Address&, const Address&, NetDevice::PacketType type)
 {
-	if (!g_audit_promisc_witness || type != NetDevice::PACKET_OTHERHOST) return true;
-	if (!(g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack))) return true;   // same gate as the MacRx witness block
+	static uint64_t _calls[6] = {0,0,0,0,0,0}; if ((int)type < 6) ++_calls[(int)type];
+	static bool _reg = false; if (!_reg) { _reg = true; std::atexit ([] { std::cout << "[AUDIT-PROMISC-TYPES] host=" << _calls[1] << " bcast=" << _calls[2] << " mcast=" << _calls[3] << " otherhost=" << _calls[4] << std::endl; }); }
+	if (!g_audit_promisc_witness || type != NetDevice::PACKET_OTHERHOST) return;
+	if (!(g_audit_no_oracle && (present_active_hf_attack || present_passive_hf_attack))) return;   // same gate as the MacRx witness block
 	CustomDataUnicastTag_ModifiedRouting tag;
-	if (!pkt->PeekPacketTag (tag)) return true;
+	if (!pkt->PeekPacketTag (tag)) return;
 	const uint32_t nid = dev->GetNode ()->GetId ();
-	if (nid < (uint32_t)N_Controllers) return true;
+	if (nid < (uint32_t)N_Controllers) return;
 	const uint32_t me = nid - N_Controllers;
-	if (me >= (uint32_t)(N_Vehicles + N_RSUs)) return true;
+	if (me >= (uint32_t)(N_Vehicles + N_RSUs)) return;
 	++g_audit_promisc_frames;
 	const uint32_t wi = tag.Getintended_recipient (), prev = tag.Getprevious_senderId (), pid = tag.GetpacketId (), fid = tag.GetflowId ();
-	if (wi == me || wi == UINT32_MAX || wi >= (uint32_t)total_size || prev >= (uint32_t)total_size || prev == me) return true;
-	if (!hop_proof_fails_peek (wi, prev, pid, fid & 0xFFFFu)) return true;
+	if (wi == me || wi == UINT32_MAX || wi >= (uint32_t)total_size || prev >= (uint32_t)total_size || prev == me) return;
+	if (!hop_proof_fails_peek (wi, prev, pid, fid & 0xFFFFu)) return;
 	const uint32_t tgt = hf_gt_attribution_node (prev);
-	if (tgt == UINT32_MAX) return true;
+	if (tgt == UINT32_MAX) return;
 	++g_audit_promisc_alerts;
 	hf_note_reporter (tgt, me);
 	witness_submit_duplication_alert (me, tgt, pid, fid, wi, me);
-	return true;
+	return;
 }
 
 int main(int argc, char *argv[])
@@ -145546,9 +145548,11 @@ if (architecture == 3 && N_Vehicles > 0)
  
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/MonitorSnifferRx", MakeCallback (&Rx) );
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/MacRx", MakeCallback (&MacRx) );
-  if (g_audit_promisc_witness)   // audit prototype: promiscuous overhearing on the data-channel devices
-      for (uint32_t _i = 0; _i < wifidevices.GetN (); ++_i)
-          if (Ptr<WifiNetDevice> _wd = DynamicCast<WifiNetDevice> (wifidevices.Get (_i))) _wd->SetPromiscReceiveCallback (MakeCallback (&AuditPromiscWitness));
+  if (g_audit_promisc_witness)   // audit prototype: promiscuous overhearing on EVERY WiFi device of every node (data and copies travel on several 802.11p channels)
+      for (NodeList::Iterator _n = NodeList::Begin (); _n != NodeList::End (); ++_n)
+          for (uint32_t _d = 0; _d < (*_n)->GetNDevices (); ++_d)
+              if (DynamicCast<WifiNetDevice> ((*_n)->GetDevice (_d)))
+                  (*_n)->RegisterProtocolHandler (MakeCallback (&AuditPromiscWitness), 0, (*_n)->GetDevice (_d), true);
   if (g_audit_promisc_witness) std::atexit ([] { std::cout << "[AUDIT-PROMISC] overheard_frames=" << g_audit_promisc_frames << " witness_alerts=" << g_audit_promisc_alerts << std::endl; });
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/MacTx", MakeCallback (&MacTx) );
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/ns3::RegularWifiMac/DcaTxop/Queue/Enqueue",MakeCallback (&Enqueue));
