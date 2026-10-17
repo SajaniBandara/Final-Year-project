@@ -491,6 +491,9 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
+bool   g_audit_revoke_flush           = false; // audit 2026-10-17: revocation flushes the revoked controller's rules from reassigned RSUs; M4 counts act-after-containment as uncontained
+bool   g_audit_ctrl_observable        = false; // audit 2026-10-17: controller trust penalty from blocked FlowMods signed by that controller (routing.cc UFCR)
+bool   g_audit_s3_observable          = false; // audit 2026-10-17: S3 f_unauth from observable PACKET_IN-solicited endorsement (tcam_attack_helper.h)
 double g_audit_lstm_gate_hold         = 0.0;   // audit 2026-10-17: seconds the S3/S4 LSTM gate is held after the RSU's own S3/S4 fired (lrad.h)
 double g_audit_lstm_hc_theta          = -1.0;  // audit 2026-10-17: >0 overrides LSTM_HC_THETA (bar threshold)
 
@@ -2232,9 +2235,23 @@ inline void ctrl_trust_update_negative(uint32_t ctrl) {
 // M5 completion handler — fires when the ControllerRevoked broadcast reaches
 // RSU r. Applies the failover target chosen at revocation time (eq:ctrl_failover
 // arg-min over C_trusted(t)\{c_i}) and stamps t_reassign^(k) for eq:l_failover.
+inline void tcam_flush_revoked(uint32_t rsu_node);   // tcam_attack_helper.h
+extern double cp_poisoned_flowmod_delay[];
+extern bool active_hf_malicious_nodes[];
+extern bool passive_hf_malicious_nodes[];
 inline void ctrl_complete_rsu_reassign(uint32_t r, uint32_t best,
                                        uint32_t revoked_ctrl, double t_revoke) {
     rsu_controller_assignment[r] = (int)best;
+    // audit 2026-10-17 (--audit_revoke_flush): re-attaching to the new controller replaces the revoked controller's rules on this RSU. Before,
+    // nothing was removed: A1's poisoned delay, A3's injected TCAM rules and A5/A7's hidden-forwarding rules kept acting after "containment".
+    if (g_audit_revoke_flush) {
+        const uint32_t rn = N_Vehicles + r;
+        if (rn < (uint32_t)total_size) {
+            if (active_attack_variant == 0) cp_poisoned_flowmod_delay[rn] = 0.0;                                   // A1
+            if (active_attack_variant == 2) tcam_flush_revoked(rn);                                                // A3
+            if (active_attack_variant == 4 || active_attack_variant == 6) active_hf_malicious_nodes[rn] = passive_hf_malicious_nodes[rn] = false;   // A5/A7
+        }
+    }
     ++g_failover_reassigned;
     double lat_ms = (ns3::Simulator::Now().GetSeconds() - t_revoke) * 1000.0;
     if (lat_ms > g_failover_max_ms) g_failover_max_ms = lat_ms;
@@ -3043,6 +3060,9 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("dw_mark_suspect",               "FPR fix 2 (2026-09-01): mark the SUSPECT (prev_sender) in the M1 "
                                                   "window grid instead of the observing RSU, matching the 2026-08-22 "
                                                   "fix already applied to score_primary. Measurement-only", dw_mark_suspect);
+    cmd.AddValue("audit_revoke_flush", "audit: flush the revoked controller's rules at reassignment; M4 counts acting after containment as uncontained", g_audit_revoke_flush);
+    cmd.AddValue("audit_ctrl_observable", "audit: controller penalty attributed to the signer of each blocked FlowMod (no compromise flag)", g_audit_ctrl_observable);
+    cmd.AddValue("audit_s3_observable", "audit: S3 f_unauth = FlowMod not solicited by any PACKET_IN (no fid-range oracle)", g_audit_s3_observable);
     cmd.AddValue("audit_lstm_gate_hold", "audit: hold the S3/S4 LSTM gate W s after the RSU's own S3/S4 fired (0 = off)", g_audit_lstm_gate_hold);
     cmd.AddValue("audit_lstm_rule", "audit: LSTM decision rule 0 unchanged, 1 head, 2 bar, 3 head OR bar", g_audit_lstm_rule);
     cmd.AddValue("audit_lstm_hc_theta", "audit: bar threshold override (>0)", g_audit_lstm_hc_theta);

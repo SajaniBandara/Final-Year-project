@@ -1,4 +1,5 @@
 #include <set>
+#include <unordered_set>
 #ifndef TCAM_ATTACK_HELPER_H
 #define TCAM_ATTACK_HELPER_H
 
@@ -378,6 +379,18 @@ inline bool tcam_flow_is_legit(uint32_t original_fid) {
 // ML-DSA endorsement crypto cost is measured at the dedicated T_consensus commit site
 // (routing.cc); here we only need the authorization OUTCOME for the S3 detector, so we
 // replicate the quorum decision without re-running f+1 signatures per install.
+// audit 2026-10-17 (--audit_s3_observable, decision 44): the fid-range test above (tcam_flow_is_legit: attacker fids >= 1e6) is
+// attacker bookkeeping, not something an RSU can see. Observable endorsement instead: an honest RSU endorses a FlowMod iff it
+// answers a PACKET_IN that some RSU actually raised for that flow (reactive SDN). Benign installs and the data-plane attacker's
+// spoofed packets (A4) raise PACKET_INs; a compromised controller's pushed rules (A3) answer none.
+static std::unordered_set<uint64_t> g_pin_solicited;   // key = (id space << 32) | id: space 0 = get_actual_flow_id(), 1 = get_or_create_ip_flow_id()
+inline uint64_t pin_key(uint32_t space, uint32_t id) { return ((uint64_t)space << 32) | id; }
+inline bool tcam_flowmod_authorized_obs(uint64_t flow_key) {
+    uint32_t f_plus_1  = (N_RSUs > 0) ? ((N_RSUs - 1) / 3) + 1 : 1;
+    uint32_t quorum    = ab8_single_rsu ? 1u : f_plus_1;
+    uint32_t endorsers = g_pin_solicited.count(flow_key) ? (uint32_t)N_RSUs : byz_rsu_effective();
+    return !(enable_endorsement_requirement && endorsers < quorum);
+}
 inline bool tcam_flowmod_authorized(uint32_t original_fid) {
     // Same endorsement result as bc_commit_flowmod (supervisor 2026-10-08, AB8): a legitimate flow is endorsed by every
     // honest RSU; an attacker's FlowMod only by the Byzantine RSUs (byz_rsu_effective(), default f=21). The quorum is f+1
@@ -453,6 +466,7 @@ inline void tcam_install(uint32_t node_id, uint32_t original_fid)
     // f_unauth (eq:unauth_flowmod): pre-install endorsement check. Legit flows are in
     // the endorsed policy set -> authorized. Reads the flow registry, not is_malicious.
     e.authorized       = tcam_flowmod_authorized(original_fid);
+    if (g_audit_s3_observable) { g_pin_solicited.insert(pin_key(0, actual_fid)); e.authorized = tcam_flowmod_authorized_obs(pin_key(0, actual_fid)); }   // this install answers its PACKET_IN
     g_tcam_table.push_back(e);
     g_tcam_rule_count[node_id]++;
     g_packetin_count[node_id]++;   // this install was triggered by a table miss -> PACKET_IN (eq:sig_s4 λ_PI)
@@ -589,6 +603,19 @@ inline void tcam_refresh_malicious_on_node(uint32_t node_id)
 //   tcam_snapshots_<mode>.csv  — one row per (node, flow) per second
 //   tcam_occupancy_<mode>.csv  — one row per node per second (rule count,
 //                                 cumulative TABLE_FULL rejections)
+// audit 2026-10-17 (--audit_revoke_flush): remove the attacker-installed rules a revoked controller pushed to this RSU (attack mechanics: the
+// new controller's table does not contain them). is_malicious marks exactly those pushed rules here; detection never reads it.
+inline void tcam_flush_revoked(uint32_t rsu_node)
+{
+    size_t before = g_tcam_table.size(); uint32_t removed = 0;
+    g_tcam_table.erase(std::remove_if(g_tcam_table.begin(), g_tcam_table.end(), [&](const TcamEntry& e) {
+        const bool kill = e.node_id == rsu_node && e.is_malicious;
+        if (kill && e.counts_capacity) ++removed;
+        return kill; }), g_tcam_table.end());
+    if (g_tcam_rule_count[rsu_node] >= removed) g_tcam_rule_count[rsu_node] -= removed; else g_tcam_rule_count[rsu_node] = 0;
+    std::cout << "[REVOKE-FLUSH] RSU " << rsu_node << " removed " << (before - g_tcam_table.size()) << " pushed rules at t=" << Simulator::Now().GetSeconds() << "s\n";
+}
+
 inline void tcam_snapshot_dump()
 {
     tcam_evict_expired();
@@ -885,6 +912,10 @@ inline void tcam_install_malicious(uint32_t node_id, uint32_t target_rsu_node_id
     // registry -> 0 honest endorsers -> NOT committed under AB8 -> unauthorized.
     // Derived from fid provenance via the same observable predicate as legit installs.
     e.authorized     = tcam_flowmod_authorized(fake_fid);
+    if (g_audit_s3_observable) {
+        if (active_attack_variant == 3) g_pin_solicited.insert(pin_key(1, visible_fid));   // A4: the spoofed packet raised a PACKET_IN, an honest controller answers it
+        e.authorized = tcam_flowmod_authorized_obs(pin_key(1, visible_fid));              // A3: pushed by the compromised controller, no PACKET_IN
+    }
     // AB12: the owning compromised controller retroactively legitimises its own FlowMod -> f_unauth = 0 for this entry
     // (S3 gates on f_unauth), so it also stops counting as unauthorised.
     if (ab12_legitimize && ab_cap_active()) {
@@ -958,7 +989,8 @@ inline void dp_attack_tick_for(uint32_t attacker_node)
     // now (same lookup real packet forwarding/escalation uses), instead of
     // stuffing the entry into the attacker's own TCAM slot.
     uint32_t rsu_local_idx = lookup_vehicle_associated_rsu_local_idx(attacker_node);
-    if (rsu_local_idx < N_RSUs)
+    // audit 2026-10-17 (Hydra): the data-plane dwell window applied to A2/A6/A8 but never to A4, so Hydra's axes were inert on A4.
+    if (rsu_local_idx < N_RSUs && hydra_window_try(attacker_node))
     {
         uint32_t target_rsu_node_id = N_Vehicles + rsu_local_idx;
         // Keep this attacker's already-installed rules on the target RSU alive,

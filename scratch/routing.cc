@@ -117846,6 +117846,10 @@ void calculate_mitigation_latency_metric()
         // Only count nodes that have both timestamps set
         if (enable_corrected_lmit && _declared_attacker && onset > 0.0 && q_ts == 0.0)
             ++g_lmit_uncontained_n;   // acted, never contained: latency unbounded (reported via lmit_inf)
+        // audit 2026-10-17 (--audit_revoke_flush): a declared attacker whose FIRST action comes after its containment was not contained at all
+        // (it used to fall through every branch and vanish from M4).
+        if (g_audit_revoke_flush && enable_corrected_lmit && _declared_attacker && onset > 0.0 && q_ts > 0.0 && onset > q_ts)
+            ++g_lmit_uncontained_n;
         if (onset > 0.0 && q_ts > onset)
         {
             double lmit = q_ts - onset;  // seconds
@@ -117935,7 +117939,9 @@ void ufcr_attempt_unauthorized_flowmod()
 {
     bool is_cp_variant = (active_attack_variant == 0 || active_attack_variant == 2 ||
                           active_attack_variant == 4 || active_attack_variant == 6);
-    if (is_cp_variant)
+    // audit 2026-10-17: with --audit_all_detectors the controller-trust evaluation below runs in every run (no variant gate); FlowMod issuance
+    // stays the CP attack's own mechanics (no issuance outside CP variants).
+    if (is_cp_variant || g_audit_all_detectors)
     {
         // Build 1 (B5, supervisor 2026-10-16): M11 counts the poisoned FlowMods the compromised controllers ACTUALLY issue, each one put through the real endorsement path
         // (flowmod_collect_endorsements + bc_commit_flowmod): one per RSU whose controller is compromised, per second, from the attack start. The earlier version
@@ -117946,7 +117952,13 @@ void ufcr_attempt_unauthorized_flowmod()
             if (Simulator::Now().GetSeconds() >= attack_start_time)
                 for (uint32_t _r = 0; _r < (uint32_t)N_RSUs && _r < 300; _r++) { uint32_t _c = rsu_controller_assignment[_r]; if (_c < (uint32_t)N_Controllers && controller_compromised[_c]) ++_k_issue; }
         }
+        if (!is_cp_variant) _k_issue = 0;
         uint32_t _blocked_now = 0;
+        // audit 2026-10-17 (--audit_ctrl_observable): each issued FlowMod is signed by its issuing controller, so a blocked one is attributable
+        // to that signer -- the blockchain's view. _issuer[] lists the signer of each issued FlowMod (one per RSU of a compromised controller).
+        std::vector<uint32_t> _issuer; std::vector<uint32_t> _blocked_by(N_Controllers, 0);
+        if (is_cp_variant && g_ufcr_per_rsu && Simulator::Now().GetSeconds() >= attack_start_time)
+            for (uint32_t _r = 0; _r < (uint32_t)N_RSUs && _r < 300; _r++) { uint32_t _c = rsu_controller_assignment[_r]; if (_c < (uint32_t)N_Controllers && controller_compromised[_c]) _issuer.push_back(_c); }
         for (uint32_t _k = 0; _k < _k_issue; ++_k)
         {
         FlowModEndorsement fake_e; // unauthorized content: honest RSUs reject, Byzantine (<= f) endorse
@@ -117963,7 +117975,7 @@ void ufcr_attempt_unauthorized_flowmod()
                 if (controller_compromised[_c]) { committed = true; g_ufcr_legitimized++; break; }
         }
         g_ufcr_unauth_total++;
-        if (!committed) { g_ufcr_blocked++; ++_blocked_now; }
+        if (!committed) { g_ufcr_blocked++; ++_blocked_now; if (_k < _issuer.size()) ++_blocked_by[_issuer[_k]]; }
         }
         const bool committed = (_blocked_now == 0);     // controller trust below: conflict evidence if any issued FlowMod was blocked this second
         if (CRYPTO_DEBUG_LOG)
@@ -118048,6 +118060,12 @@ void ufcr_attempt_unauthorized_flowmod()
                 // AB12: penalties against a compromised controller are cancelled once it can
                 // retroactively legitimise (its own FlowMods are never "conflicting evidence").
                 const bool ab12_cancel = ab12_legitimize && ab_cap_active() && controller_compromised[c];
+                if (g_audit_ctrl_observable) {
+                    // Observable rule: penalise on a blocked FlowMod SIGNED BY c (AB12's retroactive legitimisation means none is blocked) or on delay
+                    // evidence >= f+1; otherwise reward. No controller_compromised[] in the decision.
+                    if ((c < _blocked_by.size() && _blocked_by[c] > 0) || delay_evidence) ctrl_trust_update_negative(c);
+                    else ctrl_trust_update_positive(c);
+                } else
                 if (((controller_compromised[c] && !committed) || delay_evidence) && !ab12_cancel)
                     ctrl_trust_update_negative(c);
                 else if (!controller_compromised[c])

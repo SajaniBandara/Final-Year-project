@@ -139,11 +139,32 @@ inline void ev_init(const std::string& path, int variant = -1)
 // Called on every event; flushes completed cycles so memory stays bounded.
 inline void ev_tick() { ev_flush_before(ev_cycle()); }
 
+// audit 2026-10-17 (decision 44, time-to-detection at packet level): the first attack action of each scored node and, per alarm source,
+// the first alarm on it at or after that action, in simulation seconds (us resolution). Rows TTDA <t> and TTDL <bit>:<t>; one each, so cheap.
+inline void ev_misc(uint32_t node, const char* kind, const std::string& value);
+static std::map<uint32_t, double> g_ttd_act;
+static std::map<uint64_t, bool>   g_ttd_alm_done;
+inline void ev_ttd_act(uint32_t node)
+{
+    if (g_ttd_act.count(node)) return;
+    const double t = ns3::Simulator::Now().GetSeconds(); g_ttd_act[node] = t;
+    std::ostringstream o; o.precision(6); o << std::fixed << t; ev_misc(node, "TTDA", o.str());
+}
+inline void ev_ttd_alarm(uint32_t node, uint32_t src_bit)
+{
+    if (!g_ttd_act.count(node)) return;
+    const uint64_t k = ((uint64_t)node << 32) | src_bit;
+    if (g_ttd_alm_done.count(k)) return;
+    g_ttd_alm_done[k] = true;
+    std::ostringstream o; o.precision(6); o << src_bit << ":" << std::fixed << ns3::Simulator::Now().GetSeconds(); ev_misc(node, "TTDL", o.str());
+}
+
 // An attack action reached an honest node. `node` is the scored node (victim / covering RSU).
 inline void ev_act(uint32_t node)
 {
     if (!g_ev_enabled) return;
     ev_tick(); g_ev_cells[{ev_cycle(), (int32_t)node}].act++;
+    ev_ttd_act(node);
 }
 
 // A detector raised an alarm on `node` (scored node). bitmask = DetectionSource bit.
@@ -153,6 +174,7 @@ inline void ev_alarm(uint32_t node, uint32_t src_bit, int window_cycles)
     ev_tick();
     EvCell& e = g_ev_cells[{ev_cycle(), (int32_t)node}];
     if (window_cycles > 1) e.alm10 |= src_bit; else e.alm1 |= src_bit;
+    ev_ttd_alarm(node, src_bit);
 }
 
 // Raw flag firing (counted before any ablation gate where the call site allows it).

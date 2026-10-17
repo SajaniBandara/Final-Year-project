@@ -43,7 +43,7 @@ def mcc(tp, fp, fn, tn):
 def parse(path):
     ev = dict(act=defaultdict(int), alm=defaultdict(list), qua={}, fire=defaultdict(lambda: defaultdict(int)),
               wit=defaultdict(int), atk=set(), commit="", last_cycle=0, qua_events=defaultdict(list),
-              state=defaultdict(int), dec=defaultdict(lambda: defaultdict(int)), variant=-1, uv={}, m4={}, quax={}, td={}, rev={}, ctrlc={}, cfg={})
+              state=defaultdict(int), dec=defaultdict(lambda: defaultdict(int)), variant=-1, uv={}, m4={}, quax={}, td={}, rev={}, ctrlc={}, cfg={}, ttda={}, ttdl=defaultdict(dict))
     for line in open(path):
         line = line.strip()
         if line.startswith("# commit="):
@@ -81,6 +81,9 @@ def parse(path):
             a, b, d = val.split(":"); ev["m4"][n] = (float(a), float(b), float(d))
         elif kind == "DEC":
             b, k = val.split(":"); ev["dec"][c][int(b)] += int(k)
+        elif kind == "TTDA": ev["ttda"][n] = float(val)                    # audit 2026-10-17: first attack action (s)
+        elif kind == "TTDL":
+            b, t = val.split(":"); ev["ttdl"][n][int(b)] = float(t)          # first alarm per source at/after it (s)
     return ev
 
 
@@ -193,6 +196,23 @@ def check_same_positives(named_scores):
     ref_name, ref = next(iter(named_scores.items()))
     bad = [(n, s["TPFN"]) for n, s in named_scores.items() if s["TPFN"] != ref["TPFN"]]
     return (len(bad) == 0), dict(reference=(ref_name, ref["TPFN"]), differing=bad)
+
+
+def time_to_detection_ms(ev, n_veh, n_rsu, alarm_mask=None):
+    """Packet-level time to detection (audit 2026-10-17, decision 44): for every scored RSU with an attack action, milliseconds from its FIRST attack
+    action to the first alarm (from a source in alarm_mask) raised on it at or after that action. Needs a build that logs TTDA/TTDL rows."""
+    if alarm_mask is None:
+        lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF
+        alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
+    ttd, n_att = [], 0
+    for n, t0 in ev.get("ttda", {}).items():
+        if not (n_veh <= n < n_veh + n_rsu): continue
+        n_att += 1
+        ts = [t for b, t in ev["ttdl"].get(n, {}).items() if b & alarm_mask]
+        if ts: ttd.append(1000.0 * (min(ts) - t0))
+    ttd.sort()
+    med = (ttd[len(ttd) // 2] if len(ttd) % 2 else 0.5 * (ttd[len(ttd) // 2 - 1] + ttd[len(ttd) // 2])) if ttd else float("nan")
+    return dict(n_attackers=n_att, n_detected=len(ttd), median_ms=med, mean_ms=(sum(ttd) / len(ttd) if ttd else float("nan")), undetected=n_att - len(ttd))
 
 
 def time_to_detection(ev, n_veh, n_rsu, alarm_mask=None, warmup=WARMUP_S):

@@ -667,6 +667,17 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
         total_on_path * attack_percentage / 100.0);
     if (num_to_compromise > total_on_path)
         num_to_compromise = total_on_path;
+    // audit 2026-10-17 (Hydra, decision 44): with --hydra_dwell and --n_compromised_controllers=K the control-plane HF attackers (A5/A7)
+    // are exactly the on-path RSUs owned by the K compromised controllers -- a compromised controller poisons every RSU it serves -- so the
+    // K axis acts on A5/A7 (it was inert: the pool ignored controllers). Other experiments unchanged.
+    if (is_cp && g_hydra_dwell && g_n_comp_override > 0)
+    {
+        std::vector<uint32_t> owned;
+        for (uint32_t n : on_path_nodes)
+            if (n >= (uint32_t)N_Vehicles && n < (uint32_t)(N_Vehicles + N_RSUs) &&
+                controller_compromised[rsu_controller_assignment[n - N_Vehicles]]) owned.push_back(n);
+        on_path_nodes = owned; total_on_path = (uint32_t)owned.size(); num_to_compromise = total_on_path;
+    }
 
     std::cout << "[HF SCALE] " << total_on_path << " on-path node(s) found."
               << " attack_percentage=" << attack_percentage << "%"

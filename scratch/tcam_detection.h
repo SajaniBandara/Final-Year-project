@@ -223,7 +223,9 @@ inline TcamCycleMetrics ComputeTcamDetection(
                 // assuming f_unauth already implies it) so the two conjuncts stay
                 // separately auditable even if the endorsement mechanism later becomes
                 // attack-aware (docs/PENDING_FIXES.md) and the two could diverge.
-                const bool no_active_flow =
+                // audit 2026-10-17: g_tcam_installed is filled only by the legitimate install path (an oracle); with --audit_s3_observable the
+                // conjunct is dropped -- every benign rule answers a PACKET_IN and is endorsed, so f_unauth alone separates pushed rules.
+                const bool no_active_flow = g_audit_s3_observable ||
                     (g_tcam_installed.count(std::make_pair(entry.flow_id, entry.node_id)) == 0);
                 if (no_active_flow) ++unauth_orphan_count;
             }
