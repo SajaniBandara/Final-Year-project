@@ -30,6 +30,9 @@ def cmd(j):
     if j["mode"] == "cl": c.append("--enable_quarantine_enforcement=1")
     if j.get("ablates_crypto"): c.append("--disable_crypto=1")
     if j["attack"] in (1, 2) and j["arm"] != "tap": c.append("--dw_mark_suspect=1")
+    # Supervisor audit 2026-10-17 (AB1): the detection comparison runs with the RSU evaluation delay off, so both arms see the same attack;
+    # the closed-loop AB1 twins keep it (M6, the OBU stage's latency benefit).
+    if j["arm"] == "ab1" and j["mode"] == "do": c.append("--rsu_eval_us=0")
     return c + list(j.get("extra", []))
 
 def complete(j, commit):

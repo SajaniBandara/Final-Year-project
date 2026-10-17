@@ -87,6 +87,19 @@ def parse(path):
     return ev
 
 
+# Supervisor audit 2026-10-17/18 (decisions 42 and the 2026-10-18 corroboration call): every detector runs in every run, and each paper scores M1 on
+# ITS OWN signature family against its matched baseline. Delay (A1, A2): S1, S2 and the LSTM alarms that S1/S2 corroborate (LSTM_D). Flow table
+# (A3, A4): S3, S4 and the LSTM alarms that S3/S4 corroborate (LSTM_T). Hidden forwarding (A5-A8): S5-S8, R_anom, the LSTM (any-rule
+# corroboration); witness alarms for A7/A8 only. Benign runs: every MOBIGUARD detector. AUDIT_SCORING=system restores system-level scoring.
+AUDIT_SCORING = os.environ.get("AUDIT_SCORING", "family")
+def _b(*names): return sum(1 << FLAG_NAMES.index(x) for x in names)
+def family_mask(variant):
+    if variant in (0, 1): return _b("S1", "S2", "LSTM_D")
+    if variant in (2, 3): return _b("S3", "S4", "LSTM_T")
+    if variant in (4, 5): return _b("S5", "S6", "S7", "S8", "LSTM", "R_ANOM")
+    if variant in (6, 7): return _b("S5", "S6", "S7", "S8", "LSTM", "R_ANOM", "WIT_DA", "WIT_NFA")
+    return None
+
 def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quarantine=False, alarm_mask=None, hf_label="auto"):
     T = total_cycles if total_cycles is not None else ev["last_cycle"] + 1
     if alarm_mask is None:
@@ -95,6 +108,7 @@ def score(ev, n_veh, n_rsu, total_cycles=None, warmup=WARMUP_S, stop_after_quara
         lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF      # MOBIGUARD's own score never contains a baseline's alarms (SFTO rides in the A3/A4 LRAD run)
         c_ = ev.get("cfg", {})
         if str(c_.get("tap", "0")) == "1" and str(c_.get("lrad_obu", "0")) == "0": alarm_mask = 1 << 14   # an isolated TAP run (LRAD off) is scored on TAP alone; TAP riding in a full run is scored by mask
+        elif AUDIT_SCORING == "family" and family_mask(ev.get("variant", -1)) is not None: alarm_mask = family_mask(ev.get("variant", -1))
         else: alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
     if hf_label == "auto" and AUDIT_HF_LABEL:
         hf_label = AUDIT_HF_LABEL
@@ -201,6 +215,8 @@ def check_same_positives(named_scores):
 def time_to_detection_ms(ev, n_veh, n_rsu, alarm_mask=None):
     """Packet-level time to detection (audit 2026-10-17, decision 44): for every scored RSU with an attack action, milliseconds from its FIRST attack
     action to the first alarm (from a source in alarm_mask) raised on it at or after that action. Needs a build that logs TTDA/TTDL rows."""
+    if alarm_mask is None and AUDIT_SCORING == "family" and family_mask(ev.get("variant", -1)) is not None:
+        alarm_mask = family_mask(ev.get("variant", -1))
     if alarm_mask is None:
         lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF
         alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
@@ -219,6 +235,8 @@ def time_to_detection(ev, n_veh, n_rsu, alarm_mask=None, warmup=WARMUP_S):
     """Time to detection (supervisor 2026-10-16, A6): for every attacker RSU node (a node with at least one attack action), cycles from its FIRST attack action to the
     first TRUE alarm, i.e. an alarm (window w raised at cycle c covers c-w+1..c) whose window contains a cycle in which the node acted. Alarms before the first action
     are false and do not count. Returns dict(n_attackers, n_detected, median, mean, undetected). Cycles are routing cycles (1 s)."""
+    if alarm_mask is None and AUDIT_SCORING == "family" and family_mask(ev.get("variant", -1)) is not None:
+        alarm_mask = family_mask(ev.get("variant", -1))
     if alarm_mask is None:
         lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF
         alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)

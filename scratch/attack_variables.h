@@ -136,7 +136,7 @@ uint32_t g_n_comp_override = 0;
 uint32_t g_cp_push[16] = {0};
 // audit 2026-10-18 (--audit_ctrl_evidence_event): each pushed poisoned FlowMod is endorsed and, if blocked, penalises its signer AT ONCE
 // (ufcr_event_push, routing.cc) instead of at the next 1-s trust tick, so revocation latency is not floored at one cycle.
-bool g_audit_ctrl_evidence_event = false;
+bool g_audit_ctrl_evidence_event = true;   // Supervisor audit 2026-10-18: ON by default
 void ufcr_event_push(uint32_t c);
 inline void cp_push_evidence(uint32_t c) { if (c >= 16) return; if (g_audit_ctrl_evidence_event) ufcr_event_push(c); else ++g_cp_push[c]; }
 bool ab12_legitimize     = false;

@@ -14,15 +14,22 @@ P5 = [20, 40, 60, 80, 100]
 def J(cfg, a, p):
     sp, comp = CONFIGS[cfg]
     tag = f"hy_{cfg}_A{a}_p{p}" if a else f"hy_{cfg}_benign"
-    extra = ["--hydra_dwell=1", f"--hydra_compromise={comp}", f"--hydra_speed_kmh={sp}", "--enable_quarantine=0"] + (["--ab_compromise_model=1"] if comp else [])
+    extra = ["--hydra_dwell=1", f"--hydra_compromise={comp}", f"--hydra_speed_kmh={sp}", "--enable_quarantine=0", "--attack_start_time=46"] + (["--ab_compromise_model=1"] if comp else [])   # audit: attack after the 45 s warm-up
     return dict(tag=tag, paper="Hydra", exp="hy", cfg=f"{cfg}_A{a}_p{p}", arm="nodef", mode="do", attack=a, pct=p, speed=sp,
                 trace=f"mobility_manhattan_v{sp}.tcl", extra=extra, hydra_cfg=cfg)
 def jobs():
     L = []
     for cfg in CONFIGS:
         L.append(J(cfg, 0, 0))
-        for a in range(1, 9):
-            for p in P5: L.append(J(cfg, a, p))
+        # Supervisor audit 2026-10-17: control-plane variants are swept over K compromised controllers -- the SAME K in all four configs, with the
+        # compromise model on so the K controllers exist -- and data-plane variants over p <= 30 %.
+        for a in (1, 3, 5, 7):
+            for K in (1, 2, 3, 4):
+                j = J(cfg, a, 40); j["tag"] = f"hy_{cfg}_A{a}_K{K}"; j["cfg"] = f"{cfg}_A{a}_K{K}"; j["K"] = K
+                j["extra"] = j["extra"] + [f"--n_compromised_controllers={K}"] + ([] if "--ab_compromise_model=1" in j["extra"] else ["--ab_compromise_model=1"])
+                L.append(j)
+        for a in (2, 4, 6, 8):
+            for p in (5, 10, 20, 30): L.append(J(cfg, a, p))
     return L
 def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument("--count", action="store_true"); ap.add_argument("--smoke", action="store_true")

@@ -45,7 +45,7 @@ opt = torch.optim.Adam(model.fc_cls.parameters(), lr=1e-3); lf = nn.BCELoss(redu
 w = torch.tensor([(1 - pos) / max(pos, 1e-6)], device=DEV)
 # audit 2026-10-17 (supervisor: fine-tune the head for the variants it under-serves): MOBIGUARD_VARIANT_BALANCE=1 gives every attack variant the
 # same total weight among the positive windows (A3/A4's state label makes them dominate otherwise). Benign/negative windows keep weight 1.
-VB = os.environ.get("MOBIGUARD_VARIANT_BALANCE", "0") == "1"
+VB = os.environ.get("MOBIGUARD_VARIANT_BALANCE", "1") == "1"   # Supervisor audit 2026-10-17: ON by default
 if VB:
     av_tr = tr["m"][:, 1].astype(int); ypos = tr["y"] > 0.5; vw = np.ones(ntr, np.float32)
     vs = sorted(set(av_tr[ypos].tolist())); tot = float(ypos.sum())

@@ -17,7 +17,9 @@ P5 = [20, 40, 60, 80, 100]; NS = [100, 160, 220, 280, 340, 400]; WIT = ["--witne
 # S1 jitter suppression ON (OFF raises 4.3 % S1 false alarms per node-cycle there), SFTO theta matched to LRAD's benign rate (1.08 %), TAP margin
 # unchanged (the same grid point matches LRAD at 0.93 %).
 MANH_CAL = ["--tcam_util_thresh=0.13", "--sfto_theta=0.2", "--tap_margin=0.0056234"]
-LAYER = {"nocrypto": ["--nocrypto_mode=1"], "nolstm": ["--nolstm_mode=1", f"--feature_p99_file={P99}"],
+# Supervisor audit 2026-10-17: No-LSTM = the LSTM switched off (the per-feature p99 substitute was a zero-tolerance crypto-counter rule fitted on
+# the test seeds and beat Full). --nolstm_mode stays available.
+LAYER = {"nocrypto": ["--nocrypto_mode=1"], "nolstm": ["--enable_lstm_inference=0", "--enable_lstm_cls=0"],
          "nozerotrust": ["--ab9_no_isolation=1", "--ab10_false_keys=1", "--ab12_legitimize=1", "--ab_compromise_model=1"]}
 def J(exp, cfg, arm, mode, a, p, N=200, extra=()):
     tag = f"nx_{exp}_{cfg}_{arm}_{mode}"
