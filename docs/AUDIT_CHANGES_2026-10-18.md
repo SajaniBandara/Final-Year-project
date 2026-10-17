@@ -2,7 +2,7 @@
 
 Supervisor audit of the four papers (PHANTOM, VANGUARD-HF, NEXUS, Hydra) against the four result requirements: beat the baselines, ablations show the expected effect on the right metric, results not flat over x, and no implausible or inverted results.
 
-- **Branch:** `audit-fixes-2026-10`, 27 commits on top of `a3f7a19`. `n12` is untouched. List them with `git log --oneline a3f7a19..audit-fixes-2026-10`.
+- **Branch:** `audit-fixes-2026-10`, on top of `a3f7a19`. `n12` is untouched. List them with `git log --oneline a3f7a19..audit-fixes-2026-10`.
 - **Defaults:** every fix below is ON by default. The listed flag set to 0 reproduces the earlier behaviour, for comparison only.
 - **Status:** **tested** = verified in simulation on seeds 2,3 at 181 s. **smoke** = short debug run or offline replay only. **open** = decided, not done yet.
 - **Seed 1:** nothing runs on seed 1 until the supervisor confirms.
@@ -63,6 +63,14 @@ Supervisor audit of the four papers (PHANTOM, VANGUARD-HF, NEXUS, Hydra) against
   - Keep N up to 340; N=340 is a declared narrow loss.
   - Also report over attack rate (3.2 / 10 / 20 pkt/s): A3's margin is +0.92 at 3.2 and +0.22 at 10.
   - A4's margin stays small at every rate, because both detectors read table occupancy.
+- **Experiment levels (decided 2026-10-18, in the runners):**
+  - PHANTOM Exp 1 delays are 55 / 100 / 200 ms only (25 ms dropped). For the controller attacks A1 and A3, Exp 1 is also run over K = 1–4 compromised controllers, because the p ladder makes p40 = p60. The p runs stay for the ablations' Full arm.
+  - N sweeps stop at 340 in PHANTOM, VANGUARD-HF and NEXUS.
+  - Exp 2: six speeds (10, 40, 70, 100, 130, 150 km/h) at p = 60 %.
+  - Exp 4: six evidence levels (10, 28, 46, 64, 82, 100 %) in both papers.
+  - NEXUS: a single seed (seed 1).
+- **M11:** counted from the attack start (`audit_cycle_metrics.py`).
+- **NEXUS Manhattan thresholds:** `cls_theta_manhattan.json` recalibrated for the new head on benign Manhattan runs (seeds 2,3).
 - **AB13:** option (a), with local suspension off.
 - **PHANTOM Exp 1 intensity:** spec levels only (1.1 / 2 / 4 × Δmax = 55 / 100 / 200 ms).
 
@@ -75,8 +83,7 @@ Supervisor audit of the four papers (PHANTOM, VANGUARD-HF, NEXUS, Hydra) against
 
 ## 6. Still open
 
-- M11 must be counted from the attack start. Attacks are now contained before the 46 s warm-up ends, so it reads 0/0.
-- NEXUS (Manhattan) needs per-RSU head thresholds recalibrated for the new head.
 - Full grids not re-run yet: delay intensity and speed sweeps, VANGUARD Exp 2/3, the remaining ablations, NEXUS N1–N3.
+- The four papers predate every fix (last edited 10–13 Oct); 35 mismatches were found. They are updated together with the supervisor after the smoke results.
 - `~/ns3_g13_apsari` (Demo-GUI branch) is a second copy of the simulator and does not have these fixes.
 - 508 `FADE_*` / `routing_fade_per_cycle_*` files from audit runs were written into `~/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing` before a path fix. They are not yours: see `docs/audit_leaked_files.txt` and remove exactly those files.
