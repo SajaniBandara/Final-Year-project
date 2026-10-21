@@ -13,7 +13,7 @@ PASSED
 FAILED
 1. NEXUS N1, A4: full 0.533 / 0.535 against SFTO 0.608 / 0.606 (seeds 2 / 3). Time to detection 36.0 s against 6.0 s.
 2. PHANTOM Exp 3, A3, N = 340: FPR 5.6 % on both seeds (limit 5 %).
-3. AB1, hidden forwarding, detection only (seed 2): ablated above full, A5 0.533 vs 0.519 and A7 0.836 vs 0.815. Closed loop: A5 contained 81 % against 93 % but M4 4,877 ms against 12,290 ms (the criterion fails on M4 and containment).
+3. AB1, hidden forwarding, detection only (seed 2): ablated above full, A5 0.533 vs 0.519 and A7 0.836 vs 0.815. Closed loop, A5: the ablated arm contains less (81 % against 93 %, as expected) but its M4 is faster, 4,877 ms against 12,290 ms, which fails the 'no better' check.
 4. AB1, A1, closed loop: M4 912 ms against 434 ms and contained 38 % against 31 %.
 5. AB10 (A1, A2, seed 2): ablated contains slightly more than full (34 vs 31 %, 77 vs 75 %).
 6. AB9 on A5: no failover in either arm (0 / 0 on both seeds), so the arm cannot be separated.
