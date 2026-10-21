@@ -1,3 +1,5 @@
+#include <deque>
+#include <map>
 #pragma once
 
 #include <iomanip>
@@ -36,8 +38,42 @@ static std::map<uint32_t, std::map<uint32_t, uint32_t>> g_prev_packetin_by_sourc
 // (quarantined while enforcement is on; with enforcement off nothing is blocked, so skipping would only move the blame to the next vehicle).
 // --s4_blame_min_rate sets (a); 0 reproduces the old behaviour (used to measure the p99 itself).
 static double g_s4_blame_min_rate = 51.0;   // FROZEN 2026-10-10: p99 of the top vehicle's per-cycle packet-in count over 17,280 benign RSU-cycles (seeds 2,3, after 45 s). Closed loop, seeds 2,3, p=40: honest nodes quarantined A3 0.9-1.7 %, A4 1.8-3.6 % (were 42 % and 90 %), attackers still contained.
+// Supervisor 2026-10-21 (windowed blame): a slow flooder (A4, 3.2-40 pkt/s per vehicle) never passes the per-cycle bar (benign p99 = 51). With
+// --s4_blame_window=W > 0 each source's packet-in deltas at this RSU are summed over the last W cycles; the blame goes to the highest windowed sum
+// if it is above --s4_blame_win_min (the benign p99 of the top windowed sum, calibrated on benign runs with --ev_log_util). The UTIL log's 4th field
+// then records the top windowed sum instead of the per-cycle one. 0 = the per-cycle rule above.
+static int    g_s4_blame_window  = 0;
+static double g_s4_blame_win_min = 0.0;
+static std::map<uint32_t, std::deque<int>> g_s4_win_by_src[total_size];
 inline uint32_t s4_attribute_attacker(uint32_t rsu_node_id)
 {
+    if (g_s4_blame_window > 0)
+    {
+        auto& cur_by_src = g_packetin_by_source[rsu_node_id];
+        auto& prev_by_src = g_prev_packetin_by_source[rsu_node_id];
+        auto& win = g_s4_win_by_src[rsu_node_id];
+        for (const auto& kv : cur_by_src) win[kv.first];                // make sure every active source has a window
+        uint32_t best_v = UINT32_MAX; long best_sum = 0, top_any = 0;
+        for (auto it = win.begin(); it != win.end(); )
+        {
+            const uint32_t src = it->first;
+            const auto c = cur_by_src.find(src);
+            const uint32_t cur = (c != cur_by_src.end()) ? c->second : 0;
+            const uint32_t prev = prev_by_src.count(src) ? prev_by_src[src] : 0;
+            const int delta = (c != cur_by_src.end() && cur >= prev) ? (int)(cur - prev) : 0;
+            auto& dq = it->second; dq.push_back(delta);
+            while ((int)dq.size() > g_s4_blame_window) dq.pop_front();
+            long sum = 0; for (int d : dq) sum += d;
+            if (sum == 0 && (int)dq.size() >= g_s4_blame_window) { it = win.erase(it); continue; }   // idle for a full window: forget it
+            if (sum > top_any) top_any = sum;
+            if (!(src < (uint32_t)total_size && quarantine_blocks(src)) && sum > best_sum) { best_sum = sum; best_v = src; }
+            ++it;
+        }
+        prev_by_src = cur_by_src;
+        ev_s4top(rsu_node_id, (double)top_any);
+        if (best_v != UINT32_MAX && (double)best_sum <= g_s4_blame_win_min) best_v = UINT32_MAX;
+        return best_v;
+    }
     uint32_t best_v = UINT32_MAX;
     int      best_delta = 0, top_any = 0;
     auto&    cur_by_src  = g_packetin_by_source[rsu_node_id];

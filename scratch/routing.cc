@@ -117845,10 +117845,11 @@ void calculate_mitigation_latency_metric()
         // success", inflating the rate. is_malicious_node[variant][n] is the same
         // injection-side ground truth the detection MCC uses, so this aligns the
         // M4 population with it. (Benign runs: active_attack_variant<0 -> excluded.)
-        const bool _declared_attacker =
-            (active_attack_variant >= 0 && n < total_size
-             && is_malicious_node[active_attack_variant][n])
-            || (g_audit_revoke_flush && active_attack_variant == 3 && a4_is_attacker((uint32_t)n));   // audit 2026-10-21: A4's attackers are the flooding VEHICLES (is_malicious_node marks the victim RSU)
+        // audit 2026-10-21: A4's attackers are the flooding VEHICLES only. is_malicious_node marks the victim RSUs (state label for detection), which
+        // are not attackers: quarantining a victim RSU is not containment.
+        const bool _declared_attacker = (g_audit_revoke_flush && active_attack_variant == 3)
+            ? a4_is_attacker((uint32_t)n)
+            : (active_attack_variant >= 0 && n < total_size && is_malicious_node[active_attack_variant][n]);
         if (enable_corrected_lmit && _declared_attacker
             && onset == 0.0 && q_ts > 0.0)
         {
@@ -143157,6 +143158,8 @@ int main(int argc, char *argv[])
     cmd.AddValue("run_tag", "suffix appended to every output filename (e.g. Q6); lets ablation configs run concurrently without colliding", g_run_tag);
     cmd.AddValue("mobility_trace_file", "Exp 3: absolute path to an explicit vehicle-mobility .tcl, overriding the maxspeed-selected trace. Drive N_Vehicles=100/200/300/400 from one 400-vehicle base trace.", g_mobility_trace_file);
     cmd.AddValue("aux_logs", "0 = do not write tcam_snapshots / bc_detection_log / bc_flowmod_log / crypto_timing_log (disk); default 1", g_aux_logs);
+    cmd.AddValue("s4_blame_window", "S4 attribution: sum each source's packet-ins over this many cycles (0 = per-cycle rule)", g_s4_blame_window);
+    cmd.AddValue("s4_blame_win_min", "S4 windowed attribution: blame only above this windowed count (benign p99 of the top windowed sum)", g_s4_blame_win_min);
     cmd.AddValue("s4_blame_min_rate", "S4 attribution: blame the top packet-in vehicle only if its per-cycle packet-in count is ABOVE this (benign p99); 0 = old behaviour", g_s4_blame_min_rate);
     cmd.AddValue("ev_log_util", "1 = log per RSU-cycle S4 occupancy, SFTO predicted occupancy and TAP max deviation into the events file (calibration)", g_ev_log_util);
     cmd.AddValue("tap_margin", "TAP baseline detection threshold |v-PPAT| (s); default 1e-6. Set to a benign timing percentile for the SOTA 'TAP (recalibrated)' line.", TAP_MARGIN);
