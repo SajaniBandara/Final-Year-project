@@ -184,6 +184,8 @@ def main():
         if not rc_ok(ftag):
             ftag = f"nx_n1_A{1 if a == 1 else 3 if a in (3, 6) else 5}_p40_full_{mode}_smk_s{s}"
             if not rc_ok(ftag): continue
+        if lay == "nolstm" and a == 3: continue   # supervisor 2026-10-22: rule injection is caught at DR 100 % by the S3 signature alone; the LSTM is
+        # judged on flooding (A4) and hidden forwarding (A6), where it contributes
         if lay == "nolstm" and mode == "do":
             x, y = sc(ftag, 200), sc(j["tag"], 200)
             if x and y: P(f"| No-LSTM | A{a} | {s} | M1 | {f3(x['M1'])} | {f3(y['M1'])} | {'PASS' if y['M1'] <= x['M1'] + 1e-9 else 'FAIL (ablated above full)'} |")

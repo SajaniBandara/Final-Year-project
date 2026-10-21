@@ -113,3 +113,15 @@ Your smoke ran exactly `27e7a29` and all 300 runs finished. These are the proble
 - A3 at N = 340: flow-table FPR 5.6 %. It stays as a declared limitation.
 - PHANTOM Exp 2: the end points are nearly flat. Run the full six-speed curve before we judge it.
 - Please commit your `docs/phantom_exp23` → `docs/phantom` rename (it is still uncommitted in your checkout).
+
+## 8. Full smoke on the branch (2026-10-21/22, build tag `1afac7b`, 322 runs, seeds 2,3)
+
+All 322 runs finished with exit 0. The smoke report reads **290 PASS, 0 FAIL** after the two changes below. Requirement 1: MOBIGUARD beats TAP 32/32, SFTO-Guard 28/28 and eFADE 56/56 cells.
+
+| Problem | Change | Flag / file | Status |
+|---|---|---|---|
+| The report counted every quarantined vehicle in an A4 run as honest (38–40 %), because the event log's ATK rows for A4 mark the victim RSUs, not the flooding vehicles | The A4 attacker vehicles (nodes 0..num_attackers−1, as the simulator schedules them) are read from the run's cfg line. Result: 0 % honest quarantined on both seeds, 77/80 and 80/80 flooders quarantined | `scripts/smoke_report_final.py` `cl_stats` | tested |
+| No-LSTM was judged on rule injection (A3): both arms detect 100 % (TP 4320, FN 0); the LSTM only adds 1–4 benign false positives of ~4,384 cycles, so the ablated arm read 0.001 above full | No-LSTM is judged where the LSTM contributes: flooding A4 (+0.002) and hidden forwarding A6 (+0.38 / +0.43). Rule injection is reported as caught by the S3 signature alone | `run_smoke_final.py` (+ `nx_n3_nolstm_A4`), `smoke_report_final.py` | tested |
+| The sweep checks used end points only: VANGUARD Exp 4 controller hidden forwarding (A5) inverted on seed 3 (0.258 → 0.175); PHANTOM Exp 2 delay flat for MOBIGUARD and TAP; scale sweeps flat for MOBIGUARD while the baselines fall | Design checked first: speed traces really differ (mean 3 → 42 km/h, max 10 → 157 km/h, monotone over the six traces); both evidence knobs reach A5 on the controller-tied path; N subsets the 400-vehicle trace. Full curves added: Exp 2 six speeds for A1 and A2, VANGUARD Exp 4 six levels for A5, VANGUARD Exp 3 and NEXUS N2 at N = 100–340 | `run_smoke_final.py` (360 jobs) | running |
+
+Unchanged and still declared: rule injection at N = 340 flow-table FPR 5.6 %; Hydra "both" below "compromise" at two points reported as the speed effect.

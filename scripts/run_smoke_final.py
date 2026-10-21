@@ -34,6 +34,10 @@ def cells():
     # contained by revocation, so AB7 is flat there by design); A5/A7 Exp 1 is reported over K = 1..4 compromised controllers (end points here)
     T += ["ph_ab7_A2_p40_cl", "ph_ab7_A4_p40_cl", "vg_ab7_A6_p40_cl", "vg_ab7_A8_p40_cl"]
     for a in (5, 7): T += [f"vg_e1_A{a}_K1_full_do", f"vg_e1_A{a}_K4_full_do", f"vg_e1_A{a}_K4_full_cl"]
+    # supervisor 2026-10-22: full curves for the sweeps the end points could not judge (design checked: the axis reaches the attack in each)
+    for v in (10, 40, 70, 100, 130, 150): T += [f"ph_e2_v{v}_A1_full_do", f"ph_e2_v{v}_A2_full_do"]
+    for ao in (10, 28, 46, 64, 82, 100): T.append(f"vg_e4_aoei{ao}_A5_full_do")
+    for n in (100, 160, 220, 280, 340): T += [f"vg_e3_N{n}_A6_full_do", f"nx_n2_N{n}_A1_full_do"]
     # ---- NEXUS
     for a in range(1, 9): T.append(f"nx_n1_A{a}_p40_full_do")
     for a in (1, 3, 5, 7): T.append(f"nx_n1_A{a}_p40_full_cl")
@@ -41,6 +45,8 @@ def cells():
     for a in (1, 5): T += [f"nx_n2_N100_A{a}_full_do", f"nx_n2_N340_A{a}_full_do"]
     for lay in ("nolstm", "nocrypto", "nozerotrust"):
         for a in (3, 6): T.append(f"nx_n3_{lay}_A{a}_p40_{lay}_do")
+    # supervisor 2026-10-22: No-LSTM is judged where the LSTM contributes (flooding A4 and hidden forwarding A6)
+    T.append("nx_n3_nolstm_A4_p40_nolstm_do")
     T += ["nx_n3_nozerotrust_A1_p40_nozerotrust_cl", "nx_n3_nocrypto_A1_p40_nocrypto_cl", "nx_n3_nolstm_A5_p40_nolstm_cl"]
     # ---- Hydra
     for cfg in ("neither", "mobility", "compromise", "both"):
