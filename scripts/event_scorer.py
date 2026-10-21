@@ -220,12 +220,14 @@ def time_to_detection_ms(ev, n_veh, n_rsu, alarm_mask=None):
     if alarm_mask is None:
         lrad_bits = ~(BASELINE_BITS) & 0xFFFFFFFF
         alarm_mask = lrad_bits if ev.get("variant", -1) in (6, 7) else (lrad_bits & ~WITNESS_BITS)
+    # Supervisor 2026-10-21: the clock starts at max(first action, end of the warm-up). Before the warm-up nothing is scored and some detectors
+    # (S4) are silent by design, so an action that began earlier is timed from the warm-up end -- the same rule for every detector and baseline.
     ttd, n_att = [], 0
-    for n, t0 in ev.get("ttda", {}).items():
+    for n, ta in ev.get("ttda", {}).items():
         if not (n_veh <= n < n_veh + n_rsu): continue
-        n_att += 1
+        n_att += 1; t0 = max(ta, WARMUP_S)
         ts = [t for b, t in ev["ttdl"].get(n, {}).items() if b & alarm_mask]
-        if ts: ttd.append(1000.0 * (min(ts) - t0))
+        if ts: ttd.append(max(0.0, 1000.0 * (min(ts) - t0)))
     ttd.sort()
     med = (ttd[len(ttd) // 2] if len(ttd) % 2 else 0.5 * (ttd[len(ttd) // 2 - 1] + ttd[len(ttd) // 2])) if ttd else float("nan")
     return dict(n_attackers=n_att, n_detected=len(ttd), median_ms=med, mean_ms=(sum(ttd) / len(ttd) if ttd else float("nan")), undetected=n_att - len(ttd))

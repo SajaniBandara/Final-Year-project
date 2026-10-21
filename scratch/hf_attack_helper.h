@@ -670,7 +670,11 @@ inline void hf_declare_malicious_rsus(uint32_t flow_id_to_attack,
     // audit 2026-10-17 (Hydra, decision 44): with --hydra_dwell and --n_compromised_controllers=K the control-plane HF attackers (A5/A7)
     // are exactly the on-path RSUs owned by the K compromised controllers -- a compromised controller poisons every RSU it serves -- so the
     // K axis acts on A5/A7 (it was inert: the pool ignored controllers). Other experiments unchanged.
-    if (is_cp && g_hydra_dwell && g_n_comp_override > 0)
+    // audit 2026-10-21 (supervisor, --audit_hf_cp_controllers): the same rule in EVERY experiment, not only Hydra -- a control-plane hidden
+    // forwarding attack is pushed by a compromised controller, so its attackers are that controller's on-path RSUs. Revocation and the controller
+    // ablations (AB8, AB9, AB10, AB12) then act on A5/A7 as they do on A1/A3.
+    bool _any_comp = false; for (uint32_t _c = 0; _c < (uint32_t)N_Controllers; ++_c) _any_comp = _any_comp || controller_compromised[_c];
+    if (is_cp && _any_comp && (g_audit_hf_cp_controllers || (g_hydra_dwell && g_n_comp_override > 0)))
     {
         std::vector<uint32_t> owned;
         for (uint32_t n : on_path_nodes)
