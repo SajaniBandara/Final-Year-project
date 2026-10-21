@@ -491,6 +491,9 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
+bool   g_audit_ctrl_hf_evidence       = false; // audit 2026-10-21: S5-S8 accusations at >= f+1 of a controller's RSUs cost it a trust step (like delay evidence)
+bool   g_audit_hf_cp_refresh          = false; // audit 2026-10-21: a compromised controller re-pushes its hidden-forwarding rules every second (A5/A7)
+bool   g_hf_rsu_flagged[300]          = {};    // per cycle: RSU (local index) accused by S5-S8
 bool   g_audit_hf_cp_controllers      = false; // audit 2026-10-21: A5/A7 attackers = on-path RSUs of the compromised controllers in every experiment
 bool   g_audit_ab3_raw_time           = false; // audit 2026-10-18: AB3 arm -- unanchored (raw) forwarder timestamps for the per-hop delay
 bool   g_audit_ctrl_evidence_weighted = true;  // audit 2026-10-17: controller penalty per blocked FlowMod actually pushed (routing.cc UFCR)
@@ -3084,6 +3087,8 @@ inline void crypto_register_cli_params(ns3::CommandLine& cmd) {
     cmd.AddValue("dw_mark_suspect",               "FPR fix 2 (2026-09-01): mark the SUSPECT (prev_sender) in the M1 "
                                                   "window grid instead of the observing RSU, matching the 2026-08-22 "
                                                   "fix already applied to score_primary. Measurement-only", dw_mark_suspect);
+    cmd.AddValue("audit_ctrl_hf_evidence", "audit: S5-S8 accusations at >= f+1 of a controller's RSUs count as evidence against it", g_audit_ctrl_hf_evidence);
+    cmd.AddValue("audit_hf_cp_refresh", "audit: compromised controllers re-push their hidden-forwarding rules every second", g_audit_hf_cp_refresh);
     cmd.AddValue("audit_hf_cp_controllers", "audit: control-plane HF attackers are the compromised controllers' on-path RSUs (all experiments)", g_audit_hf_cp_controllers);
     cmd.AddValue("audit_ab3_raw_time", "audit (AB3): use the forwarder's raw claimed timestamp, no anchoring by the time proof", g_audit_ab3_raw_time);
     cmd.AddValue("audit_ctrl_evidence_event", "audit: endorse and penalise each pushed poisoned FlowMod when it happens (sub-second revocation)", g_audit_ctrl_evidence_event);

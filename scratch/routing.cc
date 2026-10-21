@@ -117967,6 +117967,13 @@ void ufcr_event_push(uint32_t c)
 
 void ufcr_attempt_unauthorized_flowmod()
 {
+    // audit 2026-10-21 (--audit_hf_cp_refresh): a compromised controller re-pushes its hidden-forwarding rules every second (A5/A7), each one a
+    // poisoned FlowMod through the endorsement path -- the same cadence as the A1 delay rule's re-install.
+    if (g_audit_hf_cp_refresh && (active_attack_variant == 4 || active_attack_variant == 6) && Simulator::Now().GetSeconds() >= attack_start_time)
+        for (uint32_t _r = 0; _r < (uint32_t)N_RSUs; ++_r) {
+            const uint32_t _n = N_Vehicles + _r, _c = rsu_controller_assignment[_r];
+            if ((active_hf_malicious_nodes[_n] || passive_hf_malicious_nodes[_n]) && _c < (uint32_t)N_Controllers && controller_compromised[_c] && !g_ctrl_revoked[_c]) cp_push_evidence(_c);
+        }
     bool is_cp_variant = (active_attack_variant == 0 || active_attack_variant == 2 ||
                           active_attack_variant == 4 || active_attack_variant == 6);
     // audit 2026-10-17: with --audit_all_detectors the controller-trust evaluation below runs in every run (no variant gate); FlowMod issuance
@@ -118070,6 +118077,7 @@ void ufcr_attempt_unauthorized_flowmod()
             // ("preventing a single compromised RSU from falsely accusing a
             // controller") and matches bc_blockchain_helper.h:126's (n-1)/3+1.
             uint32_t e_delay[16]   = {};
+            uint32_t e_hf[16]      = {};   // audit 2026-10-21: forwarding evidence (S5-S8 accusations) per controller
             uint32_t rsu_count[16] = {};
             for (uint32_t r = 0; r < (uint32_t)N_RSUs && r < 300; r++)
             {
@@ -118077,6 +118085,7 @@ void ufcr_attempt_unauthorized_flowmod()
                 if (c >= (uint32_t)N_Controllers || c >= 16) continue;
                 rsu_count[c]++;
                 if (g_s1_rsu_fired[r]) e_delay[c]++;
+                if (r < 300 && g_hf_rsu_flagged[r]) e_hf[c]++;
             }
 
             for (uint32_t c = 0; c < (uint32_t)N_Controllers; c++)
@@ -118085,7 +118094,8 @@ void ufcr_attempt_unauthorized_flowmod()
 
                 const uint32_t f_plus_1 =
                     (c < 16 && rsu_count[c] > 0) ? ((rsu_count[c] - 1) / 3) + 1 : 1;
-                const bool delay_evidence = (c < 16) && (e_delay[c] >= f_plus_1);
+                // audit 2026-10-21: with --audit_ctrl_hf_evidence, forwarding evidence at >= f+1 of the controller's RSUs counts like delay evidence.
+                const bool delay_evidence = (c < 16) && ((e_delay[c] >= f_plus_1) || (g_audit_ctrl_hf_evidence && e_hf[c] >= f_plus_1));
 
                 if (delay_evidence)
                     std::cout << "[CTRL-DELAY-EVIDENCE] controller=" << c
@@ -118124,6 +118134,7 @@ void ufcr_attempt_unauthorized_flowmod()
             // f_S1 is a per-cycle indicator; clear after this cycle's evaluation.
             for (uint32_t r = 0; r < (uint32_t)N_RSUs && r < 300; r++)
                 g_s1_rsu_fired[r] = false;
+            for (uint32_t r = 0; r < 300; r++) g_hf_rsu_flagged[r] = false;
         }
     }
     if (Simulator::Now().GetSeconds() < simTime)

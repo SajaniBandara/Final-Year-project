@@ -515,6 +515,12 @@ inline LRADRSUFlags lrad_rsu(
                                : flags.flag_LSTM;
     flags.D_RSU = flags.flag_S2f || flags.flag_S5 || flags.flag_S6 ||
                   flags.flag_S7 || flags.flag_S8 || lstm_term;
+    // audit 2026-10-21 (--audit_ctrl_hf_evidence): an RSU accused by S5-S8 this cycle is forwarding evidence against the controller that serves it
+    // (counted per controller in ufcr_attempt_unauthorized_flowmod, same f+1 rule as the delay evidence).
+    if (flags.flag_S5 || flags.flag_S6 || flags.flag_S7 || flags.flag_S8) {
+        const uint32_t _acc = (g_ev_accused_override != UINT32_MAX) ? g_ev_accused_override : prev_sender;
+        if (_acc >= (uint32_t)N_Vehicles && _acc < (uint32_t)(N_Vehicles + N_RSUs) && _acc - N_Vehicles < 300) g_hf_rsu_flagged[_acc - N_Vehicles] = true;
+    }
     // M1 window grid (detector_windows.h). `rsu` is the OBSERVER (the RSU
     // processing this packet); prev_sender is the SUSPECT the detectors are
     // accusing. Marking the observer penalises a node for correctly detecting a
