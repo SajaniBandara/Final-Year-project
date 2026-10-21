@@ -45,7 +45,15 @@ def f3(x, d=3): return "n/a" if x is None or x != x else f"{x:.{d}f}"
 def cl_stats(tag, n=200):
     e = ev(tag)
     if e is None or not rc_ok(tag): return None
-    vatk = {x for x in e["atk"] if x < n}; atk = {x for (c, x) in e["act"] if n <= x < n + 64} | {x for x in e["atk"] if x >= n}
+    vatk = {x for x in e["atk"] if x < n}
+    # A4 (variant 3): the event log marks victim RSUs as ATK, not the flooding vehicles.
+    # The attacker vehicles are nodes 0..num_attackers-1; derive from the cfg dict.
+    if e.get("variant") == 3 and not vatk:
+        cfg = e.get("cfg") or {}
+        if isinstance(cfg, dict) and cfg.get("attack") == "4":
+            na4 = max(1, int(cfg.get("n_veh", n)) * int(cfg.get("p", 0)) // 100)
+            vatk = set(range(na4))
+    atk = {x for (c, x) in e["act"] if n <= x < n + 64} | {x for x in e["atk"] if x >= n}
     qh = sum(1 for x in e["qua"] if x < n and x not in vatk)
     c = last(tag)
     # supervisor 2026-10-21: containment counts every path the simulator scores (blocked before acting + quarantine + controller revocation); the earlier
