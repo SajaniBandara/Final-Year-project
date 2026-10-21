@@ -45,6 +45,10 @@ static double g_s4_blame_min_rate = 51.0;   // FROZEN 2026-10-10: p99 of the top
 static int    g_s4_blame_window  = 0;
 static double g_s4_blame_win_min = 0.0;
 static std::map<uint32_t, std::deque<int>> g_s4_win_by_src[total_size];
+// Supervisor 2026-10-21: --s4_blame_once=1 -- once a vehicle is blamed at an RSU its windowed count there restarts from zero, so one burst gives at
+// most one blame; the three blames that quarantine a vehicle then need three separate windows of evidence (S4 alarms come in runs of cycles).
+static bool   g_s4_blame_once    = false;
+inline void s4_blame_consumed(uint32_t rsu_node_id, uint32_t v) { if (g_s4_blame_window > 0 && g_s4_blame_once) g_s4_win_by_src[rsu_node_id].erase(v); }
 inline uint32_t s4_attribute_attacker(uint32_t rsu_node_id)
 {
     if (g_s4_blame_window > 0)
@@ -455,6 +459,7 @@ inline TcamCycleMetrics ComputeTcamDetection(
             {
                 g_trust_cause_mask = TC_S4;
                 trust_update_negative(v_atk);
+                s4_blame_consumed(node_id, v_atk);
             }
             // S4 (eq:rule_s4): TCAM saturation — utilisation U_TCAM exceeds the
             // threshold; the attacker is the vehicle with the highest packet-in

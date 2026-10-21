@@ -114843,6 +114843,7 @@ double   g_lmit_cq_lat_s = 0.0, g_lmit_cr_lat_s = 0.0;   // sums of their latenc
 // same instants the *_send_gt ground-truth counters increment -- so it is the
 // send-side truth, set before any detector runs.
 double t_first_attack[total_size] = {0.0};
+bool g_audit_m4_from_warmup = false;   // audit 2026-10-21 (supervisor): M4 clock from max(first action, warm-up end)
 uint32_t g_lmit_blocked_before_acting = 0;   // quarantined having never acted
 uint32_t g_lmit_scored_n            = 0;   // nodes actually averaged into L_mit
 
@@ -117867,6 +117868,9 @@ void calculate_mitigation_latency_metric()
         if (onset > 0.0 && q_ts > onset)
         {
             double lmit = q_ts - onset;  // seconds
+            // audit 2026-10-21 (--audit_m4_from_warmup, supervisor): an attacker still uncontained when the 45 s warm-up ends is clocked from the warm-up
+            // end (the rule already used for time to detection); one contained during the warm-up keeps its own latency.
+            if (g_audit_m4_from_warmup && onset < 45.0 && q_ts >= 45.0) lmit = q_ts - 45.0;
             if (by_rev) { ++g_lmit_cr_n; g_lmit_cr_lat_s += lmit; } else { ++g_lmit_cq_n; g_lmit_cq_lat_s += lmit; }
             total_latency += lmit;
             valid_count++;
@@ -143158,6 +143162,8 @@ int main(int argc, char *argv[])
     cmd.AddValue("run_tag", "suffix appended to every output filename (e.g. Q6); lets ablation configs run concurrently without colliding", g_run_tag);
     cmd.AddValue("mobility_trace_file", "Exp 3: absolute path to an explicit vehicle-mobility .tcl, overriding the maxspeed-selected trace. Drive N_Vehicles=100/200/300/400 from one 400-vehicle base trace.", g_mobility_trace_file);
     cmd.AddValue("aux_logs", "0 = do not write tcam_snapshots / bc_detection_log / bc_flowmod_log / crypto_timing_log (disk); default 1", g_aux_logs);
+    cmd.AddValue("s4_blame_once", "S4 windowed attribution: a blamed vehicle's windowed count restarts from zero (one burst = at most one blame)", g_s4_blame_once);
+    cmd.AddValue("audit_m4_from_warmup", "audit: M4 for attackers still uncontained at the 45 s warm-up end is clocked from the warm-up end", g_audit_m4_from_warmup);
     cmd.AddValue("s4_blame_window", "S4 attribution: sum each source's packet-ins over this many cycles (0 = per-cycle rule)", g_s4_blame_window);
     cmd.AddValue("s4_blame_win_min", "S4 windowed attribution: blame only above this windowed count (benign p99 of the top windowed sum)", g_s4_blame_win_min);
     cmd.AddValue("s4_blame_min_rate", "S4 attribution: blame the top packet-in vehicle only if its per-cycle packet-in count is ABOVE this (benign p99); 0 = old behaviour", g_s4_blame_min_rate);
