@@ -115329,6 +115329,7 @@ void tcam_install_malicious(uint32_t node_id, uint32_t target_rsu_node_id, uint3
 // SFTO-Guard in-sim baseline (sfto_detection.h, included later): forward-declared
 // so tcam_install_malicious() can mark victim RSUs before the header is included.
 void sfto_mark_attacked_rsu(uint32_t target_rsu_node);
+static std::set<uint32_t> g_a4_attacker_set;   // audit 2026-10-21: A4 attacking vehicles, recorded when their attack tick is scheduled
 void dp_attack_tick_for(uint32_t attacker_node);                   // Change 5 (per-node)
 void dp_attack_tick();                                             // Change 5 (legacy single-attacker wrapper)
 void cp_attack_tick();                                             // Change 6
@@ -115536,6 +115537,7 @@ void initialise_stub_attack_state()
                 // Each attacker needs its own self-rescheduling tick chain.
                 // NS-3 Schedule accepts function pointers and arguments directly
                 uint32_t _attacker = static_cast<uint32_t>(_a);
+                g_a4_attacker_set.insert(_attacker);   // audit 2026-10-21: M4 population for A4 (incl. attackers stopped before their first injection)
                 Simulator::Schedule(Seconds(attack_start_time),
                                     &dp_attack_tick_for, _attacker);
             }
@@ -117808,6 +117810,7 @@ void calculate_security_detection_metrics()
 // To use: when your detection logic fires for node n, set:
 //   t_quarantine[n] = Simulator::Now().GetSeconds();
 // ============================================================
+inline bool a4_is_attacker(uint32_t n) { return g_a4_attacker_set.count(n) > 0; }   // audit 2026-10-21: M4 population for A4
 void calculate_mitigation_latency_metric()
 {
     double total_latency = 0.0;
@@ -117844,7 +117847,8 @@ void calculate_mitigation_latency_metric()
         // M4 population with it. (Benign runs: active_attack_variant<0 -> excluded.)
         const bool _declared_attacker =
             (active_attack_variant >= 0 && n < total_size
-             && is_malicious_node[active_attack_variant][n]);
+             && is_malicious_node[active_attack_variant][n])
+            || (g_audit_revoke_flush && active_attack_variant == 3 && a4_is_attacker((uint32_t)n));   // audit 2026-10-21: A4's attackers are the flooding VEHICLES (is_malicious_node marks the victim RSU)
         if (enable_corrected_lmit && _declared_attacker
             && onset == 0.0 && q_ts > 0.0)
         {
