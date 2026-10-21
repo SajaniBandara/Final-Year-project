@@ -1,4 +1,4 @@
-# MOBIGUARD audit changes (branch `audit-fixes-2026-10`, 2026-10-18)
+# MOBIGUARD audit changes (branch `audit-fixes-2026-10`, 2026-10-18, updated 2026-10-21)
 
 Supervisor audit of the four papers (PHANTOM, VANGUARD-HF, NEXUS, Hydra) against the four result requirements: beat the baselines, ablations show the expected effect on the right metric, results not flat over x, and no implausible or inverted results.
 
@@ -87,3 +87,29 @@ Supervisor audit of the four papers (PHANTOM, VANGUARD-HF, NEXUS, Hydra) against
 - The four papers predate every fix (last edited 10–13 Oct); 35 mismatches were found. They are updated together with the supervisor after the smoke results.
 - `~/ns3_g13_apsari` (Demo-GUI branch) is a second copy of the simulator and does not have these fixes.
 - 508 `FADE_*` / `routing_fade_per_cycle_*` files from audit runs were written into `~/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing` before a path fix. They are not yours: see `docs/audit_leaked_files.txt` and remove exactly those files.
+
+## 7. Changes after your 21 Oct smoke (commits `1c038e1`..`a8fa097`)
+
+Your smoke ran exactly `27e7a29` and all 300 runs finished. These are the problems it showed and what changed.
+
+| Problem in the 21 Oct smoke | Change | Flag / file | Status |
+|---|---|---|---|
+| Your report counted only quarantine as containment, and M4 only over quarantine. Controller attacks are contained by revocation, so A3 read "M4 n/a, 25 % contained" when all 32 attackers were contained by revocation at 250 ms | Containment = blocked before acting + quarantined + revoked; M4 = mean over both paths, weighted by count | `scripts/smoke_report_final.py` | tested on your 300 runs |
+| A5/A7 attackers were not tied to the compromised controllers, so K changed nothing and revocation stopped nothing | A5/A7 attackers = the on-path RSUs of the compromised controllers, in every experiment. A compromised controller re-installs its hidden-forwarding rules every second, so revoking it stops the attack (A5/A7 prevented 28–30 of 32, none uncontained, no false revocations) | `--audit_hf_cp_controllers=1`, `--audit_hf_cp_refresh=1` (both ON) | tested |
+| — | Counting S5–S8 accusations as evidence against a controller was also tested; it did nothing (at most one accused RSU per controller per cycle), so it stays OFF | `--audit_ctrl_hf_evidence=0` | tested, not used |
+| A5/A7 over p is quantised to whole controllers | VANGUARD-HF Exp 1 for A5/A7 is also run over K = 1–4 compromised controllers, like PHANTOM A1/A3. The p runs stay for the ablations | `scripts/rerun_vanguard.py` | K1 < K4 tested |
+| NEXUS Manhattan: A4 lost to SFTO-Guard (0.533 vs 0.608), because the thresholds were calibrated on LA | Per-map calibration on benign Manhattan runs with the same rules as LA (LA values unchanged): S4 relative θ 0.06, SFTO θ 0.2148, TAP margin 13.817 ms, S4 blame bar 35. Replay: 0.693 / 0.685 vs SFTO 0.590 | `scripts/rerun_nexus.py` `MANH_CAL` | replay; confirm in your smoke |
+| AB7 (quarantine off) was flat, because it was judged on controller attacks, which are contained by revocation | AB7 is judged on the vehicle attacks (A2, A4, A6, A8) by the number of uncontained attackers: A2 4 → 15–17, A6/A8 0–1 → 37–40 | `run_smoke_final.py`, report | tested (A4 after the fix below) |
+| A4's M4 counted the victim RSUs, not the flooding vehicles. The victim RSUs are not attackers, and quarantining one is not containment | M4 population for A4 = the flooding vehicles only | `scratch/routing.cc` (under `--audit_revoke_flush`) | tested |
+| No A4 flooding vehicle was ever quarantined: S4 blamed the top vehicle only above 51 PACKET_INs in one cycle (benign p99), and a flooder sends 20/s | Windowed blame: each vehicle's PACKET_INs at an RSU are summed over the last 10 cycles, and the top vehicle is blamed above the benign p99 of that sum (114 on LA, 35 on Manhattan, each from 17,280 benign RSU-cycles of its own map). Once a vehicle is blamed, its count restarts, so one burst gives at most one blame (without this, 2.0–3.5 % of honest vehicles were quarantined). Result: 77–80 of 80 flooders quarantined (was 0), median 26 s after the warm-up; 0 honest vehicles quarantined in benign and A3 runs; with quarantine off all 80 stay uncontained. Manhattan (bar 35): 80 of 80 quarantined, median 6–7 s after the warm-up, 0 honest | `--s4_blame_window=10`, `--s4_blame_win_min=114`, `--s4_blame_once=1` (all ON) | tested |
+| M4 included the 45 s warm-up for attacks that start at 10 s (A4 read 43.5 s) | An attacker still uncontained when the warm-up ends is clocked from the warm-up end; one contained during the warm-up keeps its own latency (A3 stays 250 ms) | `--audit_m4_from_warmup=1` (ON) | tested |
+| AB10 (false keys) was judged on containment, which the keys don't control | AB10 is judged on what the keys protect: the share of forged proofs accepted. Full 0 % of about 140k invalid proofs; AB10 4–42 % | report | tested on your 300 runs |
+| AB1's latency effect cannot be measured (the RSU evaluation costs 0.7 µs) | AB1 = detection only, on A1/A2 | report | tested |
+| A4's time to detection read 36 s: it was clocked from the first attack action, which falls inside the warm-up | Clocked from max(first attack action, end of warm-up) | `scripts/event_scorer.py` | tested |
+| A3 at K = 4 compromises every controller, so there are no benign cycles and M1 is undefined | Report DR only for that point | report | — |
+| Hydra: "both" below "compromise" | Without a window, those two configs differ only in speed. Report it as the speed effect, not a failure | report | — |
+
+**Still open from your smoke**
+- A3 at N = 340: flow-table FPR 5.6 %. It stays as a declared limitation.
+- PHANTOM Exp 2: the end points are nearly flat. Run the full six-speed curve before we judge it.
+- Please commit your `docs/phantom_exp23` → `docs/phantom` rename (it is still uncommitted in your checkout).

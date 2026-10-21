@@ -42,12 +42,12 @@ static double g_s4_blame_min_rate = 51.0;   // FROZEN 2026-10-10: p99 of the top
 // --s4_blame_window=W > 0 each source's packet-in deltas at this RSU are summed over the last W cycles; the blame goes to the highest windowed sum
 // if it is above --s4_blame_win_min (the benign p99 of the top windowed sum, calibrated on benign runs with --ev_log_util). The UTIL log's 4th field
 // then records the top windowed sum instead of the per-cycle one. 0 = the per-cycle rule above.
-static int    g_s4_blame_window  = 0;
-static double g_s4_blame_win_min = 0.0;
+static int    g_s4_blame_window  = 10;     // ON (supervisor 2026-10-21): 10-cycle window
+static double g_s4_blame_win_min = 114.0;  // benign p99 of the top 10-cycle packet-in sum (benign CL seeds 2,3, 17,280 RSU-cycles after 45 s; p50 1, p95 67)
 static std::map<uint32_t, std::deque<int>> g_s4_win_by_src[total_size];
 // Supervisor 2026-10-21: --s4_blame_once=1 -- once a vehicle is blamed at an RSU its windowed count there restarts from zero, so one burst gives at
 // most one blame; the three blames that quarantine a vehicle then need three separate windows of evidence (S4 alarms come in runs of cycles).
-static bool   g_s4_blame_once    = false;
+static bool   g_s4_blame_once    = true;   // ON (supervisor 2026-10-21): honest vehicles quarantined 2.0-3.5 % -> 0 %
 inline void s4_blame_consumed(uint32_t rsu_node_id, uint32_t v) { if (g_s4_blame_window > 0 && g_s4_blame_once) g_s4_win_by_src[rsu_node_id].erase(v); }
 inline uint32_t s4_attribute_attacker(uint32_t rsu_node_id)
 {

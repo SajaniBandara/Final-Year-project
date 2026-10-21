@@ -114843,7 +114843,7 @@ double   g_lmit_cq_lat_s = 0.0, g_lmit_cr_lat_s = 0.0;   // sums of their latenc
 // same instants the *_send_gt ground-truth counters increment -- so it is the
 // send-side truth, set before any detector runs.
 double t_first_attack[total_size] = {0.0};
-bool g_audit_m4_from_warmup = false;   // audit 2026-10-21 (supervisor): M4 clock from max(first action, warm-up end)
+bool g_audit_m4_from_warmup = true;    // audit 2026-10-21 (supervisor): M4 clock from max(first action, warm-up end)
 uint32_t g_lmit_blocked_before_acting = 0;   // quarantined having never acted
 uint32_t g_lmit_scored_n            = 0;   // nodes actually averaged into L_mit
 
