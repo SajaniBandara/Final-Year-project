@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""smoke_report_final.py: per-family smoke tables for the audit branch (build 27e7a29), seeds 2 and 3, 181 s (supervisor 2026-10-18).
+Scoring = the branch's event_scorer defaults: each paper scores its OWN detector family (delay A1/A2: S1, S2, LSTM_D against TAP; flow table A3/A4: S3, S4, LSTM_T against SFTO-Guard;
+hidden forwarding A5-A8: S5-S8, R_anom, LSTM (+ witness for A7/A8) against eFADE); baselines ride in the full run and are scored from the same event log by their own alarm bit.
+Benign runs: system-wide FPR (every MOBIGUARD detector). Time to detection in ms (TTDA/TTDL rows). Pass / fail is the smoke criterion for each item; a smoke checks direction, not final magnitudes.
+Output docs/SMOKE_FINAL_<date>.md."""
+import csv, glob, json, math, os, re, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import event_scorer as es
+REPO = Path(__file__).resolve().parent.parent
+R = Path.home() / "ns3_g13/ns-allinone-3.35/ns-3.35/results_routing"
+BASE_BIT = {1: 1 << 14, 2: 1 << 14, 3: 1 << 15, 4: 1 << 15, 5: 1 << 16, 6: 1 << 16, 7: 1 << 16, 8: 1 << 16}
+BASE_NAME = {1: "TAP", 2: "TAP", 3: "SFTO", 4: "SFTO", 5: "eFADE", 6: "eFADE", 7: "eFADE", 8: "eFADE"}
+SYS_MASK = 0xFFFFFFFF & ~es.BASELINE_BITS
+_ev, _sc = {}, {}
+def ev(tag):
+    if tag not in _ev:
+        f = glob.glob(str(R / f"events_Attack*_{tag}.csv")); _ev[tag] = es.parse(f[0]) if f else None
+    return _ev[tag]
+def rc_ok(tag):
+    p = R / f"rc_{tag}.txt"
+    try: return p.read_text().strip() == "0"
+    except OSError: return False
+def sc(tag, n=200, mask="family"):
+    k = (tag, n, mask if isinstance(mask, (int, str)) else None)
+    if k in _sc: return _sc[k]
+    e = ev(tag)
+    if e is None or not rc_ok(tag): _sc[k] = None; return None
+    am = None if mask == "family" else mask
+    _sc[k] = es.score(e, n, 64, 181, es.WARMUP_S, False, am)[1]; return _sc[k]
+def ttd(tag, n=200, mask=None):
+    e = ev(tag)
+    if e is None: return float("nan")
+    try: return es.time_to_detection_ms(e, n, 64, mask)["median_ms"]
+    except Exception: return float("nan")
+def last(tag):
+    f = glob.glob(str(R / f"MOBIGUARD_Attack*_{tag}.csv"))
+    if not f: return {}
+    r = list(csv.reader(open(f[0]))); h = [x.strip().lstrip("# ") for x in r[0]]; return dict(zip(h, [v.strip() for v in r[-1]]))
+def fl(x):
+    try: return float(x)
+    except (TypeError, ValueError): return float("nan")
+def f3(x, d=3): return "n/a" if x is None or x != x else f"{x:.{d}f}"
+def cl_stats(tag, n=200):
+    e = ev(tag)
+    if e is None or not rc_ok(tag): return None
+    vatk = {x for x in e["atk"] if x < n}; atk = {x for (c, x) in e["act"] if n <= x < n + 64} | {x for x in e["atk"] if x >= n}
+    qh = sum(1 for x in e["qua"] if x < n and x not in vatk); qt = sum(1 for x in e["qua"] if x in atk or x in vatk); na = len(atk) + len(vatk)
+    c = last(tag)
+    return dict(honest=100.0 * qh / n, contained=(100.0 * qt / na if na else float("nan")), attackers=na, M4=fl(c.get("lmit_lat_quarantine_ms")), M3=fl(c.get("avg_UCR")),
+                UFCR=fl(c.get("UFCR")), unauth=fl(c.get("ufcr_unauth_total")), M7=fl(c.get("o_crypto_bytes_pkt")), M10ts=fl(c.get("m10_raw_ts_exposed")), M10nh=fl(c.get("m10_next_hop_exposed")),
+                fo=fl(c.get("ctrl_failover_events")), M5=fl(c.get("ctrl_failover_max_ms")), M6=fl(c.get("m6_total_ms")))
+def breach(tag, a, warm=45):
+    f = glob.glob(str(R / f"series_Attack*_{tag}.csv"))
+    if not f: return None
+    L = open(f[0]).read().split("\n"); hdr = [h.strip() for h in [l for l in L if l.startswith("cycle")][0].split(",")]; ix = {h: i for i, h in enumerate(hdr)}
+    num = den = 0.0
+    for l in L:
+        if l[:1].isdigit():
+            p = l.split(",")
+            if int(p[0]) < warm: continue
+            if a <= 4: num += float(p[ix["tvr_violated"]]); den += float(p[ix["tvr_crit"]])
+            else: num += float(p[ix["ucr_duplicates"]]); den += float(p[ix["allseen_pkts"]])
+    if not den: return None
+    return min(1.0, num / den) if a >= 5 else num / den
+def nofn(j): return int(j.get("N", 200) or 200)
+def main():
+    man = json.load(open(REPO / "docs/smoke_final_manifest.json")); by = {j["tag"]: j for j in man}
+    done = [j for j in man if rc_ok(j["tag"])]; bad = [j for j in man if (R / f"rc_{j['tag']}.txt").exists() and not rc_ok(j["tag"])]
+    out = []; P = out.append
+    P(f"# Smoke on the audit branch (build 27e7a29), seeds 2 and 3, 181 s, nothing on seed 1"); P("")
+    P(f"{len(done)} of {len(man)} runs finished clean, {len(bad)} with a non-zero exit" + (": " + ", ".join(j['tag'] for j in bad[:6]) if bad else "") + ". Generated " + time.strftime("%Y-%m-%d %H:%M") + ".")
+    P(""); P("Scoring: each paper's own detector family (event_scorer default); baselines ride in the full run. p = 100 shows DR only. A smoke checks direction, not final magnitudes.")
+    # ---------- families, detection only, SOTA cells
+    def fam(title, attacks, baseline_name):
+        P(""); P(f"## {title}: full (own family) against {baseline_name}, detection only, SOTA cells (Exp 1 / N1 / Exp 5 / Exp 2-4 end points)")
+        P("| tag | seed | M1 full | DR | FPR | M1 " + baseline_name + " | TTD full (ms) | TTD " + baseline_name + " (ms) | full above baseline | system FPR |"); P("|---|---|---|---|---|---|---|---|---|---|")
+        ok = tot = 0
+        for j in sorted(done, key=lambda j: j["tag"]):
+            if j["mode"] != "do" or j["attack"] not in attacks or j["arm"] != "full" or j["exp"] in ("ab",) : continue
+            n = nofn(j); f = sc(j["tag"], n); b = sc(j["tag"], n, BASE_BIT[j["attack"]]); s = sc(j["tag"], n, SYS_MASK)
+            if not f or not b: continue
+            p100 = j["pct"] == 100
+            above = (f["M1"] > b["M1"]) if (f["M1"] == f["M1"] and b["M1"] == b["M1"]) else (f["DR"] > b["DR"])
+            tot += 1; ok += int(above)
+            P(f"| {j['tag'].replace('_smk','')} | {j['seed']} | {f3(f['M1']) if not p100 else 'n/a'} | {f3(f['DR'])} | {f3(f['FPR'],4) if not p100 else 'n/a'} | {f3(b['M1']) if not p100 else 'n/a'} | {f3(ttd(j['tag'], n), 0)} | {f3(ttd(j['tag'], n, BASE_BIT[j['attack']]), 0)} | {'PASS' if above else 'FAIL'} | {f3(s['FPR'],4) if s else 'n/a'} |")
+        P(""); P(f"**Requirement 1 (full above {baseline_name}), smoke:** {ok} of {tot} cells.")
+    fam("Delay family (A1, A2)", (1, 2), "TAP"); fam("Flow-table family (A3, A4)", (3, 4), "SFTO-Guard"); fam("Hidden-forwarding family (A5-A8)", (5, 6, 7, 8), "eFADE")
+    # ---------- detection FPR criteria
+    P(""); P("## Detection FPR of MOBIGUARD's own family per variant (limit 5 %) and benign system FPR")
+    viol = []; seen = 0
+    for j in done:
+        if j["mode"] != "do" or j["attack"] == 0 or j["arm"] != "full": continue
+        f = sc(j["tag"], nofn(j))
+        if f and f["FPR"] == f["FPR"]:
+            seen += 1
+            if f["FPR"] > 0.05: viol.append((j["tag"].replace("_smk", ""), f["FPR"]))
+    P(f"- cells with FPR above 5 %: {len(viol)} of {seen}" + ("  " + ", ".join(f"{t} {v:.3f}" for t, v in viol[:12]) if viol else ""))
+    for j in sorted(done, key=lambda j: j["tag"]):
+        if j["attack"] == 0 and j["mode"] == "do" and j["paper"] != "Hydra":
+            s = sc(j["tag"], nofn(j), SYS_MASK)
+            if s: P(f"- benign {j['tag'].replace('_smk','')}: system FPR {s['FPR']:.4f}")
+    # ---------- closed loop
+    P(""); P("## Closed loop: honest vehicles quarantined (limit 5 %), containment, M4, M6")
+    P("| tag | seed | honest % | attackers | contained % | M4 (ms) | M6 (ms) | honest <= 5 % |"); P("|---|---|---|---|---|---|---|---|")
+    for j in sorted(done, key=lambda j: j["tag"]):
+        if j["mode"] != "cl" or j["paper"] == "Hydra": continue
+        c = cl_stats(j["tag"], nofn(j))
+        if c: P(f"| {j['tag'].replace('_smk','')} | {j['seed']} | {c['honest']:.1f} | {c['attackers']} | {f3(c['contained'],0)} | {f3(c['M4'],0)} | {f3(c['M6'],1)} | {'PASS' if c['honest'] <= 5 else 'FAIL'} |")
+    # ---------- ablations
+    P(""); P("## Ablations: ablated arm against the full arm, judged on the arm's own metric (requirement 2: no ablated arm above full)")
+    P("| ablation | cell | seed | metric | full | ablated | expected effect | result |"); P("|---|---|---|---|---|---|---|---|")
+    def fullcl(tag):
+        m = re.match(r"(ph|vg)_ab(\w+?)_A(\d)_p40_(do|cl)_smk_s(\d)$", tag)
+        if not m: return None
+        pre, ab, a, mode, s = m.groups(); a = int(a)
+        full = f"{pre}_e1_A{a}_p40_d100_full_{mode}" if pre == "ph" and a in (1, 2) else (f"ph_e1_A{a}_p40_full_{mode}" if pre == "ph" else f"vg_e1_A{a}_p40_i100_full_{mode}")
+        return full + f"_smk_s{s}", ab, a, mode, s
+    for j in sorted(done, key=lambda j: j["tag"]):
+        r = fullcl(j["tag"]) if j["exp"] == "ab" else None
+        if not r: continue
+        ftag, ab, a, mode, s = r
+        if not rc_ok(ftag): continue
+        cell = f"A{a} p40 {mode}"
+        if ab in ("1", "6") and mode == "do":
+            x, y = sc(ftag), sc(j["tag"])
+            if x and y: P(f"| AB{ab} | {cell} | {s} | M1 | {f3(x['M1'])} | {f3(y['M1'])} | ablated below full | {'PASS' if y['M1'] <= x['M1'] + 1e-9 else 'FAIL (ablated above full)'} |")
+        elif ab == "1" and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| AB1 | {cell} | {s} | M4 ms / contained % | {f3(x['M4'],0)} / {f3(x['contained'],0)} | {f3(y['M4'],0)} / {f3(y['contained'],0)} | ablated no better | {'PASS' if (y['M4'] != y['M4'] or x['M4'] != x['M4'] or y['M4'] >= x['M4'] - 1e-9) and y['contained'] <= x['contained'] + 1e-9 else 'FAIL'} |")
+        elif ab == "4":
+            x, y = (cl_stats(ftag), cl_stats(j["tag"])) if mode == "cl" else (None, None)
+            if x and y: P(f"| AB4 | {cell} | {s} | M7 B / M10 timestamps exposed | {f3(x['M7'],0)} / {f3(x['M10ts'],0)} | {f3(y['M7'],0)} / {f3(y['M10ts'],0)} | fewer proof bytes, exposed values | {'PASS' if y['M7'] < x['M7'] and y['M10ts'] + y['M10nh'] > x['M10ts'] + x['M10nh'] else 'FAIL'} |")
+        elif ab == "7" and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| AB7 | {cell} | {s} | contained % / M4 ms | {f3(x['contained'],0)} / {f3(x['M4'],0)} | {f3(y['contained'],0)} / {f3(y['M4'],0)} | ablated contains less | {'PASS' if y['contained'] < x['contained'] - 1e-9 or (x['contained'] != x['contained']) else 'FAIL'} |")
+        elif ab in ("8", "12") and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| AB{ab} | {cell} | {s} | M11 UFCR % | {f3(x['UFCR'],1)} | {f3(y['UFCR'],1)} | ablated lower | {'PASS' if y['UFCR'] < x['UFCR'] - 1e-9 else 'FAIL'} |")
+        elif ab == "9" and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| AB9 | {cell} | {s} | failover events / M5 ms | {f3(x['fo'],0)} / {f3(x['M5'],0)} | {f3(y['fo'],0)} / {f3(y['M5'],0)} | ablated no failover | {'PASS' if y['fo'] < x['fo'] else 'FAIL'} |")
+        elif ab == "10" and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| AB10 | {cell} | {s} | contained % / UFCR % | {f3(x['contained'],0)} / {f3(x['UFCR'],1)} | {f3(y['contained'],0)} / {f3(y['UFCR'],1)} | ablated no better | {'PASS' if y['contained'] <= x['contained'] + 1e-9 else 'FAIL'} |")
+    for j in sorted(done, key=lambda j: j["tag"]):   # AB11 and AB13 and N3 have their own pairing
+        m = re.match(r"ph_ab13_v(\d+)_d(\d+)_adaptive_do_smk_s(\d)$", j["tag"])
+        if m:
+            sp, d, s = m.groups(); st = f"ph_ab13_v{sp}_d{d}_static_do_smk_s{s}"; x, y = sc(j["tag"]), sc(st)
+            if x and y: P(f"| AB13 | A1 {sp} km/h {d} ms | {s} | M1 adaptive / static | {f3(x['M1'])} | {f3(y['M1'])} | static not above adaptive (tie allowed at 60) | {'PASS' if y['M1'] <= x['M1'] + (0.005 if sp == '60' else 1e-9) else 'FAIL (static above)'} |")
+        m = re.match(r"(ph|vg)_ab11rot1_A(\d)_p40_cl_smk_s(\d)$", j["tag"])
+        if m:
+            pre, a, s = m.groups(); t0 = j["tag"].replace("rot1", "rot0"); x, y = last(j["tag"]), last(t0)
+            if x and y:
+                acc = lambda c: sum(fl(c.get(f"ab11_acc{i}", 0)) or 0 for i in ("0", "1", "2", "3", "4", "5plus")); att = lambda c: sum(fl(c.get(f"ab11_att{i}", 0)) or 0 for i in ("0", "1", "2", "3", "4", "5plus"))
+                P(f"| AB11 | A{a} p40 cl | {s} | revoked-key reuse accepted / attempted | {f3(acc(x)/att(x) if att(x) else float('nan'))} (rotation on) | {f3(acc(y)/att(y) if att(y) else float('nan'))} (rotation off) | rotation off accepts more | {'PASS' if att(y) and (not att(x) or acc(y)/att(y) > acc(x)/att(x)) else 'FAIL'} |")
+    P(""); P("### NEXUS N3 layers, each judged by what it protects")
+    P("| layer | cell | seed | metric | full | ablated | result |"); P("|---|---|---|---|---|---|---|")
+    for j in sorted(done, key=lambda j: j["tag"]):
+        m = re.match(r"nx_n3_(nolstm|nocrypto|nozerotrust)_A(\d)_p40_\w+_(do|cl)_smk_s(\d)$", j["tag"])
+        if not m: continue
+        lay, a, mode, s = m.groups(); a = int(a); ftag = f"nx_n1_A{a}_p40_full_{mode}_smk_s{s}"
+        if not rc_ok(ftag):
+            ftag = f"nx_n1_A{1 if a == 1 else 3 if a in (3, 6) else 5}_p40_full_{mode}_smk_s{s}"
+            if not rc_ok(ftag): continue
+        if lay == "nolstm" and mode == "do":
+            x, y = sc(ftag, 200), sc(j["tag"], 200)
+            if x and y: P(f"| No-LSTM | A{a} | {s} | M1 | {f3(x['M1'])} | {f3(y['M1'])} | {'PASS' if y['M1'] <= x['M1'] + 1e-9 else 'FAIL (ablated above full)'} |")
+        elif lay == "nocrypto" and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| No-Crypto | A{a} | {s} | M7 B / M10 exposed | {f3(x['M7'],0)} / {f3(x['M10ts']+x['M10nh'],0)} | {f3(y['M7'],0)} / {f3(y['M10ts']+y['M10nh'],0)} | {'PASS' if y['M7'] < x['M7'] and y['M10ts'] + y['M10nh'] > x['M10ts'] + x['M10nh'] else 'FAIL'} |")
+        elif lay == "nozerotrust" and mode == "cl":
+            x, y = cl_stats(ftag), cl_stats(j["tag"])
+            if x and y: P(f"| No-ZeroTrust | A{a} | {s} | UFCR % / honest % / contained % | {f3(x['UFCR'],1)} / {f3(x['honest'],1)} / {f3(x['contained'],0)} | {f3(y['UFCR'],1)} / {f3(y['honest'],1)} / {f3(y['contained'],0)} | {'PASS' if y['UFCR'] < x['UFCR'] - 1e-9 or y['contained'] < x['contained'] - 1e-9 else 'FAIL'} |")
+    # ---------- sweeps
+    P(""); P("## Sweeps: direction along the axis (requirements 3 and 4; end points and middle only)")
+    P("| sweep | variant | seed | points (x: M1) | monotone / dip |"); P("|---|---|---|---|---|")
+    groups = {}
+    for j in done:
+        m = re.match(r"(ph|vg)_(e2|e3|e4)_(\w+?)_A(\d)_full_do_smk_s(\d)$", j["tag"]) or re.match(r"(nx)_(n2)_N(\d+)_A(\d)_full_do_smk_s(\d)$", j["tag"])
+        if m: groups.setdefault((m.group(1), m.group(2), m.group(4), m.group(5)), []).append((m.group(3), j))
+    def xv(x): 
+        d = re.findall(r"[\d.p]+", x.replace("p", ".")); return float(d[0]) if d else 0.0
+    for (pre, ex, a, s), pts in sorted(groups.items()):
+        pts.sort(key=lambda t: xv(t[0])); vals = []
+        for x, j in pts:
+            f = sc(j["tag"], nofn(j))
+            if f: vals.append((x, f["M1"]))
+        if len(vals) >= 3:
+            v = [t[1] for t in vals]; dip = any(v[i] < v[i - 1] - 1e-9 and v[i] < v[i + 1] - 1e-9 for i in range(1, len(v) - 1))
+            P(f"| {pre} {ex} | S{a} | {s} | " + ", ".join(f"{x}: {y:.3f}" for x, y in vals) + f" | {'DIP' if dip else ('monotone' if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else 'non-monotone')} |")
+    # ---------- Hydra
+    P(""); P("## Hydra: breach rate per configuration (control plane over K, data plane over p = 30 %); requirement: 'both' at or above 'compromise only'")
+    P("| variant | point | seed | neither | mobility only | compromise only | both | both >= compromise |"); P("|---|---|---|---|---|---|---|---|")
+    for a, pt in ((1, "K1"), (1, "K4"), (3, "K4"), (2, "p30"), (6, "p30")):
+        for s in (2, 3):
+            v = {}
+            for cfg in ("neither", "mobility", "compromise", "both"):
+                t = f"hy_{cfg}_A{a}_{pt}_smk_s{s}"; v[cfg] = breach(t, a) if rc_ok(t) else None
+            if all(x is not None for x in v.values()):
+                P(f"| A{a} | {pt} | {s} | {v['neither']:.4f} | {v['mobility']:.4f} | {v['compromise']:.4f} | {v['both']:.4f} | {'PASS' if v['both'] >= v['compromise'] - 1e-9 else 'FAIL'} |")
+    txt = "\n".join(out); (REPO / "docs" / f"SMOKE_FINAL_{time.strftime('%Y-%m-%d')}.md").write_text(txt + "\n"); print(txt)
+if __name__ == "__main__": main()
