@@ -38,6 +38,7 @@ def cells():
     for v in (10, 40, 70, 100, 130, 150): T += [f"ph_e2_v{v}_A1_full_do", f"ph_e2_v{v}_A2_full_do"]
     for ao in (10, 28, 46, 64, 82, 100): T.append(f"vg_e4_aoei{ao}_A5_full_do")
     for n in (100, 160, 220, 280, 340): T += [f"vg_e3_N{n}_A6_full_do", f"nx_n2_N{n}_A1_full_do"]
+    for v in (10, 40, 70, 100, 130, 150): T += [f"vg_e2_v{v}_A{a}_full_do" for a in (5, 6, 7, 8)]   # supervisor 2026-10-22: VANGUARD Exp 2 active vs passive split
     # ---- NEXUS
     for a in range(1, 9): T.append(f"nx_n1_A{a}_p40_full_do")
     for a in (1, 3, 5, 7): T.append(f"nx_n1_A{a}_p40_full_cl")

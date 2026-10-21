@@ -204,15 +204,22 @@ def main():
         if m: groups.setdefault((m.group(1), m.group(2), m.group(4), m.group(5)), []).append((m.group(3), j))
     def xv(x): 
         d = re.findall(r"[\d.p]+", x.replace("p", ".")); return float(d[0]) if d else 0.0
-    for (pre, ex, a, s), pts in sorted(groups.items()):
-        pts.sort(key=lambda t: xv(t[0])); vals = []
+    # supervisor 2026-10-22: a dip counts only when it is deeper than the seed-to-seed gap at that point (tolerance = |M1 seed 2 - M1 seed 3|, measured);
+    # a strict dip inside that gap is still listed, as "dip within seed spread"
+    M = {}
+    for (pre, ex, a, s), pts in groups.items():
         for x, j in pts:
             f = sc(j["tag"], nofn(j))
-            if f: vals.append((x, f["M1"]))
+            if f: M.setdefault((pre, ex, a), {}).setdefault(s, {})[x] = f["M1"]
+    for (pre, ex, a, s), pts in sorted(groups.items()):
+        pts.sort(key=lambda t: xv(t[0])); vals = [(x, M[(pre, ex, a)][s][x]) for x, _ in pts if x in M.get((pre, ex, a), {}).get(s, {})]
+        other = M.get((pre, ex, a), {}).get("3" if s == "2" else "2", {})
         if len(vals) >= 2:
-            v = [t[1] for t in vals]; dip = any(v[i] < v[i - 1] - 1e-9 and v[i] < v[i + 1] - 1e-9 for i in range(1, len(v) - 1))
+            v = [t[1] for t in vals]; tol = [abs(y - other[x]) if x in other else 0.0 for x, y in vals]
+            strict = any(v[i] < v[i - 1] - 1e-9 and v[i] < v[i + 1] - 1e-9 for i in range(1, len(v) - 1))
+            dip = any(v[i] < v[i - 1] - tol[i] - 1e-9 and v[i] < v[i + 1] - tol[i] - 1e-9 for i in range(1, len(v) - 1))
             if len(v) == 2: verdict = "flat (<0.005)" if abs(v[1] - v[0]) < 0.005 else ("rises" if v[1] > v[0] else "falls")
-            else: verdict = "DIP" if dip else ("monotone" if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else "non-monotone")
+            else: verdict = "DIP" if dip else ("dip within seed spread" if strict else ("monotone" if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else "non-monotone"))
             P(f"| {pre} {ex} | S{a} | {s} | " + ", ".join(f"{x}: {y:.3f}" for x, y in vals) + f" | {verdict} |")
     # ---------- Hydra
     P(""); P("## Hydra: breach rate per configuration (control plane over K, data plane over p = 30 %); requirement: 'both' at or above 'compromise only'; below it = the speed effect (supervisor 2026-10-21: without a window the two configs differ only in speed)")
