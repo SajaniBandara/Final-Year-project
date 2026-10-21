@@ -1,0 +1,9 @@
+Hi sir, sorry for the confusion. The progress update that went to you earlier ("SMDAC - progress update, 18 Oct") was about a different project and was sent by mistake. Please disregard it: it does not describe MOBIGUARD.
+
+Where MOBIGUARD stands: the final smoke tests have NOT all passed, because the smoke on the audit branch had not been run until now. Done so far:
+- On branch audit-fixes-2026-10 (commit 27e7a29): clean optimized rebuild (-O3, tag in the binary) and the 10 s debug run, 4 runs, all exit 0, commit tag and the new flags in every run header.
+- The audit's leaked output files: 507 of the 508 were already gone; the last one is removed. Nothing else was deleted.
+
+The smoke is running now (started 07:00 on 21 Oct): 150 cells from the real campaign job lists (with your 18 Oct decisions: 55 / 100 / 200 ms, K = 1-4, N up to 340, six speeds, six evidence levels, Hydra K and p), seeds 2 and 3, 181 s, 300 runs, 20 in parallel, about 3 hours. Nothing on seed 1. It covers all 32 experiments: PHANTOM Exp 1-5 and AB1, 4, 7-13; VANGUARD-HF Exp 1-5 and AB1, 4, 6-12; NEXUS N1-N3; Hydra. I will send the per-family tables (delay, flow table, hidden forwarding) and the pass / fail per item when it finishes.
+
+Please hold the paper edits until then: the 16 Oct smoke results predate your 18 Oct decisions and are not valid for this build. The paper folders are as I sent (PHANTOM is docs/phantom/, renamed from docs/phantom_exp23/).
