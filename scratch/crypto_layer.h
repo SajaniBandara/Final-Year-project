@@ -491,10 +491,10 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
-bool   g_audit_ctrl_hf_evidence       = false; // audit 2026-10-21: S5-S8 accusations at >= f+1 of a controller's RSUs cost it a trust step (like delay evidence)
-bool   g_audit_hf_cp_refresh          = false; // audit 2026-10-21: a compromised controller re-pushes its hidden-forwarding rules every second (A5/A7)
+bool   g_audit_ctrl_hf_evidence       = false; // audit 2026-10-21 (OFF: inert in the 4-arm test, at most 1 accused RSU per controller per cycle): S5-S8 accusations at >= f+1 of a controller's RSUs cost it a trust step (like delay evidence)
+bool   g_audit_hf_cp_refresh          = true;  // audit 2026-10-21 (ON, supervisor decision 72): a compromised controller re-pushes its hidden-forwarding rules every second (A5/A7)
 bool   g_hf_rsu_flagged[300]          = {};    // per cycle: RSU (local index) accused by S5-S8
-bool   g_audit_hf_cp_controllers      = false; // audit 2026-10-21: A5/A7 attackers = on-path RSUs of the compromised controllers in every experiment
+bool   g_audit_hf_cp_controllers      = true;  // audit 2026-10-21 (ON, supervisor): A5/A7 attackers = on-path RSUs of the compromised controllers in every experiment
 bool   g_audit_ab3_raw_time           = false; // audit 2026-10-18: AB3 arm -- unanchored (raw) forwarder timestamps for the per-hop delay
 bool   g_audit_ctrl_evidence_weighted = true;  // audit 2026-10-17: controller penalty per blocked FlowMod actually pushed (routing.cc UFCR)
 bool   g_audit_lstm_gate_off          = false; // audit 2026-10-17: never silence the LSTM for S3/S4 (lrad.h)

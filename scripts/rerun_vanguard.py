@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rerun_lib as rl
 
 HF = (5, 6, 7, 8); CP = (5, 7)
+KS = [1, 2, 3, 4]   # supervisor 2026-10-21: Exp 1 x-axis for the control-plane HF attacks A5/A7 = number of compromised controllers
 P5 = [20, 40, 60, 80, 100]; INTENS = [0.25, 0.50, 1.0]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340]   # supervisor 2026-10-17: N capped at 340
 DEF_P, DEF_I = 40, 1.0
 SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 %; Exp 3 and Exp 5 stay at 40 %
@@ -47,6 +48,10 @@ def jobs():
     for p in P5:
         for a in HF:
             for it in INTENS: L += trio("e1", f"A{a}_p{p}_i{int(it*100)}", a, p, it)
+    # Supervisor 2026-10-21: A5/A7 attackers are the compromised controllers' on-path RSUs (--audit_hf_cp_controllers), so p is quantised to whole
+    # controllers for them; their Exp 1 curve is reported over K = 1..4 compromised controllers (as PHANTOM A1/A3). The p runs stay for the ablations.
+    for K in KS:
+        for a in CP: L += trio("e1", f"A{a}_K{K}", a, DEF_P, DEF_I, extra=[f"--n_compromised_controllers={K}"])
     for s in SPEEDS:
         kw = dict(speed=s, trace=f"mobility_urban_v{s}.tcl")
         L += trio("e2", f"v{s}_benign", 0, 0, **kw)

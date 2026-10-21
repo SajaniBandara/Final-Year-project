@@ -30,6 +30,10 @@ def cells():
     T += ["vg_e2_v150_A5_full_cl", "vg_e3_N340_A5_full_cl", "vg_e5_A5_full_do", "vg_e5_A5_full_cl", "vg_e5_A7_full_do", "vg_e5_A7_full_cl", "vg_e1_A6_p40_i100_light_do"]
     T += ["vg_ab1_A5_p40_do", "vg_ab1_A5_p40_cl", "vg_ab1_A7_p40_do", "vg_ab1_A7_p40_cl", "vg_ab4_A5_p40_do", "vg_ab4_A6_p40_do", "vg_ab6_A7_p40_do", "vg_ab6_A8_p40_do",
           "vg_ab7_A5_p40_cl", "vg_ab8_A5_p40_cl", "vg_ab9_A5_p40_cl", "vg_ab10_A5_p40_cl", "vg_ab11rot0_A5_p40_cl", "vg_ab11rot1_A5_p40_cl", "vg_ab12_A5_p40_cl"]
+    # supervisor 2026-10-21: AB7 (quarantine off) is judged on the vehicle attacks, where quarantine is the only containment path (controller attacks are
+    # contained by revocation, so AB7 is flat there by design); A5/A7 Exp 1 is reported over K = 1..4 compromised controllers (end points here)
+    T += ["ph_ab7_A2_p40_cl", "ph_ab7_A4_p40_cl", "vg_ab7_A6_p40_cl", "vg_ab7_A8_p40_cl"]
+    for a in (5, 7): T += [f"vg_e1_A{a}_K1_full_do", f"vg_e1_A{a}_K4_full_do", f"vg_e1_A{a}_K4_full_cl"]
     # ---- NEXUS
     for a in range(1, 9): T.append(f"nx_n1_A{a}_p40_full_do")
     for a in (1, 3, 5, 7): T.append(f"nx_n1_A{a}_p40_full_cl")
