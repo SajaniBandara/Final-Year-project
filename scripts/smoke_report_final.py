@@ -187,9 +187,11 @@ def main():
         for x, j in pts:
             f = sc(j["tag"], nofn(j))
             if f: vals.append((x, f["M1"]))
-        if len(vals) >= 3:
+        if len(vals) >= 2:
             v = [t[1] for t in vals]; dip = any(v[i] < v[i - 1] - 1e-9 and v[i] < v[i + 1] - 1e-9 for i in range(1, len(v) - 1))
-            P(f"| {pre} {ex} | S{a} | {s} | " + ", ".join(f"{x}: {y:.3f}" for x, y in vals) + f" | {'DIP' if dip else ('monotone' if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else 'non-monotone')} |")
+            if len(v) == 2: verdict = "flat (<0.005)" if abs(v[1] - v[0]) < 0.005 else ("rises" if v[1] > v[0] else "falls")
+            else: verdict = "DIP" if dip else ("monotone" if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else "non-monotone")
+            P(f"| {pre} {ex} | S{a} | {s} | " + ", ".join(f"{x}: {y:.3f}" for x, y in vals) + f" | {verdict} |")
     # ---------- Hydra
     P(""); P("## Hydra: breach rate per configuration (control plane over K, data plane over p = 30 %); requirement: 'both' at or above 'compromise only'")
     P("| variant | point | seed | neither | mobility only | compromise only | both | both >= compromise |"); P("|---|---|---|---|---|---|---|---|")

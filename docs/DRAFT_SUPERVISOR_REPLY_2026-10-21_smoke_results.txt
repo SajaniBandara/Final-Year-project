@@ -1,0 +1,24 @@
+Hi sir, the smoke on branch audit-fixes-2026-10 (commit 27e7a29, optimized build) is finished: 300 of 300 runs completed with exit 0. Not all items passed: the failures are listed below, none explained away. Nothing was run on seed 1.
+
+Set: 150 cells from the real campaign job lists (your 18 Oct decisions: 55 / 100 / 200 ms, K = 1-4, N to 340, six speeds, six evidence levels, Hydra K and p) x seeds 2 and 3, 181 s. It covers all 32 experiments: PHANTOM Exp 1-5 and AB1, 4, 7-13; VANGUARD-HF Exp 1-5 and AB1, 4, 6-12; NEXUS N1-N3; Hydra. Scoring is each paper's own detector family; TAP, SFTO and eFADE ride in the same runs.
+
+PASSED
+- Full above its baseline: delay family vs TAP 32 of 32 cells; hidden-forwarding family vs eFADE 48 of 48; flow-table family vs SFTO-Guard 26 of 28.
+- Detection FPR of our own family: 110 of 112 cells at or below 5 %.
+- Closed loop: honest vehicles quarantined at most 0.6 % in every cell (limit 5 %).
+- Ablations: 50 of 58 rows show the expected effect on the arm's own metric, including AB6 on S7/S8, AB4, AB7, AB8, AB11, AB12 and AB13. N3: No-Crypto 209,427 -> 64 B per packet with 0 -> about 199,600 values exposed; No-LSTM on A6 0.905 -> 0.470 (seed 2); No-ZeroTrust UFCR 100 -> 0 %.
+- Hydra: control plane K = 1 and 4 and A3 K = 4, "both" at or above "compromise only" in 6 of 6.
+- Sweeps (end points): hidden forwarding falls with speed and N and rises with evidence level; PHANTOM S3 falls with speed and N.
+
+FAILED
+1. NEXUS N1, A4: full 0.533 / 0.535 against SFTO 0.608 / 0.606 (seeds 2 / 3). Time to detection 36.0 s against 6.0 s.
+2. PHANTOM Exp 3, A3, N = 340: FPR 5.6 % on both seeds (limit 5 %).
+3. AB1, hidden forwarding, detection only (seed 2): ablated above full, A5 0.533 vs 0.519 and A7 0.836 vs 0.815. Closed loop: A5 contained 81 % against 93 % but M4 4,877 ms against 12,290 ms (the criterion fails on M4 and containment).
+4. AB1, A1, closed loop: M4 912 ms against 434 ms and contained 38 % against 31 %.
+5. AB10 (A1, A2, seed 2): ablated contains slightly more than full (34 vs 31 %, 77 vs 75 %).
+6. AB9 on A5: no failover in either arm (0 / 0 on both seeds), so the arm cannot be separated.
+7. Hydra: "both" below "compromise only" in 2 of 10 data-plane cells (A2 p30 seed 3: 0.131 vs 0.171; A6 p30 seed 2: 0.957 vs 1.000, a saturated cell).
+
+Also note: PHANTOM A4 beats SFTO by only 0.690 vs 0.683 and detects 36 s after the first action against SFTO's 9 s. The sweeps hold two end points per axis, so dips and flat series (requirements 3 and 4) are judged only in the seed-1 rerun.
+
+Tables and the per-cell verdicts: docs/SMOKE_FINAL_2026-10-21.md in the repo. Please tell me which failures you want acted on before the seed-1 rerun, and I will hold the paper edits until you confirm.
