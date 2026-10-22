@@ -63,6 +63,8 @@ def mem_available_gb():
 def run_jobs(jobs, commit, workers=12, logdir=None, min_free_gb=8):
     logdir = Path(logdir or REPO / "logs" / "rerun"); logdir.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy(); env["LD_LIBRARY_PATH"] = LIB + ":" + env.get("LD_LIBRARY_PATH", "")
+    # supervisor 2026-10-23: jemalloc as the allocator (measured 21 % faster, outputs byte-identical); default allocator if the library is absent
+    if os.path.exists("/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"): env["LD_PRELOAD"] = "/usr/lib/x86_64-linux-gnu/libjemalloc.so.2"
     todo = [j for j in jobs if not complete(j, commit)]
     print(f"{len(jobs)} jobs, {len(jobs) - len(todo)} already complete, {len(todo)} to run", flush=True)
     running, queue = [], list(todo)
