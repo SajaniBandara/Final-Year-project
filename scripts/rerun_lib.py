@@ -26,7 +26,11 @@ def cmd(j):
     if j.get("trace"): c.append(f"--mobility_trace_file={MOB / j['trace']}")
     if j["arm"] == "tap": c += ["--enable_tap=1", "--enable_lrad_obu=0", "--enable_lrad_rsu=0"]
     elif j["arm"] in ("efade", "nodef"): c += ["--enable_lrad_obu=0", "--enable_lrad_rsu=0"]     # nodef: Hydra, no defence engine at all
-    else: c += LSTM_FLAGS
+    else:
+        c += LSTM_FLAGS
+        # supervisor 2026-10-22: speed-aware per-RSU LSTM cut-offs (benign p99 per observed-speed bin, calibrated on the LA urban speed traces);
+        # Manhattan runs keep their per-map file (no Manhattan speed calibration)
+        if "manhattan" not in str(j.get("trace") or ""): c.append(f"--cls_theta_speed_file={REPO / 'lstm_pipeline' / 'cls_theta_speed_la.txt'}")
     if j["mode"] == "cl": c.append("--enable_quarantine_enforcement=1")
     if j.get("ablates_crypto"): c.append("--disable_crypto=1")
     if j["attack"] in (1, 2) and j["arm"] != "tap": c.append("--dw_mark_suspect=1")

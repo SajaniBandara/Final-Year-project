@@ -1,3 +1,6 @@
+#include <deque>
+#include <algorithm>
+#include <sstream>
 #ifndef LSTM_LOGGER_H
 #define LSTM_LOGGER_H
 
@@ -587,6 +590,41 @@ inline std::string lstm_cls_theta_json_path()
 // Per-RSU P(attack) cut-offs for the classification head (Fix 2, 2026-08-20).
 // Empty => fall back to the spec default of P>0.5 for every RSU.
 static std::vector<float> g_cls_theta;
+// audit 2026-10-22 (--cls_theta_speed_file, empty = off): speed-aware per-RSU head thresholds. Each RSU's cut-off is looked up by the mean vehicle
+// speed it observed over the LSTM window (v_bar, m/s -- an input feature the RSU already measures, so no oracle). Table = each RSU's benign p99 of
+// P(attack) within each speed bin (floor 0.05), falling back to that RSU's p99 over all speeds where a bin has too few benign windows.
+// File: first line "edges e1 .. e(B-1)" (m/s), then one line per RSU: "r theta_0 .. theta_(B-1)".
+static std::string g_cls_theta_speed_file;
+static std::vector<double> g_cls_speed_edges;
+static std::vector<std::vector<float>> g_cls_theta_speed;
+static std::vector<std::deque<double>> g_vbar_hist;
+inline bool lstm_load_cls_theta_speed(const std::string& path, uint32_t n_rsus)
+{
+    std::ifstream f(path);
+    if (!f.is_open()) return false;
+    std::string tok; f >> tok;
+    if (tok != "edges") return false;
+    std::string line; std::getline(f, line);
+    { std::istringstream es(line); double e; while (es >> e) g_cls_speed_edges.push_back(e); }
+    g_cls_theta_speed.assign(n_rsus, {});
+    uint32_t r; while (f >> r) {
+        std::getline(f, line); std::istringstream ts(line); float t;
+        if (r < n_rsus) while (ts >> t) g_cls_theta_speed[r].push_back(t);
+    }
+    g_vbar_hist.assign(n_rsus, {});
+    return true;
+}
+inline float lstm_cls_theta_for(uint32_t r)
+{
+    if (r < g_cls_theta_speed.size() && r < g_vbar_hist.size() && !g_vbar_hist[r].empty() && !g_cls_theta_speed[r].empty()) {
+        double m = 0.0; int n = 0; for (double x : g_vbar_hist[r]) if (x >= 0.0) { m += x; ++n; }
+        if (n == 0) return (r < g_cls_theta.size()) ? g_cls_theta[r] : 0.5f;   // no vehicle seen in the window: the RSU's own all-speed cut-off
+        m /= (double)n;
+        size_t b = (size_t)(std::upper_bound(g_cls_speed_edges.begin(), g_cls_speed_edges.end(), m) - g_cls_speed_edges.begin());
+        if (b < g_cls_theta_speed[r].size()) return g_cls_theta_speed[r][b];
+    }
+    return (r < g_cls_theta.size()) ? g_cls_theta[r] : 0.5f;
+}
 
 inline bool lstm_load_cls_theta(const std::string& path, uint32_t n_rsus,
                                  std::vector<float>& out)
@@ -708,6 +746,11 @@ inline void lstm_logger_init(uint32_t n_rsus)
                               << (ok ? "from " + cp : std::string("unavailable -- using P>0.5"))
                               << ", high-confidence tier P>" << LSTM_HC_THETA_CLS
                               << std::endl;
+                    if (!g_cls_theta_speed_file.empty()) {
+                        bool sok = lstm_load_cls_theta_speed(g_cls_theta_speed_file, n_rsus);
+                        std::cout << "[LSTM_INFERENCE] speed-aware per-RSU thresholds " << (sok ? "from " + g_cls_theta_speed_file : std::string("NOT LOADED"))
+                                  << ", " << (g_cls_speed_edges.size() + 1) << " speed bins" << std::endl;
+                    }
                 }
             }
             if (enable_hf_theta)
@@ -1243,6 +1286,7 @@ inline void lstm_log_rsu_cycle(uint32_t r,
                       << " v_bar=" << v_bar_t << " D_div=" << D_div
                       << " A_tp=" << A_tp << " R_anom=" << R_anom
                       << " dmax_exceed=" << obs_exceeded_dmax << std::endl;
+        if (r < g_vbar_hist.size()) { g_vbar_hist[r].push_back(rho_t > 0 ? v_bar_t : -1.0); while ((int)g_vbar_hist[r].size() > LSTM_WINDOW) g_vbar_hist[r].pop_front(); }   // audit: speed-aware cut-off; -1 = no vehicle in coverage (v_bar is then a 14 m/s placeholder)
         std::vector<float> norm_feat = mglstm::lstm_normalize_features(g_lstm_model, raw_feat);
 
         auto& win = g_lstm_rsu_window[r];
@@ -1278,7 +1322,7 @@ inline void lstm_log_rsu_cycle(uint32_t r,
                 // not apply to a calibrated probability, so it is skipped here.
                 const float p_atk = mglstm::lstm_cls_prob(
                         g_lstm_model, mglstm::lstm_encode(g_lstm_model, win));
-                theta_used = (r < g_cls_theta.size()) ? g_cls_theta[r] : 0.5f;
+                theta_used = lstm_cls_theta_for(r);
                 score  = p_atk;                 // logged column becomes P(attack)
                 d_lstm = p_atk > theta_used;
             }
@@ -1308,7 +1352,7 @@ inline void lstm_log_rsu_cycle(uint32_t r,
                 const float hc = g_audit_lstm_hc_theta > 0.0 ? (float)g_audit_lstm_hc_theta : LSTM_HC_THETA;
                 const float recon = mglstm::lstm_forward_and_score(g_lstm_model, win);
                 const float p_atk = mglstm::lstm_cls_prob(g_lstm_model, mglstm::lstm_encode(g_lstm_model, win));
-                const float th_k = (r < g_cls_theta.size()) ? g_cls_theta[r] : 0.5f;
+                const float th_k = lstm_cls_theta_for(r);
                 const bool head = p_atk > th_k, bar = recon > hc;
                 d_lstm = (g_audit_lstm_rule == 1) ? head : (g_audit_lstm_rule == 2) ? bar : (head || bar);
                 g_lstm_last_score[r] = (g_audit_lstm_rule == 1) ? p_atk : recon;
