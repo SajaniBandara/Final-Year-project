@@ -161,9 +161,13 @@ uint64_t g_lambda_reinstall_cum[total_size] = {0};
 
 // Returns the first non-loopback IPv4 address of a node given its sim index (0-based).
 // NodeList IDs in this simulation are offset by 2 (management + controller nodes occupy 0,1).
+static uint64_t g_ipv4_bad_index = 0; static uint32_t g_ipv4_bad_last = 0;   // audit 2026-10-23: out-of-range node indices seen (was undefined behaviour)
 inline static uint32_t get_node_ipv4(uint32_t sim_node_index)
 {
-    Ptr<Node> nd = NodeList::GetNode(sim_node_index + 2);
+    // audit 2026-10-23: NodeList::GetNode has no bounds check; an out-of-range index read past the node vector (silently with glibc, a crash with
+    // jemalloc). Such a flow has no valid endpoint, so it gets no address. NodeList id = sim index + N_Controllers (the old +2 assumed 2 controllers).
+    if (sim_node_index + N_Controllers >= NodeList::GetNNodes()) { if (g_ipv4_bad_index++ < 5) std::cout << "[AUDIT-IPV4] out-of-range node index " << sim_node_index << " (nodes " << NodeList::GetNNodes() << ")" << std::endl; g_ipv4_bad_last = sim_node_index; return 0; }
+    Ptr<Node> nd = NodeList::GetNode(sim_node_index + N_Controllers);
     if (!nd) return 0;
     Ptr<Ipv4> ipv4 = nd->GetObject<Ipv4>();
     if (!ipv4) return 0;

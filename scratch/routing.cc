@@ -121694,8 +121694,13 @@ void updateTxop(uint32_t fid, uint32_t nodeid, uint32_t receiver_id, uint32_t pe
 	const Time now_t = Seconds(Now().GetSeconds());
 	const Time tg_t  = Seconds(tg);
 	const size_t row_n = linklifetimeMatrix_dsrc.size();
-	std::vector<std::vector<uint32_t>> nb_cache(row_n);
-	std::vector<char> nb_have(row_n, 0);
+	// Perf (audit 2026-10-23): the per-call neighbour cache is kept between calls and only the rows this call filled are cleared at exit, so no
+	// vector is reallocated per event. The lists computed are exactly the ones the per-call version built (byte-identical outputs).
+	static std::vector<std::vector<uint32_t>> nb_cache;
+	static std::vector<char> nb_have;
+	static std::vector<uint32_t> nb_touched;
+	if (nb_cache.size() < row_n) { nb_cache.resize(row_n); nb_have.resize(row_n, 0); }
+	struct NbReset { ~NbReset() { for (uint32_t r : nb_touched) { nb_have[r] = 0; nb_cache[r].clear(); } nb_touched.clear(); } } nb_reset;
 	auto nbrs = [&](uint32_t r) -> const std::vector<uint32_t>& {
 		if(!nb_have[r])
 		{
@@ -121705,6 +121710,7 @@ void updateTxop(uint32_t fid, uint32_t nodeid, uint32_t receiver_id, uint32_t pe
 				if(row[j] > 0.0) nb_cache[r].push_back(j);
 			}
 			nb_have[r] = 1;
+			nb_touched.push_back(r);
 		}
 		return nb_cache[r];
 	};
