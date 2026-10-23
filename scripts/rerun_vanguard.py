@@ -24,6 +24,7 @@ def aoei_point(a):
     (a0, r0, d0), (a1, r1, d1) = seg; t = (a - a0) / (a1 - a0)
     return round(min(1.0, max(0.10, r0 + t * (r1 - r0))), 3), round(min(1.0, max(0.0, d0 + t * (d1 - d0))), 3)
 AOEI6 = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]
+SHARE6 = [10, 28, 46, 64, 82, 100]   # Exp 4 panel (a): packet share in %
 WIT = ["--witness_f=1", "--witness_window=10"]
 
 def J(exp, cfg, arm, mode, attack, pct, inten=DEF_I, **kw):
@@ -60,9 +61,13 @@ def jobs():
         kw = dict(N=n, trace="mobility_urban_N400_perm.tcl")
         L += trio("e3", f"N{n}_benign", 0, 0, **kw)
         for a in HF: L += trio("e3", f"N{n}_A{a}", a, DEF_P, **kw)
+    # supervisor 2026-10-22: Exp 4 in two panels. The spec's combined index moved packet share and copy distance together (confounded).
+    # (a) packet share alone, copy distance at its default; (b) copy distance alone (the spec's six d_div values), share 100 %.
+    for r in SHARE6:
+        for a in HF: L += trio("e4s", f"share{r}_A{a}", a, DEF_P, r / 100.0)
     for ao in AOEI6:
-        r, dd = aoei_point(ao)
-        for a in HF: L += trio("e4", f"aoei{int(round(ao*100))}_A{a}", a, DEF_P, r, extra=[f"--hf_copy_div={dd}"])
+        dd = aoei_point(ao)[1]
+        for a in HF: L += trio("e4d", f"dist{int(round(dd * 1000)):03d}_A{a}", a, DEF_P, 1.0, extra=[f"--hf_copy_div={dd}"])
     for a in HF: L += trio("e5", f"A{a}", a, DEF_P)
     # ---- ablations. Full arm = the Exp1 intensity-100 runs ("A<a>_p<p>_i100"); CL full arm is its CL twin.
     def cfg1(a, p): return f"A{a}_p{p}_i100"
@@ -91,7 +96,7 @@ def jobs():
                 j = J("ab", cfg1(a, p), f"ab11rot{rot}", "cl", a, p, extra=["--ab11_reuse_probe=1", f"--enable_key_rotation={rot}"])
                 j["tag"] = f"vg_ab11rot{rot}_A{a}_p{p}_cl"; j["exp"] = "ab"; j["grp"] = "e1"; L.append(j)
     # ---- Lightweight VANGUARD-HF: HMAC only, no active HF detection. One detection-only twin per full-arm detection-only run of Exp 1-5.
-    for j in [x for x in L if x["arm"] == "full" and x["mode"] == "do" and x["exp"] in ("e1", "e2", "e3", "e4", "e5")]:
+    for j in [x for x in L if x["arm"] == "full" and x["mode"] == "do" and x["exp"] in ("e1", "e2", "e3", "e4s", "e4d", "e5")]:
         k = dict(j); k["arm"] = "light"; k["tag"] = j["tag"].replace("_full_do", "_light_do"); k["extra"] = [x for x in j["extra"] if x != "--ride_baselines=1"] + ["--lightweight_mode=1"]
         L.append(k)
     return L

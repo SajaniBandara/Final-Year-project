@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import rerun_lib as rl
 
 # Supervisor 2026-10-17/18: delay levels = the spec's 1.1/2/4 x Delta_max only (25 ms dropped); N capped at 340 (beyond it benign hotspots approach TCAM capacity).
+TRACE_MEAN_KMH = {10: 3.1, 40: 11.5, 70: 20.5, 100: 28.8, 130: 36.7, 150: 42.0}   # measured mean moving speed of mobility_urban_v<limit>.tcl
 P5 = [20, 40, 60, 80, 100]; DELAYS = [55, 100, 200]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340]
 KS = [1, 2, 3, 4]   # Supervisor 2026-10-18: Exp 1 x-axis for the controller attacks A1/A3 = number of compromised controllers
 RATIOS = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]; DEF_P, DEF_D = 40, 100
@@ -50,7 +51,10 @@ def jobs():
     for s in SPEEDS:
         kw = dict(speed=s, trace=f"mobility_urban_v{s}.tcl")
         L += trio("e2", f"v{s}_benign", 0, 0, **kw)
-        for a in (1, 2, 3, 4): L += trio("e2", f"v{s}_A{a}", a, SPEED_P, **kw)
+        for a in (1, 3, 4): L += trio("e2", f"v{s}_A{a}", a, SPEED_P, **kw)
+        # supervisor 2026-10-22: the vehicle delay attack is dwell-limited in Exp 2 (acts once per zone residence; residence uses the trace's measured
+        # mean moving speed). The controller delay attack stays always-on: a compromised controller re-poisons after every handoff.
+        L += trio("e2", f"v{s}_A2", 2, SPEED_P, **dict(kw, extra=["--hydra_dwell=1", "--hydra_compromise=0", f"--hydra_speed_kmh={TRACE_MEAN_KMH[s]}"]))
     # ---- Exp3 scale (nested subsets of one 400-vehicle trace)
     for n in NS:
         kw = dict(N=n, trace="mobility_urban_N400_perm.tcl")

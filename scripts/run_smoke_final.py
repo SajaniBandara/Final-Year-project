@@ -26,7 +26,7 @@ def cells():
     # ---- VANGUARD-HF
     for m in ("do", "cl"):
         for a in (5, 6, 7, 8): T.append(f"vg_e1_A{a}_p40_i100_full_{m}")
-    for a in (5, 6): T += [f"vg_e2_v10_A{a}_full_do", f"vg_e2_v150_A{a}_full_do", f"vg_e3_N100_A{a}_full_do", f"vg_e3_N340_A{a}_full_do", f"vg_e4_aoei10_A{a}_full_do", f"vg_e4_aoei100_A{a}_full_do"]
+    for a in (5, 6): T += [f"vg_e2_v10_A{a}_full_do", f"vg_e2_v150_A{a}_full_do", f"vg_e3_N100_A{a}_full_do", f"vg_e3_N340_A{a}_full_do"]
     T += ["vg_e2_v150_A5_full_cl", "vg_e3_N340_A5_full_cl", "vg_e5_A5_full_do", "vg_e5_A5_full_cl", "vg_e5_A7_full_do", "vg_e5_A7_full_cl", "vg_e1_A6_p40_i100_light_do"]
     T += ["vg_ab1_A5_p40_do", "vg_ab1_A5_p40_cl", "vg_ab1_A7_p40_do", "vg_ab1_A7_p40_cl", "vg_ab4_A5_p40_do", "vg_ab4_A6_p40_do", "vg_ab6_A7_p40_do", "vg_ab6_A8_p40_do",
           "vg_ab7_A5_p40_cl", "vg_ab8_A5_p40_cl", "vg_ab9_A5_p40_cl", "vg_ab10_A5_p40_cl", "vg_ab11rot0_A5_p40_cl", "vg_ab11rot1_A5_p40_cl", "vg_ab12_A5_p40_cl"]
@@ -36,7 +36,8 @@ def cells():
     for a in (5, 7): T += [f"vg_e1_A{a}_K1_full_do", f"vg_e1_A{a}_K4_full_do", f"vg_e1_A{a}_K4_full_cl"]
     # supervisor 2026-10-22: full curves for the sweeps the end points could not judge (design checked: the axis reaches the attack in each)
     for v in (10, 40, 70, 100, 130, 150): T += [f"ph_e2_v{v}_A1_full_do", f"ph_e2_v{v}_A2_full_do"]
-    for ao in (10, 28, 46, 64, 82, 100): T.append(f"vg_e4_aoei{ao}_A5_full_do")
+    # supervisor 2026-10-22: Exp 4 two panels -- packet share alone and copy distance alone (A5, A6)
+    for a in (5, 6): T += [f"vg_e4s_share{r}_A{a}_full_do" for r in (10, 28, 46, 64, 82, 100)] + [f"vg_e4d_dist{d:03d}_A{a}_full_do" for d in (980, 764, 548, 332, 144, 0)]
     for n in (100, 160, 220, 280, 340): T += [f"vg_e3_N{n}_A6_full_do", f"nx_n2_N{n}_A1_full_do"]
     for v in (10, 40, 70, 100, 130, 150): T += [f"vg_e2_v{v}_A{a}_full_do" for a in (5, 6, 7, 8)]   # supervisor 2026-10-22: VANGUARD Exp 2 active vs passive split
     # ---- NEXUS

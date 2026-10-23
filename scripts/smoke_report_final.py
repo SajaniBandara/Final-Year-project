@@ -200,7 +200,7 @@ def main():
     P("| sweep | variant | seed | points (x: M1) | monotone / dip |"); P("|---|---|---|---|---|")
     groups = {}
     for j in done:
-        m = re.match(r"(ph|vg)_(e2|e3|e4)_(\w+?)_A(\d)_full_do_smk_s(\d)$", j["tag"]) or re.match(r"(nx)_(n2)_N(\d+)_A(\d)_full_do_smk_s(\d)$", j["tag"])
+        m = re.match(r"(ph|vg)_(e2|e3|e4|e4s|e4d)_(\w+?)_A(\d)_full_do_smk_s(\d)$", j["tag"]) or re.match(r"(nx)_(n2)_N(\d+)_A(\d)_full_do_smk_s(\d)$", j["tag"])
         if m: groups.setdefault((m.group(1), m.group(2), m.group(4), m.group(5)), []).append((m.group(3), j))
     def xv(x): 
         d = re.findall(r"[\d.p]+", x.replace("p", ".")); return float(d[0]) if d else 0.0
