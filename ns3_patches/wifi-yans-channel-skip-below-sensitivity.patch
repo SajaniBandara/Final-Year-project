@@ -1,0 +1,18 @@
+--- /home/sdvn_hidden_attacks/audit_mobiguard/ns-3.35/src/wifi/model/yans-wifi-channel.cc.orig	2026-10-23 02:52:49.835658063 +0530
++++ /home/sdvn_hidden_attacks/audit_mobiguard/ns-3.35/src/wifi/model/yans-wifi-channel.cc	2026-10-23 02:52:49.901525957 +0530
+@@ -99,8 +99,14 @@
+             }
+ 
+           Ptr<MobilityModel> receiverMobility = (*i)->GetMobility ()->GetObject<MobilityModel> ();
+-          Time delay = m_delay->GetDelay (senderMobility, receiverMobility);
+           double rxPowerDbm = m_loss->CalcRxPower (txPowerDbm, senderMobility, receiverMobility);
++          // MOBIGUARD audit 2026-10-23: a receiver below its sensitivity is dropped by Receive() before any processing (no interference entry,
++          // no RNG draw), so skip it here instead of copying the PPDU and scheduling an event that does nothing. Same receptions, less work.
++          if ((rxPowerDbm + (*i)->GetRxGain ()) < (*i)->GetRxSensitivity ())
++            {
++              continue;
++            }
++          Time delay = m_delay->GetDelay (senderMobility, receiverMobility);
+           NS_LOG_DEBUG ("propagation: txPower=" << txPowerDbm << "dbm, rxPower=" << rxPowerDbm << "dbm, " <<
+                         "distance=" << senderMobility->GetDistanceFrom (receiverMobility) << "m, delay=" << delay);
+           Ptr<WifiPpdu> copy = ppdu->Copy ();

@@ -81,6 +81,20 @@ def breach(tag, a, warm=45):
     if not den: return None
     return min(1.0, num / den) if a >= 5 else num / den
 def nofn(j): return int(j.get("N", 200) or 200)
+def ab13_family_m1(e, s1bit):
+    """AB13 paired scoring: delay family = s1bit | S2 | LSTM alarms corroborated by s1bit or S2 at the same node within the previous 10 cycles."""
+    import copy, collections
+    B = {n: 1 << i for i, n in enumerate(es.FLAG_NAMES)}; acc = collections.defaultdict(list); X = 1 << 25
+    for n, l in e["alm"].items():
+        for (c, w, m) in l:
+            if m & (s1bit | B["S2"]): acc[n].append(c)
+    x = copy.deepcopy(e); d = collections.defaultdict(dict)
+    for n, l in e["alm"].items():
+        for (c, w, m) in l:
+            if m & (s1bit | B["S2"]): d[n][c] = (w, X)
+            elif (m & B["LSTM"]) and any(0 <= c - t < 10 for t in acc.get(n, ())): d[n][c] = (10, X)
+    x["alm"] = {n: [(c, w, m) for c, (w, m) in sorted(v.items())] for n, v in d.items()}
+    return es.score(x, 200, 64, 181, es.WARMUP_S, False, X)[1]["M1"]
 def main():
     man = json.load(open(REPO / "docs/smoke_final_manifest.json")); by = {j["tag"]: j for j in man}
     done = [j for j in man if rc_ok(j["tag"])]; bad = [j for j in man if (R / f"rc_{j['tag']}.txt").exists() and not rc_ok(j["tag"])]
@@ -132,7 +146,7 @@ def main():
         m = re.match(r"(ph|vg)_ab(\w+?)_A(\d)_p40_(do|cl)_smk_s(\d)$", tag)
         if not m: return None
         pre, ab, a, mode, s = m.groups(); a = int(a)
-        full = f"{pre}_e1_A{a}_p40_d100_full_{mode}" if pre == "ph" and a in (1, 2) else (f"ph_e1_A{a}_p40_full_{mode}" if pre == "ph" else f"vg_e1_A{a}_p40_i100_full_{mode}")
+        full = f"{pre}_e1_A{a}_p40_d496_full_{mode}" if pre == "ph" and a in (1, 2) else (f"ph_e1_A{a}_p40_full_{mode}" if pre == "ph" else f"vg_e1_A{a}_p40_i100_full_{mode}")
         return full + f"_smk_s{s}", ab, a, mode, s
     for j in sorted(done, key=lambda j: j["tag"]):
         r = fullcl(j["tag"]) if j["exp"] == "ab" else None
@@ -165,10 +179,13 @@ def main():
             # supervisor 2026-10-21: AB10 (false keys) is measured on what the keys protect: the share of invalid (forged) proofs accepted
             if x and y: P(f"| AB10 | {cell} | {s} | forged proofs accepted % (of invalid) | {f3(x['forged'],1)} ({f3(x['invalid'],0)}) | {f3(y['forged'],1)} ({f3(y['invalid'],0)}) | ablated accepts forgeries | {'PASS' if y['forged'] > x['forged'] + 1e-9 else 'FAIL'} |")
     for j in sorted(done, key=lambda j: j["tag"]):   # AB11 and AB13 and N3 have their own pairing
-        m = re.match(r"ph_ab13_v(\d+)_d(\d+)_adaptive_do_smk_s(\d)$", j["tag"])
+        # MOBIGUARD audit 2026-10-24 (supervisor): AB13 paired on the vehicle delay attack -- adaptive S1 (acting) vs the static cut-off evaluated on the
+        # same packets (bit 19, S1_STATIC); each arm's delay family counts LSTM alarms only through its own S1/S2 (the simulator's LSTM_D rule).
+        m = re.match(r"ph_ab13p_v(\d+)_d(\d+)_A2_do_smk_s(\d)$", j["tag"])
         if m:
-            sp, d, s = m.groups(); st = f"ph_ab13_v{sp}_d{d}_static_do_smk_s{s}"; x, y = sc(j["tag"]), sc(st)
-            if x and y: P(f"| AB13 | A1 {sp} km/h {d} ms | {s} | M1 adaptive / static | {f3(x['M1'])} | {f3(y['M1'])} | static not above adaptive (tie allowed at 60) | {'PASS' if y['M1'] <= x['M1'] + (0.005 if sp == '60' else 1e-9) else 'FAIL (static above)'} |")
+            sp, d, s = m.groups(); e = ev(j["tag"]); fam = []
+            for bit in (1 << es.FLAG_NAMES.index("S1"), 1 << es.FLAG_NAMES.index("S1_STATIC")): fam.append(ab13_family_m1(e, bit))
+            P(f"| AB13 | A2 {sp} km/h {d} ms (paired) | {s} | delay-family M1 adaptive / static | {f3(fam[0])} | {f3(fam[1])} | static not above adaptive (tie allowed at 60) | {'PASS' if fam[1] <= fam[0] + (0.005 if sp == '60' else 1e-9) else 'FAIL (static above)'} |")
         m = re.match(r"(ph|vg)_ab11rot1_A(\d)_p40_cl_smk_s(\d)$", j["tag"])
         if m:
             pre, a, s = m.groups(); t0 = j["tag"].replace("rot1", "rot0"); x, y = last(j["tag"]), last(t0)
@@ -219,8 +236,27 @@ def main():
             strict = any(v[i] < v[i - 1] - 1e-9 and v[i] < v[i + 1] - 1e-9 for i in range(1, len(v) - 1))
             dip = any(v[i] < v[i - 1] - tol[i] - 1e-9 and v[i] < v[i + 1] - tol[i] - 1e-9 for i in range(1, len(v) - 1))
             if len(v) == 2: verdict = "flat (<0.005)" if abs(v[1] - v[0]) < 0.005 else ("rises" if v[1] > v[0] else "falls")
-            else: verdict = "DIP" if dip else ("dip within seed spread" if strict else ("monotone" if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else "non-monotone"))
+            else: verdict = "per-point dip (see the requirement check)" if dip else ("dip within seed spread" if strict else ("monotone" if all(v[i] <= v[i + 1] for i in range(len(v) - 1)) or all(v[i] >= v[i + 1] for i in range(len(v) - 1)) else "non-monotone"))
             P(f"| {pre} {ex} | S{a} | {s} | " + ", ".join(f"{x}: {y:.3f}" for x, y in vals) + f" | {verdict} |")
+    # MOBIGUARD audit 2026-10-24 (supervisor: sweep dips are fine as far as the 4 requirements hold): each sweep judged on the two-seed mean (where
+    # both seeds ran) -- trend beyond the sweep's mean seed spread (not flat, requirement 3) and MOBIGUARD above its baseline at every point (requirement 4)
+    P(""); P("## Sweeps judged by the 4 requirements"); P("| sweep | variant | points (MOBIGUARD / baseline) | trend | result |"); P("|---|---|---|---|---|")
+    for (pre, ex, a), byseed in sorted(M.items()):
+        xs = sorted({x for d in byseed.values() for x in d}, key=xv)
+        if ex == "e4d": xs = xs[::-1]
+        pts, spread = [], []
+        for x in xs:
+            jj = [j for (p2, e2, a2, s2), pp in groups.items() if (p2, e2, a2) == (pre, ex, a) for (x2, j) in pp if x2 == x]
+            f = [sc(j["tag"], nofn(j)) for j in jj]; b = [sc(j["tag"], nofn(j), BASE_BIT[int(a)]) for j in jj]
+            f = [t["M1"] for t in f if t]; b = [t["M1"] for t in b if t]
+            if not f or not b: continue
+            pts.append((x, sum(f) / len(f), sum(b) / len(b)))
+            if len(f) == 2: spread.append(abs(f[0] - f[1]))
+        if len(pts) < 2: continue
+        tol = sum(spread) / len(spread) if spread else 0.0; dlt = pts[-1][1] - pts[0][1]; flat = abs(dlt) <= max(tol, 0.005); inv = [x for x, f, b in pts if f <= b]
+        if flat and ex == "e4d" and a in ("6", "8") and not inv: res = "PASS (vehicle line, flat by design: decision 80)"
+        else: res = "PASS" if not flat and not inv else ("FAIL (flat)" if flat else "FAIL (not above baseline at " + ", ".join(inv) + ")")
+        P(f"| {pre} {ex} | S{a} | " + ", ".join(f"{x}: {f:.3f}/{b:.3f}" for x, f, b in pts) + f" | {'rises' if dlt > 0 else 'falls'} {dlt:+.3f} (spread {tol:.3f}) | {res} |")
     # ---------- Hydra
     P(""); P("## Hydra: breach rate per configuration (control plane over K, data plane over p = 30 %); requirement: 'both' at or above 'compromise only'; below it = the speed effect (supervisor 2026-10-21: without a window the two configs differ only in speed)")
     P("| variant | point | seed | neither | mobility only | compromise only | both | both >= compromise |"); P("|---|---|---|---|---|---|---|---|")

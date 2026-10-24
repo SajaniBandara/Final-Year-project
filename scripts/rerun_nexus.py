@@ -12,11 +12,11 @@ import rerun_lib as rl
 REPO = Path(__file__).resolve().parent.parent
 TRACE = "mobility_manhattan_N400_perm.tcl"
 THETA = str(REPO / "lstm_pipeline" / "cls_theta_manhattan.json"); P99 = str(REPO / "lstm_pipeline" / "feature_p99.json")
-P5 = [20, 40, 60, 80, 100]; NS = [100, 160, 220, 280, 340]; WIT = ["--witness_f=1", "--witness_window=10"]   # supervisor 2026-10-17: N capped at 340
+P5 = [20, 40, 60, 80, 100]; NS = [100, 160, 220, 280]; WIT = ["--witness_f=1", "--witness_window=10"]   # MOBIGUARD audit 2026-10-24: N ends at 280 (flow-table capacity)
 # Manhattan re-calibration on benign + attack validation seeds 2,3 with the LA rules (docs/calibration_manhattan/): U_thresh by best MCC at FPR <= 1 %,
 # S1 jitter suppression ON (OFF raises 4.3 % S1 false alarms per node-cycle there), SFTO theta matched to LRAD's benign rate (1.08 %), TAP margin
 # unchanged (the same grid point matches LRAD at 0.93 %).
-MANH_CAL = ["--s4_rel_theta=0.06", "--sfto_theta=0.2148", "--tap_margin=0.013817", "--s4_blame_win_min=35"]   # supervisor 2026-10-21: per-map calibration on Manhattan benign runs (seeds 2,3); S4 and both baselines at the same per-family benign rate as LA; S4 blame bar = Manhattan benign p99 of the top 10-cycle sum
+MANH_CAL = ["--s4_rel_theta=0.08", "--sfto_theta=0.303371", "--tap_margin=0.286763674", "--s4_blame_win_min=35"]   # MOBIGUARD audit 2026-10-24: recalibrated on the Falcon network (rerun_lib.MAP_VALUES applies them too)   # supervisor 2026-10-21: per-map calibration on Manhattan benign runs (seeds 2,3); S4 and both baselines at the same per-family benign rate as LA; S4 blame bar = Manhattan benign p99 of the top 10-cycle sum
 # Supervisor audit 2026-10-17: No-LSTM = the LSTM switched off (the per-feature p99 substitute was a zero-tolerance crypto-counter rule fitted on
 # the test seeds and beat Full). --nolstm_mode stays available.
 LAYER = {"nocrypto": ["--nocrypto_mode=1"], "nolstm": ["--enable_lstm_inference=0", "--enable_lstm_cls=0"],

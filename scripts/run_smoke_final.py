@@ -14,20 +14,20 @@ def cells():
     T = []
     # ---- PHANTOM
     for m in ("do", "cl"):
-        for a in (1, 2): T.append(f"ph_e1_A{a}_p40_d100_full_{m}")
+        for a in (1, 2): T.append(f"ph_e1_A{a}_p40_d496_full_{m}")
         for a in (3, 4): T.append(f"ph_e1_A{a}_p40_full_{m}")
-    for a in (1, 3): T += [f"ph_e1_A{a}_p40_d100_light_do" if a == 1 else "ph_e1_A3_p40_light_do"]
-    T += ["ph_e1_A1_K1_d100_full_do", "ph_e1_A1_K4_d100_full_do", "ph_e1_A1_K4_d100_full_cl", "ph_e1_A3_K1_full_do", "ph_e1_A3_K4_full_do", "ph_e1_A3_K4_full_cl"]
-    for a in (1, 3): T += [f"ph_e2_v10_A{a}_full_do", f"ph_e2_v150_A{a}_full_do", f"ph_e3_N100_A{a}_full_do", f"ph_e3_N340_A{a}_full_do", f"ph_e5_A{a}_full_do", f"ph_e5_A{a}_full_cl"]
-    T += ["ph_e2_v150_A1_full_cl", "ph_e3_N340_A1_full_cl", "ph_e4_r0p1_A1_full_do", "ph_e4_r1p0_A1_full_do", "ph_e4_A3_full_do", "ph_e2_v10_A2_full_do", "ph_e3_N340_A4_full_do", "ph_e4_A4_full_do"]
+    for a in (1, 3): T += [f"ph_e1_A{a}_p40_d496_light_do" if a == 1 else "ph_e1_A3_p40_light_do"]
+    T += ["ph_e1_A1_K1_d496_full_do", "ph_e1_A1_K4_d496_full_do", "ph_e1_A1_K4_d496_full_cl", "ph_e1_A3_K1_full_do", "ph_e1_A3_K4_full_do", "ph_e1_A3_K4_full_cl"]
+    for a in (1, 3): T += [f"ph_e2_v10_A{a}_full_do", f"ph_e2_v150_A{a}_full_do", f"ph_e3_N100_A{a}_full_do", f"ph_e3_N280_A{a}_full_do", f"ph_e5_A{a}_full_do", f"ph_e5_A{a}_full_cl"]
+    T += ["ph_e2_v150_A1_full_cl", "ph_e3_N280_A1_full_cl", "ph_e4_r0p1_A1_full_do", "ph_e4_r1p0_A1_full_do", "ph_e4_A3_full_do", "ph_e2_v10_A2_full_do", "ph_e3_N280_A4_full_do", "ph_e4_A4_full_do"]
     T += ["ph_ab1_A1_p40_do", "ph_ab1_A1_p40_cl", "ph_ab1_A2_p40_do", "ph_ab4_A2_p40_do", "ph_ab4_A2_p40_cl",
           "ph_ab7_A1_p40_cl", "ph_ab7_A3_p40_cl", "ph_ab8_A1_p40_cl", "ph_ab8_A3_p40_cl", "ph_ab9_A1_p40_cl", "ph_ab9_A3_p40_cl", "ph_ab10_A1_p40_cl", "ph_ab10_A2_p40_cl",
-          "ph_ab11rot0_A1_p40_cl", "ph_ab11rot1_A1_p40_cl", "ph_ab12_A1_p40_cl", "ph_ab12_A3_p40_cl", "ph_ab13_v60_d21_adaptive_do", "ph_ab13_v60_d21_static_do", "ph_ab13_v10_d21_adaptive_do", "ph_ab13_v10_d21_static_do"]
+          "ph_ab11rot0_A1_p40_cl", "ph_ab11rot1_A1_p40_cl", "ph_ab12_A1_p40_cl", "ph_ab12_A3_p40_cl", "ph_ab13p_v60_d244_A2_do", "ph_ab13p_v10_d244_A2_do"]
     # ---- VANGUARD-HF
     for m in ("do", "cl"):
         for a in (5, 6, 7, 8): T.append(f"vg_e1_A{a}_p40_i100_full_{m}")
-    for a in (5, 6): T += [f"vg_e2_v10_A{a}_full_do", f"vg_e2_v150_A{a}_full_do", f"vg_e3_N100_A{a}_full_do", f"vg_e3_N340_A{a}_full_do"]
-    T += ["vg_e2_v150_A5_full_cl", "vg_e3_N340_A5_full_cl", "vg_e5_A5_full_do", "vg_e5_A5_full_cl", "vg_e5_A7_full_do", "vg_e5_A7_full_cl", "vg_e1_A6_p40_i100_light_do"]
+    for a in (5, 6): T += [f"vg_e2_v10_A{a}_full_do", f"vg_e2_v150_A{a}_full_do", f"vg_e3_N100_A{a}_full_do", f"vg_e3_N280_A{a}_full_do"]
+    T += ["vg_e2_v150_A5_full_cl", "vg_e3_N280_A5_full_cl", "vg_e5_A5_full_do", "vg_e5_A5_full_cl", "vg_e5_A7_full_do", "vg_e5_A7_full_cl", "vg_e1_A6_p40_i100_light_do"]
     T += ["vg_ab1_A5_p40_do", "vg_ab1_A5_p40_cl", "vg_ab1_A7_p40_do", "vg_ab1_A7_p40_cl", "vg_ab4_A5_p40_do", "vg_ab4_A6_p40_do", "vg_ab6_A7_p40_do", "vg_ab6_A8_p40_do",
           "vg_ab7_A5_p40_cl", "vg_ab8_A5_p40_cl", "vg_ab9_A5_p40_cl", "vg_ab10_A5_p40_cl", "vg_ab11rot0_A5_p40_cl", "vg_ab11rot1_A5_p40_cl", "vg_ab12_A5_p40_cl"]
     # supervisor 2026-10-21: AB7 (quarantine off) is judged on the vehicle attacks, where quarantine is the only containment path (controller attacks are
@@ -38,13 +38,13 @@ def cells():
     for v in (10, 40, 70, 100, 130, 150): T += [f"ph_e2_v{v}_A1_full_do", f"ph_e2_v{v}_A2_full_do"]
     # supervisor 2026-10-22: Exp 4 two panels -- packet share alone and copy distance alone (A5, A6)
     for a in (5, 6): T += [f"vg_e4s_share{r}_A{a}_full_do" for r in (10, 28, 46, 64, 82, 100)] + [f"vg_e4d_dist{d:03d}_A{a}_full_do" for d in (980, 764, 548, 332, 144, 0)]
-    for n in (100, 160, 220, 280, 340): T += [f"vg_e3_N{n}_A6_full_do", f"nx_n2_N{n}_A1_full_do"]
+    for n in (100, 160, 220, 280): T += [f"vg_e3_N{n}_A6_full_do", f"nx_n2_N{n}_A1_full_do"]
     for v in (10, 40, 70, 100, 130, 150): T += [f"vg_e2_v{v}_A{a}_full_do" for a in (5, 6, 7, 8)]   # supervisor 2026-10-22: VANGUARD Exp 2 active vs passive split
     # ---- NEXUS
     for a in range(1, 9): T.append(f"nx_n1_A{a}_p40_full_do")
     for a in (1, 3, 5, 7): T.append(f"nx_n1_A{a}_p40_full_cl")
     T += ["nx_n1_A1_p40_light_do", "nx_n1_A3_p40_light_do"]
-    for a in (1, 5): T += [f"nx_n2_N100_A{a}_full_do", f"nx_n2_N340_A{a}_full_do"]
+    for a in (1, 5): T += [f"nx_n2_N100_A{a}_full_do", f"nx_n2_N280_A{a}_full_do"]
     for lay in ("nolstm", "nocrypto", "nozerotrust"):
         for a in (3, 6): T.append(f"nx_n3_{lay}_A{a}_p40_{lay}_do")
     # supervisor 2026-10-22: No-LSTM is judged where the LSTM contributes (flooding A4 and hidden forwarding A6)

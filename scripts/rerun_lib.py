@@ -16,11 +16,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 # LSTM configuration of the final runs: set by the head/bar decision (docs/LSTM_HEAD_VS_BAR_2026-10-10.md). "bar" = reconstruction bar only.
 LSTM_FLAGS = ["--enable_lstm_inference=1", "--enable_lstm_cls=1"]
 SIM, SEED = 181, 1
+MAP_VALUES = {   # MOBIGUARD audit 2026-10-24: docs/calibration/step3_2026-10-23 (values_final_v4)
+    "manh": ["--s4_rel_theta=0.08", "--s4_blame_win_min=35.0", f"--cls_theta_file={REPO / 'lstm_pipeline' / 'cls_theta_manhattan.json'}", "--tap_margin=0.286763674", "--sfto_theta=0.303371"],
+    "hw":   ["--s4_rel_theta=0.03", "--s4_blame_win_min=11.0", "--s1_delta0=0.006053", "--s1_alpha_rho=0.0000276", "--s1_alpha_vlin=0", "--tap_margin=0.153441838", "--sfto_theta=0.082105"]}
 
 def cmd(j):
     c = ["nice", "-n10", str(BIN), f"--N_Vehicles={j.get('N', 200)}", "--N_RSUs=64", "--N_Controllers=4", "--mobility_scenario=0",
          f"--maxspeed={j.get('speed', 150)}", "--use_sumo_mobility=1", "--architecture=3", f"--simTime={SIM}",
-         f"--attack_percentage={j['pct']}", f"--attack_delay_ms={j.get('delay', 100)}", f"--sim_seed={j.get('seed', SEED)}",
+         f"--attack_percentage={j['pct']}", f"--attack_delay_ms={j.get('delay', 496)}", f"--sim_seed={j.get('seed', SEED)}",
          f"--run_tag={j['tag']}", "--aux_logs=0"]
     if j["attack"] != 0: c.append(f"--attack_number={j['attack']}")
     if j.get("trace"): c.append(f"--mobility_trace_file={MOB / j['trace']}")
@@ -30,14 +33,22 @@ def cmd(j):
         c += LSTM_FLAGS
         # supervisor 2026-10-22: speed-aware per-RSU LSTM cut-offs (benign p99 per observed-speed bin, calibrated on the LA urban speed traces);
         # Manhattan runs keep their per-map file (no Manhattan speed calibration)
-        if "manhattan" not in str(j.get("trace") or ""): c.append(f"--cls_theta_speed_file={REPO / 'lstm_pipeline' / 'cls_theta_speed_la.txt'}")
+        # MOBIGUARD audit 2026-10-24: retrained-LSTM speed tables per map (LA urban, highway); Manhattan keeps its per-RSU file (MAP_VALUES below)
+        _tr = str(j.get("trace") or "")
+        if "manhattan" not in _tr: c.append(f"--cls_theta_speed_file={REPO / 'lstm_pipeline' / ('cls_theta_speed_hw.txt' if 'highway' in _tr else 'cls_theta_speed_la.txt')}")
     if j["mode"] == "cl": c.append("--enable_quarantine_enforcement=1")
     if j.get("ablates_crypto"): c.append("--disable_crypto=1")
     if j["attack"] in (1, 2) and j["arm"] != "tap": c.append("--dw_mark_suspect=1")
     # Supervisor audit 2026-10-17 (AB1): the detection comparison runs with the RSU evaluation delay off, so both arms see the same attack;
     # the closed-loop AB1 twins keep it (M6, the OBU stage's latency benefit).
     if j["arm"] == "ab1" and j["mode"] == "do": c.append("--rsu_eval_us=0")
-    return c + list(j.get("extra", []))
+    # MOBIGUARD audit 2026-10-24 (step-3 recalibration on the Falcon network, rm6_ re-match): per-map calibration values replace any in the job;
+    # LA values are the compiled defaults. Manhattan: per-RSU LSTM file + S4/blame/TAP/SFTO; highway: S1 baseline + S4/blame/TAP/SFTO.
+    _tr = str(j.get("trace") or ""); _m = "manh" if "manhattan" in _tr else "hw" if "highway" in _tr else None
+    _own = ("--tap_margin", "--sfto_theta", "--s4_rel_theta", "--s4_blame_win_min", "--cls_theta_file", "--s1_delta0", "--s1_alpha_rho", "--s1_alpha_vlin")
+    ex = list(j.get("extra", []))
+    if _m: ex = [x for x in ex if not x.startswith(_own)] + MAP_VALUES[_m]
+    return c + ex
 
 def complete(j, commit):
     try:

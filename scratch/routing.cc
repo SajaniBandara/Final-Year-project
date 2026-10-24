@@ -1,4 +1,7 @@
 #include <set>
+#include <tuple>
+#include "ns3/wifi-mac-queue-item.h"
+#include "ns3/wifi-mac.h"
 #include "ns3/wave-module.h"
 #include "ns3/csma-helper.h"
 #include "ns3/lte-helper.h"
@@ -114822,6 +114825,36 @@ double t_quarantine_evt[total_size] = {0.0};   // set ONLY by the SC.Quarantine 
 struct PktVerify { std::map<uint32_t, double> last_t; };   // node -> time of its latest successful verification of this packet slot
 std::map<uint64_t, PktVerify> g_pkt_verify_hops;   // (flow<<32 | packet slot) -> the distinct nodes that verified its LATEST transmission (slots restart every routing cycle)
 std::map<uint64_t, uint32_t> g_slot_hops;       // verifications on the path of the slot's LATEST delivered packet (read at delivery, same lifetime as packet_delay_routing)
+// audit 2026-10-22 (--audit_crypto_on_wire, default off): crypto MEASURED in the simulation. Every relay hop's ML-DSA-87 signature and the proofs the
+// simulator actually produces (64-byte SHA3-512 commitments, pi_delay / pi_hop) accumulate on the frame (paper: "accumulate into the packet's growing
+// signature and proof set"), so they cost real air time; each hop's send is delayed by its signing time plus batch verification of the signatures it
+// received, and the destination's final batch verification is added to the packet's latency. Per-operation times = medians of the simulator's own
+// per-operation log (crypto_timing_log, this host, 2026-10-22): sign 76.38 us (n = 17,069); batch verification = C0 + C1 * n (existing constants).
+bool     g_audit_crypto_on_wire = true;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287)
+double   CONST_SIGN_US          = 76.38;
+// Falcon per-operation times: medians of the simulator's own per-operation log (crypto_timing_log, --aux_logs=1) on a calibration run with
+// --audit_sig_alg=1, frozen like the ML-DSA constants (decision 2026-10-09: deterministic runs). Set by the calibration step.
+double   CONST_F512_SIGN_US     = 148.15;  // median, n = 12,877 (calibration run fcal, 2026-10-22)
+double   CONST_F512_VERIFY_US   = 29.81;   // median, n = 5,817
+double   CONST_F1024_SIGN_US    = 219.75;  // median, n = 4,537 (anchor_sign)
+std::vector<std::vector<uint8_t>> g_anchor_records;              // per node: forwarding records of the current 1 s cycle
+std::vector<std::vector<uint8_t>> g_anchor_pk, g_anchor_sk;      // per node Falcon-1024 keys
+double   g_anchor_bytes_sum = 0.0; uint64_t g_anchor_frames = 0;
+const uint32_t ANCHOR_HDR_BYTES = 16;                              // node id, cycle, record count, key epoch
+double   g_audit_wire_bytes_override = -1.0;
+// audit 2026-10-22 (--audit_mac_driven_fwd, default off): the hop forwarding stops sending a fresh copy of a frame while the MAC still holds the previous
+// copy; the copy leaves the MAC's hands only when the MAC reports it acknowledged (AckedMpdu) or finally dropped (DroppedMpdu). Without this, a frame that
+// takes longer than the formula timer (any frame above 750 B) is duplicated every timer tick, the queues grow and delivery collapses.
+bool     g_audit_mac_driven_fwd = true;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287)
+uint32_t g_audit_wire_mode      = 1;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287) (replace per hop)
+double   g_delta_max            = 0.463;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287) (vehicle-sent hops: benign p99.9; S2 + STARK bound)   // audit 2026-10-22: one protocol constant Delta_max (s) for S2 and the STARK timing bound (< 0 = keep both at 50 ms)
+bool     g_audit_anchors        = true;   // DEBUG/decomposition: send the per-node Falcon-1024 anchors    // 0 = signatures accumulate per hop (papers' design), 1 = each relay replaces the previous signature (design D)
+std::set<std::tuple<uint32_t, uint32_t, uint32_t, uint32_t>> g_in_mac;   // (flow, packet, sender, next hop) frames the MAC still holds
+uint64_t g_mac_acked = 0, g_mac_dropped = 0, g_mac_hold_waits = 0, g_mac_queue_dropped = 0;
+double   g_audit_wire_timer_factor = 1.0;   // DEBUG only: multiplies the hop retry timer for crypto-carrying frames   // DEBUG only: per-hop crypto bytes override (< 0 = real sizes)
+std::map<uint64_t, uint32_t> g_wire_sigs;       // (flow, packet) -> signatures carried
+std::map<uint64_t, uint32_t> g_wire_last_signer; // (flow, packet) -> last relay that signed (retries do not re-sign)
+double   g_wire_crypto_bytes_sum = 0.0; uint64_t g_wire_sends = 0;
 double   current_m6_crypto_s = 0.0;               // M6 second column: mean constant crypto time on the delivered packets' paths [s]
 double   g_lat_sum_cum_s = 0.0, g_m6_crypto_sum_cum_s = 0.0; uint32_t g_lat_deliv_cum = 0;   // cumulative, for per-cycle deltas
 uint32_t g_lmit_uncontained_n = 0;             // attackers that acted and were never contained (their latency is unbounded)
@@ -114843,7 +114876,7 @@ double   g_lmit_cq_lat_s = 0.0, g_lmit_cr_lat_s = 0.0;   // sums of their latenc
 // same instants the *_send_gt ground-truth counters increment -- so it is the
 // send-side truth, set before any detector runs.
 double t_first_attack[total_size] = {0.0};
-bool g_audit_m4_from_warmup = true;    // audit 2026-10-21 (supervisor): M4 clock from max(first action, warm-up end)
+bool g_audit_m4_from_warmup = true;    // audit 2026-10-21 (supervisor): M4 clock from max(first action, warm-up end)   // audit 2026-10-21 (supervisor): M4 clock from max(first action, warm-up end)
 uint32_t g_lmit_blocked_before_acting = 0;   // quarantined having never acted
 uint32_t g_lmit_scored_n            = 0;   // nodes actually averaged into L_mit
 
@@ -115272,7 +115305,7 @@ static const double TAP_SIGNAL_SPEED = 3.0e8;      // Signal propagation speed i
 // for the SOTA "recalibrated" baseline line: refit to a benign |v-PPAT| percentile
 // on this network, same percentile method as U_thresh/S1/ε_vol. Default unchanged,
 // so the "TAP (default)" line is identical to before.
-double TAP_MARGIN = 8.186063e-3; // Supervisor audit 2026-10-18: re-matched to MOBIGUARD's delay-family benign rate 0.178 %/RSU-cycle (final configuration, seeds 2,3; was 5.623e-3). // FROZEN 2026-10-09 (provisional, LRAD without the LSTM; re-matched after the LSTM): TAP false-alarm rate = LRAD benign 0.97 % per node-cycle on seeds 2,3. (was 1e-6) // 1 μs — floating-point epsilon only, per TAP paper Algorithm 1
+double TAP_MARGIN = 0.379493454; // MOBIGUARD audit 2026-10-24: re-matched on the Falcon network (LA delay-family benign FPR 0.218 %, rm6_); was 8.186e-3 (750-byte network). // FROZEN 2026-10-09 (provisional, LRAD without the LSTM; re-matched after the LSTM): TAP false-alarm rate = LRAD benign 0.97 % per node-cycle on seeds 2,3. (was 1e-6) // 1 μs — floating-point epsilon only, per TAP paper Algorithm 1
 
 bool tap_defaulter_list[total_size] = {false};     // Controller-Defaulter-List from TAP paper — true means node is blacklisted.
 
@@ -117443,6 +117476,13 @@ void calculate_average_latency_routing()
 				if (_t_recv_anchored > _t_send_anchored)
 				{
 					packet_delay_routing[fid][i] = _t_recv_anchored - _t_send_anchored;
+					if (g_audit_crypto_on_wire && !g_disable_crypto)
+					{   // audit: the destination batch-verifies every signature the packet carries before accepting it
+						auto _ws = g_wire_sigs.find(((uint64_t)fid << 32) | (uint64_t)i);
+						if (_ws != g_wire_sigs.end() && _ws->second > 0) packet_delay_routing[fid][i] += (g_audit_sig_alg == 1
+							? CONST_F512_VERIFY_US * (g_audit_wire_mode == 1 ? 1 : _ws->second)
+							: CONST_BATCH_C0_US + CONST_BATCH_C1_US * _ws->second) * 1e-6;
+					}
 					delivered_packet_counter++;
 					{   // M6 second column: constants for the verifications on THIS packet's path (not wall-clock)
 						auto _sh = g_slot_hops.find(((uint64_t)fid << 32) | (uint64_t)i);
@@ -118429,7 +118469,7 @@ void write_security_metrics_csv()
 			 << " quarantined_nodes, quarantine_block_events,"
 			 << " solver_used, solver_calls, m10_raw_ts_exposed,"
 			 << " ab11_att0, ab11_att1, ab11_att2, ab11_att3, ab11_att4, ab11_att5plus,"
-			 << " ab11_acc0, ab11_acc1, ab11_acc2, ab11_acc3, ab11_acc4, ab11_acc5plus, build_commit, lmit_uncontained_n, lmit_inf, lmit_contained_quarantine_n, lmit_contained_revocation_n, lmit_lat_quarantine_ms, lmit_lat_revocation_ms, m6_crypto_ms, m6_total_ms, m10_next_hop_exposed\n";
+			 << " ab11_acc0, ab11_acc1, ab11_acc2, ab11_acc3, ab11_acc4, ab11_acc5plus, build_commit, lmit_uncontained_n, lmit_inf, lmit_contained_quarantine_n, lmit_contained_revocation_n, lmit_lat_quarantine_ms, lmit_lat_revocation_ms, m6_crypto_ms, m6_total_ms, m10_next_hop_exposed, m7_wire_bytes_pkt, anchor_bytes_total, anchor_frames\n";
 	}
 
 	TcamCycleMetrics tcam_metrics{};
@@ -118575,10 +118615,13 @@ void write_security_metrics_csv()
 		 << ", " << current_m6_crypto_s * 1000.0
 		 << ", " << (current_latency_routing + current_m6_crypto_s) * 1000.0
 		 << ", " << g_m10_hop_exposed
+		 << ", " << (g_wire_sends ? g_wire_crypto_bytes_sum / (double)g_wire_sends : 0.0)
+		 << ", " << g_anchor_bytes_sum << ", " << g_anchor_frames
 		 << "\n";
 
 	fout.close();
 	cout << "written to file successfully" << endl;
+	if (g_audit_mac_driven_fwd) cout << "[AUDIT-MAC] acked=" << g_mac_acked << " dropped=" << g_mac_dropped << " queue_dropped=" << g_mac_queue_dropped << " hold_waits=" << g_mac_hold_waits << " still_held=" << g_in_mac.size() << endl;
 }
 
 // ============================================================
@@ -118852,7 +118895,9 @@ void calculate_performance_evaluation_metrics()
 		double obs_delay = had_obs_this_cycle
 		                 ? (s1_rsu_obs_sum[_r] / (double)s1_rsu_obs_count[_r])
 		                 : s1_delta0;
-		s1_update_baseline(_r, rho_t, v_bar_t, obs_delay);
+		// audit 2026-10-23: the S1CAL calibration row is written only for cycles with real safety-packet delays (0 = none; the s1_delta0 fallback
+		// used to be logged as a measured delay and pulled the NNLS fit to its own prior). observed_delay has no other use in s1_update_baseline.
+		s1_update_baseline(_r, rho_t, v_bar_t, had_obs_this_cycle ? obs_delay : 0.0);
 		s1_rsu_obs_sum[_r]   = 0.0;
 		s1_rsu_obs_count[_r] = 0;
 
@@ -121695,7 +121740,7 @@ void updateTxop(uint32_t fid, uint32_t nodeid, uint32_t receiver_id, uint32_t pe
 	const Time tg_t  = Seconds(tg);
 	const size_t row_n = linklifetimeMatrix_dsrc.size();
 	// Perf (audit 2026-10-23): the per-call neighbour cache is kept between calls and only the rows this call filled are cleared at exit, so no
-	// vector is reallocated per event. The lists computed are exactly the ones the per-call version built (byte-identical outputs).
+	// vector is reallocated per event (it was ~20 % of CPU in malloc/free). The lists computed are exactly the ones the per-call version built.
 	static std::vector<std::vector<uint32_t>> nb_cache;
 	static std::vector<char> nb_have;
 	static std::vector<uint32_t> nb_touched;
@@ -121859,6 +121904,40 @@ std::map<uint32_t, std::map<uint32_t, uint32_t>> g_packetin_by_source;
 // Override with --tcam_slowpath_ms on the command line.
 double tcam_slowpath_s = 0.050; // CLI: --tcam_slowpath_ms (value in ms, converted below)
 
+void audit_anchor_tick()
+{   // audit (design D): each node that forwarded packets in the last 1 s signs a SHA3-512 commitment over its forwarding records with Falcon-1024
+    // (real liboqs) and broadcasts it as a real frame of ANCHOR_HDR_BYTES + 64-byte root + the Falcon-1024 signature.
+    OQS_SIG* a = get_oqs_anchor_ctx();
+    for (uint32_t n = 0; a && n < g_anchor_records.size(); ++n)
+    {
+        if (g_anchor_records[n].empty()) continue;
+        if (g_anchor_pk[n].empty()) { g_anchor_pk[n].resize(a->length_public_key); g_anchor_sk[n].resize(a->length_secret_key); OQS_SIG_keypair(a, g_anchor_pk[n].data(), g_anchor_sk[n].data()); }
+        uint8_t root[64]; sha3_512_hash(g_anchor_records[n].data(), g_anchor_records[n].size(), root);
+        std::vector<uint8_t> sig(a->length_signature); size_t slen = 0;
+        auto _t = crypto_log_start();
+        bool ok = OQS_SIG_sign(a, sig.data(), &slen, root, 64, g_anchor_sk[n].data()) == OQS_SUCCESS;
+        crypto_log_event("anchor_sign", n, (uint32_t)(g_anchor_records[n].size() / 16), 0, _t, ok);
+        g_anchor_records[n].clear();
+        Ptr<Node> nd = NodeList::GetNode(n + N_Controllers);
+        Ptr<WifiNetDevice> dev = 0;
+        for (uint32_t i = 0; i < nd->GetNDevices() && !dev; ++i) dev = DynamicCast<WifiNetDevice>(nd->GetDevice(i));
+        if (!dev || !ok) continue;
+        { static int _once = 0; if (_once++ < 3) std::cout << "[AUDIT-ANCHOR] node " << n << " device channel " << (dev->GetPhy() ? (int)dev->GetPhy()->GetChannelNumber() : -1) << " of " << nd->GetNDevices() << " devices" << std::endl; }
+        const uint32_t bytes = ANCHOR_HDR_BYTES + 64 + (uint32_t)slen;
+        Simulator::Schedule(Seconds((CONST_F1024_SIGN_US > 0.0 ? CONST_F1024_SIGN_US : 0.0) * 1e-6), &WifiNetDevice::Send, dev, Create<Packet>(bytes), Mac48Address::GetBroadcast(), (uint16_t)0x88dc);
+        g_anchor_bytes_sum += bytes; ++g_anchor_frames;
+    }
+    Simulator::Schedule(Seconds(1.0), &audit_anchor_tick);
+}
+static void audit_mac_release(Ptr<const WifiMacQueueItem> mpdu)
+{
+	CustomDataUnicastTag_ModifiedRouting t;
+	if (mpdu && mpdu->GetPacket ()->PeekPacketTag (t))
+		g_in_mac.erase(std::make_tuple(t.GetflowId(), t.GetpacketId(), t.Getprevious_senderId(), t.Getintended_recipient()));
+}
+void audit_on_acked_mpdu(Ptr<const WifiMacQueueItem> mpdu) { ++g_mac_acked; audit_mac_release(mpdu); }
+void audit_on_dropped_mpdu(WifiMacDropReason, Ptr<const WifiMacQueueItem> mpdu) { ++g_mac_dropped; audit_mac_release(mpdu); }
+void audit_on_queue_drop(Ptr<const WifiMacQueueItem> mpdu) { ++g_mac_queue_dropped; audit_mac_release(mpdu); }   // MAC queue expiry (500 ms) or overflow (500 frames)
 void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_t hop, uint32_t current_hop, Time originail_timestamp, struct custom_struct arguments)
 {
 	// Guard: hop must be a valid node index.
@@ -121919,6 +121998,12 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
 			else
 			{
 				
+				if (g_audit_mac_driven_fwd && g_in_mac.count(std::make_tuple(flow_id, packet_id, current_hop, hop)))
+				{   // audit: the MAC still holds the previous copy; wait for its acknowledged/dropped report instead of sending a duplicate
+					++g_mac_hold_waits;
+					Simulator::Schedule (Seconds (0.0005 + rand_delay), check_delivery_and_retransmit, flow_id, packet_id, hop, current_hop, originail_timestamp, arguments);
+					return;
+				}
 				bool neighborhood_busy = false;
 				for(uint32_t i=0;i<linklifetimeMatrix_dsrc[current_hop].size();i++)
 				{
@@ -121962,7 +122047,22 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
                         }
 
                         
-                        Ptr <Packet> packet_i = Create<Packet> (arguments.p_size-28);
+                        uint32_t _wire_extra = 0;   // audit --audit_crypto_on_wire: signatures + produced proofs carried so far, incl. this hop's
+                        if (g_audit_crypto_on_wire && !g_disable_crypto)
+                        {
+                            const uint64_t _wk = ((uint64_t)flow_id << 32) | (uint64_t)packet_id;
+                            auto _ls = g_wire_last_signer.find(_wk);
+                            if (_ls == g_wire_last_signer.end() || _ls->second != current_hop) { g_wire_sigs[_wk] += 1; g_wire_last_signer[_wk] = current_hop; }
+                            // lightweight / No-Crypto: a 64-byte HMAC-SHA3-512 tag and no proofs (no ML-DSA/Falcon signature, no STARK commitments)
+                            const bool _hmac_only = g_nocrypto_hmac || g_lightweight_mode;
+                            const double _sig = _hmac_only ? 64.0 : (double)get_oqs_ctx()->length_signature;
+                            const double _prf = _hmac_only ? 0.0 : ((!ab4_direct_compare ? 64.0 : 0.0) + ((enable_stark_hop && !ab4_hop_direct) ? 64.0 : 0.0));
+                            _wire_extra = (uint32_t)((g_audit_wire_mode == 1 ? 1u : g_wire_sigs[_wk]) * (g_audit_wire_bytes_override >= 0.0 ? g_audit_wire_bytes_override : (_sig + _prf)));
+                        }
+                        if (_wire_extra > 0)   // audit: the retry timer must cover the frame's real size (signatures + proofs), not the bare 750-byte payload
+                            tg = compute_individual_link_delay(0, pd_all_inst[flow_id].pd_inst[hop].attempts[arguments.channel][packet_id] + 2, 1, flow_packet_size + _wire_extra, 1, zeta);
+                        if (g_audit_crypto_on_wire) tg *= g_audit_wire_timer_factor;
+                        Ptr <Packet> packet_i = Create<Packet> (arguments.p_size-28 + _wire_extra);
                         CustomDataUnicastTag_ModifiedRouting tag;
                         tag.SetchannelId(arguments.channel);
                         tag.SetflowId(flow_id);
@@ -122349,6 +122449,14 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
 						// With the OBU stage the RSU analyses only escalated packets, off the forwarding path. --rsu_eval_us=0 disables.
 						if (g_rsu_eval_us > 0.0 && !enable_lrad_obu && enable_lrad_rsu && current_hop >= (uint32_t)N_Vehicles && current_hop < (uint32_t)(N_Vehicles + N_RSUs))
 							total_tx_delay += g_rsu_eval_us * 1e-6;
+						if (g_audit_crypto_on_wire && !g_disable_crypto && pd_all_inst[flow_id].pd_inst[hop].attempts[arguments.channel][packet_id] == 0)
+						{   // audit: this hop signs (+ two proof commitments) after batch-verifying the signatures it received
+							const uint64_t _wk = ((uint64_t)flow_id << 32) | (uint64_t)packet_id;
+							const uint32_t _n_in = g_wire_sigs.count(_wk) && g_wire_sigs[_wk] > 0 ? g_wire_sigs[_wk] - 1 : 0;
+							total_tx_delay += (g_audit_sig_alg == 1
+								? (CONST_F512_SIGN_US + 2.0 * CONST_STARK_US + (_n_in > 0 ? CONST_F512_VERIFY_US * (g_audit_wire_mode == 1 ? 1 : _n_in) : 0.0))
+								: (CONST_SIGN_US + 2.0 * CONST_STARK_US + (_n_in > 0 ? CONST_BATCH_C0_US + CONST_BATCH_C1_US * _n_in : 0.0))) * 1e-6;
+						}
 						double _hold_defer = fwd_hold_remaining(current_hop, flow_id);
 						// eq:quarantine ENFORCEMENT (2026-08-30) -- "instructing all RSUs to
 						// drop flows originating from v". This is the equation as written: a
@@ -122375,7 +122483,17 @@ void check_delivery_and_retransmit(uint32_t flow_id, uint32_t packet_id, uint32_
 								          << " t=" << Now().GetSeconds() << "s" << std::endl;
 						}
 						if (!_q_drop)
-						Simulator::Schedule (Seconds(total_tx_delay + _hold_defer), &WifiNetDevice::Send, wdi, packet_i, dest_address, protocolwave);
+						{
+							if (g_audit_crypto_on_wire) { g_wire_crypto_bytes_sum += (double)_wire_extra; ++g_wire_sends; }
+							if (g_audit_mac_driven_fwd && !dest_address.IsGroup()) g_in_mac.insert(std::make_tuple(flow_id, packet_id, current_hop, hop));   // group frames get no ACK/drop report
+							if (g_audit_sig_alg == 1 && current_hop < g_anchor_records.size())
+							{   // forwarding record (flow, packet, forward time in us, next hop) committed to this relay's next anchor
+								uint32_t _rec[4] = {flow_id, packet_id, (uint32_t)((Now().GetMicroSeconds() + (int64_t)((total_tx_delay + _hold_defer) * 1e6)) & 0xffffffff), hop};
+								const uint8_t* _rb = reinterpret_cast<const uint8_t*>(_rec);
+								g_anchor_records[current_hop].insert(g_anchor_records[current_hop].end(), _rb, _rb + sizeof(_rec));
+							}
+							Simulator::Schedule (Seconds(total_tx_delay + _hold_defer), &WifiNetDevice::Send, wdi, packet_i, dest_address, protocolwave);
+						}
 						//cout<<"This is flow ID "<<flow_id<<"Re-transmitting attempt of packet ID "<<packet_id<<" from "<<current_hop<<" to next hop "<<hop<<"at time "<<Now().GetSeconds()<<endl;
 						bool apply_attack_delay = (total_tx_delay > 0.0);   
 						double retry_delay = tg + 0.000100 + rand_delay;
@@ -122985,7 +123103,7 @@ void MacRx (std::string context, Ptr <const Packet> pkt)
 					double t_fwd_claimed_anchored = (t_fwd_claimed > 0.0)
 					    ? (t_fwd_claimed - node_clock_offset(prev_sender)) : 0.0;
 					bool timing_ok = (t_fwd_claimed > 0.0) &&
-					                 ((Now().GetSeconds() - t_fwd_claimed_anchored) <= S2_DELTA_MAX);
+					                 ((Now().GetSeconds() - t_fwd_claimed_anchored) <= (g_delta_max_rsu > 0.0 ? dmax_for(prev_sender) : S2_DELTA_MAX));   // audit 2026-10-23: per hop type
 
 					// M2 (TVR, eq:tvr) — safety-critical packet delay vs Δ_max, at RSU
 					// receive points. Reuses the same t_fwd_claimed/S2_DELTA_MAX check as
@@ -125173,6 +125291,11 @@ void routing_dsrc_data_unicast(Ptr <NetDevice> source_nd, Ptr <Node> source_node
     dsrc_packet_initial_timestamp[nid] = Simulator::Now().GetSeconds();
     Time ti = Seconds(Simulator::Now().GetSeconds());
     Ptr <Packet> packet_i = Create<Packet> (arguments.p_size-28);
+    if (g_audit_crypto_on_wire)
+    {   // audit: a new packet in this (flow, packet-id) slot starts with no signatures (packet ids are reused slots)
+        const uint64_t _wk = ((uint64_t)flow_id << 32) | (uint64_t)packet_ID;
+        g_wire_sigs.erase(_wk); g_wire_last_signer.erase(_wk);
+    }
     
     tag.SetflowId(flow_id);
     tag.SetpacketId(packet_ID);
@@ -143177,6 +143300,25 @@ int main(int argc, char *argv[])
     cmd.AddValue("tap_margin", "TAP baseline detection threshold |v-PPAT| (s); default 1e-6. Set to a benign timing percentile for the SOTA 'TAP (recalibrated)' line.", TAP_MARGIN);
     cmd.AddValue("sfto_theta", "SFTO-Guard occupancy threshold (fraction of capacity); default 0.90. Set to a benign occupancy percentile for the 'SFTO (recalibrated)' line.", SFTO_THETA);
     cmd.AddValue("fade_refresh_path", "1 = eFADE re-derives the monitored path of every flow each epoch (FADE installs rules on the current path); 0 = path fixed after the t=1.08 s and attack_start-0.5 s configurations (as run so far)", g_fade_refresh_path);
+    cmd.AddValue("audit_wire_timer_factor", "DEBUG: hop retry timer factor for crypto-carrying frames", g_audit_wire_timer_factor);
+    cmd.AddValue("audit_wire_bytes_override", "DEBUG: per-hop crypto bytes on the frame (< 0 = real)", g_audit_wire_bytes_override);
+    cmd.AddValue("audit_anchors", "audit: send the per-node 1 s Falcon-1024 anchors (with --audit_sig_alg=1)", g_audit_anchors);
+    cmd.AddValue("s1_blame_prev_hop", "audit 2026-10-24: S1 at the OBU blames the previous hop whose delay was measured (default: the vehicle's associated RSU)", g_s1_blame_prev_hop);
+    cmd.AddValue("s1_confirm_raw", "audit 2026-10-24: score S1 from its own decisions (k distinct packets about the accused within the window) instead of the OBU-escalation path", g_s1_confirm_raw);
+    cmd.AddValue("s1_confirm_raw_window", "audit 2026-10-24: window (cycles) for --s1_confirm_raw", g_s1_confirm_raw_window);
+    cmd.AddValue("s1_shadow_static", "audit 2026-10-24 (AB13 paired): also evaluate S1 with this static cut-off (s) as a logged shadow alarm (bit 19)", g_s1_shadow_static);
+    cmd.AddValue("s1_ctrl_evidence_by_sender", "audit 2026-10-24: S1 delay evidence against a controller only from RSUs that sent the blamed hop", g_s1_ctrl_evidence_by_sender);
+    cmd.AddValue("s1_debug", "diagnostic: per-packet S1 decision lines on stdout (DETECTION_DEBUG_LOG_S1)", DETECTION_DEBUG_LOG_S1);
+    cmd.AddValue("s1_pctl_by_hop_type", "audit 2026-10-24: S1 best-effort p99 cut-off kept separately for RSU-sent and vehicle-sent hops", g_s1_by_hop_type);
+    cmd.AddValue("delta_max_rsu", "audit 2026-10-23: separate timing bound (s) for hops sent by an RSU; other hops keep Delta_max (<= 0 = one bound)", g_delta_max_rsu);
+    cmd.AddValue("delta_max", "audit: protocol constant Delta_max in s, sets both the S2 hop-delay threshold and the STARK timing bound (default: both 0.050)", g_delta_max);
+    cmd.AddValue("audit_sig_alg", "audit 2026-10-22: 0 = ML-DSA-87 per packet, 1 = Falcon-512 per packet (replace per hop) + Falcon-1024 anchor per node per 1 s", g_audit_sig_alg);
+    cmd.AddValue("const_f512_sign_us", "Falcon-512 sign time (median of the simulator's own per-operation log)", CONST_F512_SIGN_US);
+    cmd.AddValue("const_f512_verify_us", "Falcon-512 verify time (median of the simulator's own per-operation log)", CONST_F512_VERIFY_US);
+    cmd.AddValue("const_f1024_sign_us", "Falcon-1024 anchor sign time (median of the simulator's own per-operation log)", CONST_F1024_SIGN_US);
+    cmd.AddValue("audit_mac_driven_fwd", "audit 2026-10-22: no duplicate send while the MAC still holds the previous copy (released on AckedMpdu / DroppedMpdu)", g_audit_mac_driven_fwd);
+    cmd.AddValue("audit_wire_mode", "audit 2026-10-22: 0 = signatures accumulate per hop, 1 = each relay replaces the previous signature (design D)", g_audit_wire_mode);
+    cmd.AddValue("audit_crypto_on_wire", "audit 2026-10-22: signatures and produced proofs accumulate on the frame (real air time); per-hop sign + batch-verify time delays the send; destination batch verification added to latency (default 0)", g_audit_crypto_on_wire);
     cmd.AddValue("cls_theta_speed_file", "audit 2026-10-22: speed-aware per-RSU head thresholds keyed on the RSU's observed mean speed over the LSTM window (empty = off)", g_cls_theta_speed_file);
     cmd.AddValue("cls_theta_file", "per-RSU classification-head thresholds JSON (recalibrated on another trace's benign validation runs); empty = Los Angeles file", g_cls_theta_file);
     cmd.AddValue("nolstm_mode", "NEXUS N3 No-LSTM: per-feature global benign 99th-percentile detector replaces the LSTM (needs --feature_p99_file)", g_nolstm_mode);
@@ -143301,6 +143443,7 @@ int main(int argc, char *argv[])
                  attack_delay_pseudo_random);
 
     cmd.Parse (argc, argv);
+    if (g_delta_max > 0.0) { S2_DELTA_MAX = g_delta_max; STARK_DELTA_MAX = g_delta_max; }   // audit 2026-10-22: one protocol constant
     if (g_audit_all_detectors) hf_variant_guard = false;   // audit: S5-S8 run in every variant's run
     crypto_apply_lightweight();   // --lightweight_mode: switch the heavy layers off before anything reads them
 
@@ -145286,7 +145429,7 @@ if (architecture == 3 && N_Vehicles > 0)
 					     << " quarantine=" << (enable_quarantine ? 1 : 0) << " tap_margin=" << TAP_MARGIN << " sfto_theta=" << SFTO_THETA
 					     << " local_susp=" << (enable_local_quarantine ? 1 : 0) << " lrad_obu=" << (enable_lrad_obu ? 1 : 0) << " lrad_rsu=" << (enable_lrad_rsu ? 1 : 0) << " ride=" << (g_ride_baselines ? 1 : 0)
 					     << " tap=" << (enable_tap ? 1 : 0) << " sfto=" << (enable_sfto ? 1 : 0) << " simTime=" << simTime
-					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " cls_speed=" << (g_cls_theta_speed_file.empty() ? 0 : 1) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0)
+					     << " delay_ms=" << attack_delay_ms << " lightweight=" << (g_lightweight_mode ? 1 : 0) << " ab4hop=" << (ab4_hop_direct ? 1 : 0) << " wire=" << (g_audit_crypto_on_wire ? 1 : 0) << ":" << g_audit_wire_mode << " sig=" << g_audit_sig_alg << " macfwd=" << (g_audit_mac_driven_fwd ? 1 : 0) << " cls_speed=" << (g_cls_theta_speed_file.empty() ? 0 : 1) << " copy_div=" << g_hf_copy_div << " fade_refresh=" << (g_fade_refresh_path ? 1 : 0) << " hydra=" << (g_hydra_dwell ? 1 : 0) << ":" << (g_hydra_compromise ? 1 : 0) << ":" << g_hydra_speed_kmh << " nocrypto=" << (g_nocrypto_mode ? 1 : 0) << " nolstm=" << (g_nolstm_mode ? 1 : 0) << " ctrl_comp_model=" << (ab_compromise_model ? 1 : 0)
 					     << " all_detectors=" << (g_audit_all_detectors ? 1 : 0) << " s1_confirm_temporal=" << (g_s1_confirm_temporal ? 1 : 0) << ":" << g_s1_confirm_window << " n_comp_override=" << g_n_comp_override << " m4_nan=" << (g_m4_undefined_when_none ? 1 : 0) << " s4_warmup_free=" << (g_s4_warmup_free ? 1 : 0) << " audit_promisc_witness=" << (g_audit_promisc_witness ? 1 : 0) << " audit_no_oracle=" << (g_audit_no_oracle ? 1 : 0) << " audit_metric_fix=" << (g_audit_metric_fix ? 1 : 0)
 					     << " hf_confirm_k=" << g_hf_confirm_k << " skip_opt_py=" << (g_skip_optimization_py ? 1 : 0) << " rsu_eval_us=" << g_rsu_eval_us;
 					ev_set_cfg(_cfg.str());
@@ -145656,6 +145799,19 @@ if (architecture == 3 && N_Vehicles > 0)
   }
  
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Phy/MonitorSnifferRx", MakeCallback (&Rx) );
+  if (g_audit_sig_alg == 1 && g_audit_anchors)
+  {
+      g_anchor_records.assign(total_size, {}); g_anchor_pk.assign(total_size, {}); g_anchor_sk.assign(total_size, {});
+      Simulator::Schedule(Seconds(1.0), &audit_anchor_tick);
+  }
+  if (g_audit_mac_driven_fwd)
+  {
+      Config::ConnectWithoutContextFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/AckedMpdu", MakeCallback (&audit_on_acked_mpdu));
+      Config::ConnectWithoutContextFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/DroppedMpdu", MakeCallback (&audit_on_dropped_mpdu));
+      for (const char* q : {"Txop", "BE_Txop", "BK_Txop", "VI_Txop", "VO_Txop"})
+          for (const char* tr : {"Expired", "Drop", "DropBeforeEnqueue"})
+              Config::ConnectWithoutContextFailSafe(std::string("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/") + q + "/Queue/" + tr, MakeCallback (&audit_on_queue_drop));
+  }
   Config::ConnectFailSafe("/NodeList/*/DeviceList/*/$ns3::WifiNetDevice/Mac/$ns3::RegularWifiMac/MacRx", MakeCallback (&MacRx) );
   if (g_audit_promisc_witness)   // audit prototype: promiscuous overhearing on EVERY WiFi device of every node (data and copies travel on several 802.11p channels)
       for (NodeList::Iterator _n = NodeList::Begin (); _n != NodeList::End (); ++_n)

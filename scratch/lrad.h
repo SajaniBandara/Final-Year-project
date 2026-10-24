@@ -213,7 +213,7 @@ inline bool lrad_s2_partial_check(uint32_t vehicle, uint32_t pkt_id,
     // See docs/CRYPTO_IMPLMENTATION.md 2.5 before "fixing" this.
     if (memcmp(recomputed, it->second.tag, 64) != 0) return false;
 
-    return (t_now - it->second.ts) > S2_DELTA_MAX;
+    return (t_now - it->second.ts) > (g_delta_max_rsu > 0.0 ? dmax_for(vehicle) : S2_DELTA_MAX);   // audit 2026-10-23: per hop type
 }
 
 // =========================================================================
@@ -809,7 +809,7 @@ inline void process_escalation_at_rsu(uint32_t rsu_id)
                  ev.obu_flags, ns3::Simulator::Now().GetSeconds(),
                  ev.orig_prev_sender);
         // S1 confirmation: the alarm is scored against the accused sender once g_s1_confirm_k DISTINCT reporters accuse it in one cycle.
-        if (g_s1_confirm_temporal && g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
+        if (!g_s1_confirm_raw && g_s1_confirm_temporal && g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&   // audit 2026-10-24: off when S1 is scored from its own decisions
             ev.orig_prev_sender != UINT32_MAX && ev.orig_prev_sender < (uint32_t)total_size)
         {   // audit prototype: k distinct packets about the same accused within the window, from any reporter
             static std::map<uint32_t, std::map<uint64_t, int64_t> > s_pk;   // accused -> (flow<<32|pkt) -> cycle last reported
@@ -825,7 +825,7 @@ inline void process_escalation_at_rsu(uint32_t rsu_id)
                 ev_alarm_attributed(ev.orig_prev_sender, DSRC_RULE_S1, 1);
             }
         }
-        else if (g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
+        else if (!g_s1_confirm_raw && g_s1_confirm_k > 1 && ev.obu_flags.flag_S1 && !g_disable_s1_s2 &&
             ev.orig_prev_sender != UINT32_MAX && ev.orig_prev_sender < (uint32_t)total_size)
         {
             static int64_t s_cyc = -1;
@@ -963,7 +963,7 @@ inline LRADOBUFlags lrad_obu(
             // false positive whenever it happened — confirmed empirically:
             // 265 of 276 S1 firings targeted vehicle-range IDs in a 0%-
             // attack (zero ground-truth-malicious) baseline run.
-            N_Vehicles + assoc_rsu_local_idx,
+            (g_s1_blame_prev_hop && prev_sender < (uint32_t)total_size) ? prev_sender : N_Vehicles + assoc_rsu_local_idx,   // audit 2026-10-24: --s1_blame_prev_hop
             vehicle,                // current_hop (receiver / OBU)
             pkt_id, fid);
         flags.flag_S1 = g_disable_s1_s2 ? false : _s1;

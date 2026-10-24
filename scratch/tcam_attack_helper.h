@@ -165,9 +165,9 @@ static uint64_t g_ipv4_bad_index = 0; static uint32_t g_ipv4_bad_last = 0;   // 
 inline static uint32_t get_node_ipv4(uint32_t sim_node_index)
 {
     // audit 2026-10-23: NodeList::GetNode has no bounds check; an out-of-range index read past the node vector (silently with glibc, a crash with
-    // jemalloc). Such a flow has no valid endpoint, so it gets no address. NodeList id = sim index + N_Controllers (the old +2 assumed 2 controllers).
+    // jemalloc). Such a flow has no valid endpoint, so it gets no address.
     if (sim_node_index + N_Controllers >= NodeList::GetNNodes()) { if (g_ipv4_bad_index++ < 5) std::cout << "[AUDIT-IPV4] out-of-range node index " << sim_node_index << " (nodes " << NodeList::GetNNodes() << ")" << std::endl; g_ipv4_bad_last = sim_node_index; return 0; }
-    Ptr<Node> nd = NodeList::GetNode(sim_node_index + N_Controllers);
+    Ptr<Node> nd = NodeList::GetNode(sim_node_index + N_Controllers);   // audit 2026-10-23: NodeList id = sim index + N_Controllers (was +2)
     if (!nd) return 0;
     Ptr<Ipv4> ipv4 = nd->GetObject<Ipv4>();
     if (!ipv4) return 0;

@@ -93,14 +93,15 @@ using namespace std;
 // k unchanged at 3.0 (still smallest k with FPR <= 1%, though no candidate
 // actually clears 1% on this data -- FPR=0.0287 at k=3.0, robustness
 // max|ΔFPR| = 0.0051). OLS R² ≈ 0.0074.
-double s1_delta0    = 0.00300105;   // s  — Build 2 NNLS intercept (3.001 ms; was 4.473 ms), docs/calibration/s1_baseline_nnls.json
+double s1_delta0    = 0.006027;     // s  — audit 2026-10-23: NNLS on real S1CAL rows only, new network, LA seeds 2,3 (6.027 ms). Was 3.001 ms: the fit had
+                                    // included RSU-cycles with no safety packets logged as delay = delta0 (64 % of rows). Highway: --s1_delta0=0.006053 --s1_alpha_rho=0.0000276
 double s1_alpha_rho = 0.0;          // s/vehicle — density term: NNLS drives it to its bound 0 (the unconstrained OLS value is negative)
 double s1_alpha_v   = -0.00150238;  // s²/m — speed term
 // Build 2 (C1, supervisor 2026-10-16): Eq. 3.11 is re-specified as delta_bar = delta_0 + alpha_rho * rho + alpha_v * v_bar (INCREASING with speed). The inverse-speed form had a negative
 // fitted alpha_v (R^2 0.0035 under the paper's sign constraint) and benign per-hop delay rises with speed (4.7 / 15.6 / 26.5 ms at 10 / 60 / 140 km/h), the opposite of a 1/v term.
 // Coefficients: non-negative least squares on benign seeds 2 and 3 over the six speed traces (docs/calibration/s1_baseline_nnls.json). --s1_baseline_inverse=1 restores the legacy form.
 bool   s1_baseline_inverse = false;
-double s1_alpha_vlin  = 5.9737e-5;  // s per (m/s): NNLS, R^2 0.090 (docs/calibration/s1_baseline_nnls.json)
+double s1_alpha_vlin  = 0.0;        // s per (m/s): audit 2026-10-23 refit on real rows drives it to its bound 0 (R^2 0.000); was 5.9737e-5 (R^2 0.090, defective fit)
 double s1_k         = 3.0;          // sensitivity 2026-09-14: 60s A1 avg_MCC monotone (k=3 best 0.706); 30s k=1 was single-seed noise, reverted          // sigma multiplier — k sweep: smallest k with FPR ≤ 1%
 
 // ── Robust variance update (2026-08-24) ─────────────────────────────────
@@ -188,7 +189,8 @@ std::vector<double>   s1_sigma2;        // σ²_r(t): EWMA variance per RSU
 // selectivity conjunct is precisely that only HIGH-priority traffic is delayed.
 // The estimator then never observes the samples it judges, so the loop cannot
 // close. Left default-off until that is built and measured.
-bool     s1_use_percentile = false;   // --s1_use_percentile: item 7 (default OFF, see above)
+bool     s1_use_percentile = true;    // --s1_use_percentile: item 7. Default ON since audit 2026-10-23 (supervisor): under Falcon frames benign per-hop delay is
+                                      // long-tailed (LA mean 21 ms vs mean k*sigma threshold 14 ms); best-effort p99 cut S1 benign FPR 0.9 % -> 0.04 % and raised A1/A2 MCC
 double   s1_pctl           = 0.99;    // --s1_pctl: quantile, e.g. 0.99 = p99
 uint32_t s1_pctl_min_n     = 200;     // min samples before the percentile is trusted
 // 1 ms bins. 1000 bins covers 0..1 s; anything above lands in the top bin,
@@ -222,10 +224,27 @@ std::vector<double>   s1_pctl_threshold;            // [rsu] cached quantile (s)
 // s1_pctl / s1_pctl_min_n / S1_HIST_BINS / S1_HIST_BIN_S are shared with the
 // high-priority path above — same quantile, same bin resolution, same
 // warm-up floor, only the sample POPULATION differs.
-bool     s1_pctl_calibrate_besteffort = false;   // --s1_pctl_calibrate_besteffort
+bool     s1_pctl_calibrate_besteffort = true;    // --s1_pctl_calibrate_besteffort (default ON since audit 2026-10-23, with s1_use_percentile)
 std::vector<std::vector<uint32_t>> s1_best_delay_hist;   // [rsu][bin] best-effort delay counts
 std::vector<uint32_t> s1_best_hist_n;                     // [rsu] total samples (no gate)
 std::vector<double>   s1_pctl_threshold_besteffort;       // [rsu] cached quantile (s)
+// audit 2026-10-24 (supervisor: separate bounds per hop type, applied to S1 as to Delta_max): with --s1_pctl_by_hop_type=1 the best-effort
+// histogram and its p99 cut-off are kept separately for hops SENT by an RSU (index rsu + N_RSUs) and by a vehicle (index rsu). Pooled, the
+// cut-off sits on the vehicle-hop tail (~285 ms) and S1 is blind to RSU-hop delays below it (RSU-hop benign p99.9 25.6 ms).
+bool     g_s1_by_hop_type = false;
+// audit 2026-10-24 (supervisor: adopt the S1 attribution fix): --s1_confirm_raw=1 scores S1 from its own decisions -- an alarm against the accused
+// once k = g_s1_confirm_k distinct packets about it violated S1 within g_s1_confirm_window cycles (the existing temporal rule), in place of the
+// OBU-escalation path (which saw 63 of ~3,000 S1 detections). Used together with --s1_blame_prev_hop=1 (the accused is the measured hop's sender).
+bool     g_s1_confirm_raw = true;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287)
+int      g_s1_confirm_raw_window = 1;   // cycles (the measured setting; same as --s1_confirm_window)
+// audit 2026-10-24 (AB7 vehicle-delay root cause): a controller is penalised when S1 fired at >= f+1 of its RSUs (g_s1_rsu_fired). The flag was set at
+// the receiving vehicle's associated RSU whoever delayed the packet, so vehicle attackers left unquarantined (AB7) revoked every honest controller.
+// --s1_ctrl_evidence_by_sender=1: an RSU counts as delay evidence against its controller only when the hop S1 blamed was SENT by that RSU.
+bool     g_s1_ctrl_evidence_by_sender = true;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287)
+double   g_s1_shadow_static = -1.0;     // audit 2026-10-24: > 0 = also evaluate S1 with this static cut-off (s) as a logged shadow (EV_SRC_S1_STATIC)
+inline uint32_t s1_hk(uint32_t rsu_idx, uint32_t sender) {
+    return (g_s1_by_hop_type && sender >= (uint32_t)N_Vehicles && sender < (uint32_t)(N_Vehicles + N_RSUs)) ? rsu_idx + (uint32_t)N_RSUs : rsu_idx;
+}
 
 // Per-RSU observed-delay accumulators for the EWMA input δ_r(t) (Eq. 3.12).
 // Accumulated inside s1_detect_packet() for every valid packet; drained
@@ -344,10 +363,16 @@ inline void s1_update_baseline(uint32_t rsu_idx,
 // obs_delay pattern). Call once per RSU per cycle, right after draining
 // s1_best_obs_sum/count, matching δ̄_r(t)'s own update cadence.
 // =========================================================================
+inline void s1_update_best_effort_pctl(uint32_t rsu_idx);
 inline void s1_update_best_effort_baseline(uint32_t rsu_idx, double delta_best_t)
 {
     if (rsu_idx >= (uint32_t)N_RSUs) return;
     s1_delta_best[rsu_idx] = delta_best_t;
+    s1_update_best_effort_pctl(rsu_idx);
+    if (g_s1_by_hop_type) s1_update_best_effort_pctl(rsu_idx + (uint32_t)N_RSUs);   // RSU-sent-hop cut-off of the same RSU
+}
+inline void s1_update_best_effort_pctl(uint32_t rsu_idx)
+{
 
     // Item 7 correction: recompute this RSU's best-effort-calibrated cutoff
     // at the same per-cycle cadence as delta_bar and the high-priority
@@ -554,12 +579,13 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
             // violation-admission gate. See s1_pctl_calibrate_besteffort's
             // declaration for the full reasoning.
             if (s1_pctl_calibrate_besteffort &&
-                rsu_idx < s1_best_delay_hist.size() && effective_delay_s >= 0.0)
+                s1_hk(rsu_idx, sender_node_id) < s1_best_delay_hist.size() && effective_delay_s >= 0.0)
             {
+                const uint32_t _k = s1_hk(rsu_idx, sender_node_id);
                 uint32_t _bin = (uint32_t)(effective_delay_s / S1_HIST_BIN_S);
                 if (_bin >= S1_HIST_BINS) _bin = S1_HIST_BINS - 1;
-                s1_best_delay_hist[rsu_idx][_bin]++;
-                if (rsu_idx < s1_best_hist_n.size()) s1_best_hist_n[rsu_idx]++;
+                s1_best_delay_hist[_k][_bin]++;
+                if (_k < s1_best_hist_n.size()) s1_best_hist_n[_k]++;
             }
         }
         return false;
@@ -580,13 +606,14 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
     // averaged), so the measured-worse high-priority path stays reachable
     // unmodified for comparison, and the corrected path is a clean A/B, not
     // a blend of a broken estimator and a fixed one.
+    const uint32_t _hk = s1_hk(rsu_idx, sender_node_id);   // audit 2026-10-24: this packet's hop type (rsu_idx when pooled)
     if (s1_use_percentile && s1_pctl_calibrate_besteffort &&
-        rsu_idx < s1_pctl_threshold_besteffort.size() &&
-        rsu_idx < s1_best_hist_n.size() &&
-        s1_best_hist_n[rsu_idx] >= s1_pctl_min_n &&
-        s1_pctl_threshold_besteffort[rsu_idx] > 0.0)
+        _hk < s1_pctl_threshold_besteffort.size() &&
+        _hk < s1_best_hist_n.size() &&
+        s1_best_hist_n[_hk] >= s1_pctl_min_n &&
+        s1_pctl_threshold_besteffort[_hk] > 0.0)
     {
-        threshold = s1_pctl_threshold_besteffort[rsu_idx];
+        threshold = s1_pctl_threshold_besteffort[_hk];
     }
     else if (s1_use_percentile && !s1_pctl_calibrate_besteffort &&
         rsu_idx < s1_pctl_threshold.size() &&
@@ -608,8 +635,8 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
     // a benign 60 km/h run yields the fixed cutoff value the AB13 substitute uses.
     if (s1_thresh_dump && threshold > 0.0)
     {
-        static std::ofstream _s1td("results_routing/s1_thresh_dump.csv", std::ios::app);
-        _s1td << threshold << "\n";
+        static std::ofstream _s1td(std::string("/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/s1_thresh_dump") + g_sim_tag + ".csv", std::ios::trunc);   // audit 2026-10-24: one file per run (two runs appending to one file interleaved lines)
+        _s1td << threshold; if (g_s1_by_hop_type) _s1td << "," << (_hk >= (uint32_t)N_RSUs ? "rsu" : "veh"); _s1td << "\n";
     }
 
     // Accumulate observed hop-delay for the LSTM per-cycle delta_t log column
@@ -693,6 +720,16 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
     // conjunct passes.
     double delta_best   = s1_delta_best[rsu_idx];
     bool   selective_ok  = (delta_best <= threshold);
+    if (g_s1_shadow_static > 0.0 && !_ho_exclude && !suppress_detection && !g_disable_s1_s2 && sender_node_id < (uint32_t)total_size &&
+        effective_delay_s > g_s1_shadow_static && delta_best <= g_s1_shadow_static)
+    {   // AB13 paired design: the static-threshold S1 on the same packet, same confirmation rule (k distinct reporters within the window)
+        static std::map<uint32_t, std::map<uint64_t, int64_t> > s_pk; static std::map<uint32_t, int64_t> s_last;
+        const int64_t cyc = (int64_t)ev_cycle(); auto& M = s_pk[sender_node_id]; M[(uint64_t)current_hop] = cyc;
+        for (auto it = M.begin(); it != M.end(); ) { if (cyc - it->second >= g_s1_confirm_raw_window) it = M.erase(it); else ++it; }
+        auto la = s_last.find(sender_node_id);
+        if ((int)M.size() >= (g_s1_confirm_k > 1 ? g_s1_confirm_k : 1) && (la == s_last.end() || la->second != cyc))
+        {   s_last[sender_node_id] = cyc; ev_alarm_attributed(sender_node_id, EV_SRC_S1_STATIC, 1); }
+    }
 
     // Issue 5 fix (2026-08-02, ground truth vs detection decision): latch
     // g_s1_gt_delay_exceeded independently of selective_ok/detection dedup —
@@ -789,10 +826,25 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
             std::ostringstream _d; _d << current_hop << ":" << std::fixed << std::setprecision(1) << effective_delay_s * 1000.0 << ":" << threshold * 1000.0 << ":"
                                       << (is_malicious_node[0][sender_node_id] ? 1 : 0) << ":" << vehicle_id << ":"
                                       << (cp_poisoned_flowmod_delay[sender_node_id] > 0.0 ? 1 : 0) << ":"
-                                      << (long)std::floor(Simulator::Now().GetSeconds() - effective_delay_s);
+                                      << (long)std::floor(Simulator::Now().GetSeconds() - effective_delay_s)
+                                      << ":" << flow_id << ":" << packet_id << ":" << std::setprecision(6) << Simulator::Now().GetSeconds();   // audit 2026-10-24: packet identity + time for attribution tracing
             ev_misc(sender_node_id, "S1D", _d.str());
         }
-        if (!g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size && g_s1_confirm_k <= 1)
+        if (g_s1_confirm_raw && !g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size)
+        {   // audit 2026-10-24: k distinct packets about the same accused within the window, from S1's own decisions
+            // k DISTINCT REPORTERS (receiving OBUs) accusing the same node within the window -- the RSU.Confirm rule, applied to every S1 decision
+            // (measured offline: distinct reporters DR 0.645/0.659, distinct packets 0.18; benign S1 FPR 0.011/0.000 %)
+            static std::map<uint32_t, std::map<uint64_t, int64_t> > s_pk;   // accused -> reporter -> cycle it last reported
+            static std::map<uint32_t, int64_t> s_last;                      // accused -> cycle of its last alarm
+            const int64_t cyc = (int64_t)ev_cycle();
+            auto& M = s_pk[sender_node_id];
+            M[(uint64_t)current_hop] = cyc;
+            for (auto it = M.begin(); it != M.end(); ) { if (cyc - it->second >= g_s1_confirm_raw_window) it = M.erase(it); else ++it; }
+            auto la = s_last.find(sender_node_id);
+            if ((int)M.size() >= (g_s1_confirm_k > 1 ? g_s1_confirm_k : 1) && (la == s_last.end() || la->second != cyc))
+            {   s_last[sender_node_id] = cyc; ev_alarm_attributed(sender_node_id, DSRC_RULE_S1, 1); }
+        }
+        else if (!g_disable_s1_s2 && !suppress_detection && sender_node_id < (uint32_t)total_size && g_s1_confirm_k <= 1)
             ev_alarm_attributed(sender_node_id, DSRC_RULE_S1, 1);   // raw decision, before the first-detection latch below
         if (!g_disable_s1_s2 && !suppress_detection &&
             sender_node_id < (uint32_t)total_size &&
@@ -808,7 +860,10 @@ inline bool s1_detect_packet(uint32_t rsu_idx,
         // suppress_detection gate so the TCAM generator's synthetic samples, which
         // only feed the EWMA baseline, never accuse a controller.
         if (!suppress_detection && rsu_idx < 300)
-            g_s1_rsu_fired[rsu_idx] = true;
+        {
+            if (!g_s1_ctrl_evidence_by_sender) g_s1_rsu_fired[rsu_idx] = true;
+            else if (sender_node_id >= (uint32_t)N_Vehicles && sender_node_id < (uint32_t)(N_Vehicles + N_RSUs)) g_s1_rsu_fired[sender_node_id - N_Vehicles] = true;
+        }
         return true;
     }
 
@@ -859,9 +914,9 @@ inline void s1_init_state(uint32_t n_rsus)
     s1_hist_n.assign(n_rsus, 0u);
     s1_pctl_threshold.assign(n_rsus, 0.0);
     // Item 7 correction: best-effort-calibrated percentile state.
-    s1_best_delay_hist.assign(n_rsus, std::vector<uint32_t>(S1_HIST_BINS, 0u));
-    s1_best_hist_n.assign(n_rsus, 0u);
-    s1_pctl_threshold_besteffort.assign(n_rsus, 0.0);
+    s1_best_delay_hist.assign(2 * n_rsus, std::vector<uint32_t>(S1_HIST_BINS, 0u));   // [0, n): vehicle-sent or pooled; [n, 2n): RSU-sent (by hop type)
+    s1_best_hist_n.assign(2 * n_rsus, 0u);
+    s1_pctl_threshold_besteffort.assign(2 * n_rsus, 0.0);
     s1_rsu_obs_sum.assign(n_rsus, 0.0);
     s1_rsu_obs_count.assign(n_rsus, 0);
     s1_rsu_obs_max.assign(n_rsus, 0.0);

@@ -1,0 +1,53 @@
+{
+ "la": {
+  "delay_family_FPR": 0.0078125,
+  "flow_family_FPR": 0.010627297794117647,
+  "delay_FPR_per_seed": [
+   0.009765625,
+   0.005859375
+  ],
+  "flow_FPR_per_seed": [
+   0.008961397058823529,
+   0.012293198529411764
+  ],
+  "n_rsu_cycles": 17408,
+  "tap_margin_s": 0.21567928125000002,
+  "sfto_theta": 0.5655050396369451,
+  "tap_FPR_at_old_8p186ms": 0.13126148897058823,
+  "sfto_FPR_at_old_0p5368": 0.011891084558823529
+ },
+ "manh": {
+  "delay_family_FPR": 0.006663602941176471,
+  "flow_family_FPR": 0.0015510110294117646,
+  "delay_FPR_per_seed": [
+   0.007238051470588236,
+   0.006089154411764706
+  ],
+  "flow_FPR_per_seed": [
+   0.0014935661764705881,
+   0.001608455882352941
+  ],
+  "n_rsu_cycles": 17408,
+  "tap_margin_s": 0.202275836856617,
+  "sfto_theta": 0.30276706514246315,
+  "tap_FPR_at_old_8p186ms": 0.17865349264705882,
+  "sfto_FPR_at_old_0p5368": 0.0
+ },
+ "hw": {
+  "delay_family_FPR": 0.004136029411764706,
+  "flow_family_FPR": 0.0,
+  "delay_FPR_per_seed": [
+   0.003216911764705882,
+   0.00505514705882353
+  ],
+  "flow_FPR_per_seed": [
+   0.0,
+   0.0
+  ],
+  "n_rsu_cycles": 17408,
+  "tap_margin_s": 0.14526304319852984,
+  "sfto_theta": 0.0814443,
+  "tap_FPR_at_old_8p186ms": 0.18623621323529413,
+  "sfto_FPR_at_old_0p5368": 0.0
+ }
+}

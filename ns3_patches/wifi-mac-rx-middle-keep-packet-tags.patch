@@ -1,0 +1,15 @@
+--- ns-3.35/src/wifi/model/mac-rx-middle.cc.orig	2026-10-22 14:04:34.143651362 +0530
++++ ns-3.35/src/wifi/model/mac-rx-middle.cc	2026-10-22 14:04:34.217679129 +0530
+@@ -97,8 +97,10 @@
+     NS_ASSERT (m_defragmenting);
+     m_fragments.push_back (packet);
+     m_defragmenting = false;
+-    Ptr<Packet> full = Create<Packet> ();
+-    for (FragmentsCI i = m_fragments.begin (); i != m_fragments.end (); i++)
++    // MOBIGUARD audit 2026-10-22: start from a copy of the first fragment so the original packet's PACKET TAGS survive reassembly
++    // (Create<Packet>() + AddAtEnd keeps byte tags only, so a fragmented frame reached the application without its tags).
++    Ptr<Packet> full = m_fragments.front ()->Copy ();
++    for (FragmentsCI i = std::next (m_fragments.begin ()); i != m_fragments.end (); i++)
+       {
+         full->AddAtEnd (*i);
+       }

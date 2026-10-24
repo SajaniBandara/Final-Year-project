@@ -238,6 +238,7 @@ inline bool schedule_unified_selective_delay_attack(
              << Simulator::Now().GetSeconds() + actual_delay
              << "s (delay=" << actual_delay * 1000.0 << "ms)" << endl;
 
+        if (g_ev_diag) { std::ostringstream _d; _d << fid << ":" << packet_ID << ":" << actual_delay * 1000.0 << ":" << std::setprecision(6) << Simulator::Now().GetSeconds(); ev_misc(source, "DLY", _d.str()); }   // audit 2026-10-24: who delayed which packet when
         Simulator::Schedule(Seconds(actual_delay), func, args...);
         return true;
     }
@@ -258,6 +259,7 @@ inline bool schedule_unified_selective_delay_attack(
              << " — forwarding with " << injected_delay_cp * 1000.0 << "ms delay"
              << " at t=" << Simulator::Now().GetSeconds() << "s" << endl;
 
+        if (g_ev_diag) { std::ostringstream _d; _d << fid << ":" << packet_ID << ":" << injected_delay_cp * 1000.0 << ":" << std::setprecision(6) << Simulator::Now().GetSeconds(); ev_misc(source, "DLY", _d.str()); }   // audit 2026-10-24: who delayed which packet when
         Simulator::Schedule(Seconds(injected_delay_cp), func, args...);
         return true;
     }

@@ -110,6 +110,13 @@ double   TRUST_T_MIN_CTRL   = 0.50;
 double   TRUST_DELTA_R_CTRL = 0.05;
 double   TRUST_DELTA_P_CTRL = 0.10;
 double   STARK_DELTA_MAX    = 0.050;
+// audit 2026-10-23 (supervisor, "Separate bounds per hop type"): benign per-hop delay has two populations under Falcon frames -- hops SENT by an RSU
+// (p99 19.4 ms, p99.9 25.6 ms) and hops sent by a vehicle (p99 278 ms, p99.9 463 ms; wr7 dumps, seeds 2,3). With --delta_max_rsu > 0 an RSU-sent hop is
+// held to that bound and every other hop to Delta_max (S2, the STARK timing proof, the HMAC-light S2 partial and the BTMM timing check alike).
+double   g_delta_max_rsu    = 0.0256;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287) (RSU-sent hops: benign p99.9)
+inline double dmax_for(uint32_t sender) {
+    return (g_delta_max_rsu > 0.0 && sender >= (uint32_t)N_Vehicles && sender < (uint32_t)(N_Vehicles + N_RSUs)) ? g_delta_max_rsu : STARK_DELTA_MAX;
+}
 double   ML_DSA_SIGN_DELAY  = 0.0015;
 // 2e (supervisor 2026-10-09): the M7 timing outputs (t_batch, t_consensus, t_stark) moved with host load because they
 // summed std::chrono wall-clock readings (measured 2026-10-09: the same run gave t_batch 1.07 ms idle vs 1.95 ms under load,
@@ -491,18 +498,17 @@ bool enable_lstm_cls                = true;   // 2026-10-10: the classification 
 // docs/FPR_REDUCTION_ANALYSIS_2026-08-31.md.
 bool require_lstm_high_conf         = false;
 int    g_audit_lstm_rule              = 0;     // audit 2026-10-17: 0 unchanged, 1 head, 2 bar, 3 head OR bar (lstm_logger.h)
-bool   g_audit_ctrl_hf_evidence       = false; // audit 2026-10-21 (OFF: inert in the 4-arm test, at most 1 accused RSU per controller per cycle): S5-S8 accusations at >= f+1 of a controller's RSUs cost it a trust step (like delay evidence)
-bool   g_audit_hf_cp_refresh          = true;  // audit 2026-10-21 (ON, supervisor decision 72): a compromised controller re-pushes its hidden-forwarding rules every second (A5/A7)
+bool   g_audit_ctrl_hf_evidence       = false; // audit 2026-10-21: S5-S8 accusations at >= f+1 of a controller's RSUs cost it a trust step (like delay evidence)
+bool   g_audit_hf_cp_refresh          = true;  // audit 2026-10-21: a compromised controller re-pushes its hidden-forwarding rules every second (A5/A7)
 bool   g_hf_rsu_flagged[300]          = {};    // per cycle: RSU (local index) accused by S5-S8
-bool   g_audit_hf_cp_controllers      = true;  // audit 2026-10-21 (ON, supervisor): A5/A7 attackers = on-path RSUs of the compromised controllers in every experiment
+bool   g_audit_hf_cp_controllers      = true;  // audit 2026-10-21: A5/A7 attackers = on-path RSUs of the compromised controllers in every experiment
 bool   g_audit_ab3_raw_time           = false; // audit 2026-10-18: AB3 arm -- unanchored (raw) forwarder timestamps for the per-hop delay
 bool   g_audit_ctrl_evidence_weighted = true;  // audit 2026-10-17: controller penalty per blocked FlowMod actually pushed (routing.cc UFCR)
 bool   g_audit_lstm_gate_off          = false; // audit 2026-10-17: never silence the LSTM for S3/S4 (lrad.h)
-// Supervisor audit 2026-10-17: the audit fixes below are ON by default; pass =0 to reproduce the earlier behaviour.
 bool   g_audit_revoke_flush           = true;  // audit 2026-10-17: revocation flushes the revoked controller's rules from reassigned RSUs; M4 counts act-after-containment as uncontained
 bool   g_audit_ctrl_observable        = true;  // audit 2026-10-17: controller trust penalty from blocked FlowMods signed by that controller (routing.cc UFCR)
 bool   g_audit_s3_observable          = true;  // audit 2026-10-17: S3 f_unauth from observable PACKET_IN-solicited endorsement (tcam_attack_helper.h)
-double g_audit_lstm_gate_hold         = 10.0;  // audit 2026-10-17: seconds the S3/S4 LSTM gate is held after the RSU's own S3/S4 fired (lrad.h)
+double g_audit_lstm_gate_hold         = 10.0;   // audit 2026-10-17: seconds the S3/S4 LSTM gate is held after the RSU's own S3/S4 fired (lrad.h)
 double g_audit_lstm_hc_theta          = -1.0;  // audit 2026-10-17: >0 overrides LSTM_HC_THETA (bar threshold)
 
 // FPR fix 2 (2026-09-01) — CLI: --dw_mark_suspect (default false).
@@ -690,6 +696,11 @@ static bool g_m4_undefined_when_none = true;
 // Audit prototype (decision 34): --s1_confirm_temporal=1 confirms an S1 accusation once g_s1_confirm_k DISTINCT PACKETS from the same
 // accused sender are reported within --s1_confirm_window cycles, by any vehicle (instead of k distinct reporting vehicles in one cycle).
 static bool g_s1_confirm_temporal = true; 
+// audit 2026-10-24 (supervisor: modelling/code fix before redesign): S1 at the OBU charged every violation to the receiving vehicle's associated RSU,
+// not to the hop whose delay was measured (delta_p = now - claimed forward time of prev_sender). Traced on the constant-delay attack (seed 2): only
+// 566 of 2,595 S1 accusations named the node that actually delayed the packet; 258 named honest RSUs. --s1_blame_prev_hop=1 charges the measured
+// hop's sender (the rule RSU.Confirm already follows: "the blame lands on the node that did it", supervisor 2026-10-12).
+static bool g_s1_blame_prev_hop = true; 
 // Audit (2026-10-17): --audit_all_detectors=1 runs EVERY detector in every run, as a deployment would: S3/S4 for all variants (they ran only for
 // A3/A4/benign), S5-S8 without hf_variant_guard, the witness without the HF-presence gate, and TCAM detection even when TAP rides (it ran
 // inside the CSV writer, after the early return for enable_tap). Default off = unchanged.
@@ -1411,9 +1422,17 @@ inline void lstm_flow0_record_delivery(uint32_t rsu_node, uint32_t dest, bool le
 // ── liboqs Singleton and Zone Helper ─────────────────────────────────────────
 
 static OQS_SIG* g_oqs_sig = nullptr;
+// audit 2026-10-22 (--audit_sig_alg, default 0): 0 = ML-DSA-87 per packet (papers' current scheme); 1 = Falcon-512 (padded, constant 666 B) per packet,
+// each relay replacing the previous signature, plus a per-node Falcon-1024 anchor each 1 s over the node's forwarding records (supervisor decisions 83).
+uint32_t g_audit_sig_alg = 1;   // MOBIGUARD audit 2026-10-24: ON by default (tested in the audit tree, step-4 smoke 287/287) (Falcon design D)
 static OQS_SIG* get_oqs_ctx() {
-    if (!g_oqs_sig) g_oqs_sig = OQS_SIG_new(OQS_SIG_alg_ml_dsa_87);
+    if (!g_oqs_sig) g_oqs_sig = OQS_SIG_new(g_audit_sig_alg == 1 ? "Falcon-padded-512" : OQS_SIG_alg_ml_dsa_87);
     return g_oqs_sig;
+}
+static OQS_SIG* g_oqs_anchor = nullptr;
+static OQS_SIG* get_oqs_anchor_ctx() {
+    if (!g_oqs_anchor) g_oqs_anchor = OQS_SIG_new("Falcon-padded-1024");
+    return g_oqs_anchor;
 }
 
 // z_i per eq:mldsa_sign: RSU → zone from rsu_controller_assignment; vehicles → 0
@@ -1766,11 +1785,12 @@ inline bool mldsa87_verify_copy_content(uint32_t claimed_signer, uint32_t pkt_id
 
 // ── STARK Proof Simulation — eq:stark_delay / eq:stark_hop ───────────────────
 
-inline StarkTimingProof stark_prove_timing(double t_recv, double t_fwd, uint32_t nonce) {
+inline StarkTimingProof stark_prove_timing(double t_recv, double t_fwd, uint32_t nonce, double bound = -1.0) {
+    if (bound <= 0.0) bound = STARK_DELTA_MAX;
     StarkTimingProof proof;
     if (!enable_stark_delay) { proof.valid = true; return proof; } // legacy AB4 flag: π_delay removed — vacuously passes
     if (ab4_direct_compare) {                      // AB4 substitute: plain comparison, raw timestamps exposed
-        proof.valid = (t_fwd - t_recv) <= STARK_DELTA_MAX;
+        proof.valid = (t_fwd - t_recv) <= bound;
         memset(proof.commitment, 0, sizeof(proof.commitment));
         ++g_m10_raw_ts_exposed;
         return proof;
@@ -1779,7 +1799,7 @@ inline StarkTimingProof stark_prove_timing(double t_recv, double t_fwd, uint32_t
     // <=10ms per packet" — measures the real wall-clock cost of this simulated
     // proof-generation step (see g_m7_stark_wall_us_sum comment for scope).
     auto _st0 = std::chrono::high_resolution_clock::now();
-    proof.valid = (t_fwd - t_recv) <= STARK_DELTA_MAX;
+    proof.valid = (t_fwd - t_recv) <= bound;
     // c_i = H_SHA3-512(ρ_i) — commit to blinding randomness only; timestamps are
     // private witnesses and must not appear in the public commitment (eq:stark_delay ZK)
     sha3_512_hash(reinterpret_cast<const uint8_t*>(&nonce), sizeof(nonce), proof.commitment);
@@ -1801,10 +1821,11 @@ inline StarkTimingProof stark_prove_timing(double t_recv, double t_fwd, uint32_t
 }
 
 inline bool stark_verify_timing(const StarkTimingProof& proof,
-                                 double t_recv, double t_fwd, uint32_t verifier = UINT32_MAX) {
+                                 double t_recv, double t_fwd, uint32_t verifier = UINT32_MAX, double bound = -1.0) {
+    if (bound <= 0.0) bound = STARK_DELTA_MAX;
     if (!enable_stark_delay) return true; // legacy AB4 flag: π_delay removed — vacuously passes
     auto _st0 = std::chrono::high_resolution_clock::now();
-    bool ok = proof.valid && (t_fwd - t_recv) <= STARK_DELTA_MAX;   // identical decision in direct-compare mode
+    bool ok = proof.valid && (t_fwd - t_recv) <= bound;   // identical decision in direct-compare mode
     if (!ok && verifier != UINT32_MAX) {
         ++g_ab10_invalid_proofs;
         if (ab10_forged_at(verifier)) { ++g_ab10_forged_accepted; ok = true; } // AB10: false keys

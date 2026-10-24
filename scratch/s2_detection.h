@@ -95,7 +95,7 @@ inline void s2_latch_ground_truth(uint32_t sender_sim_index,
     double t_fwd_anchored = t_fwd_by_sender - node_clock_offset(sender_sim_index);
     double hop_delay = t_recv_now - t_fwd_anchored;
 
-    if (hop_delay > S2_DELTA_MAX && sender_sim_index < (uint32_t)total_size)
+    if (hop_delay > (g_delta_max_rsu > 0.0 ? dmax_for(sender_sim_index) : S2_DELTA_MAX) && sender_sim_index < (uint32_t)total_size)
         g_s2_gt_delay_exceeded[sender_sim_index] = true;
 }
 
@@ -136,13 +136,13 @@ inline bool s2_detect_packet(uint32_t sender_sim_index,
         // — lets us assess whether benign hop-delay baselines vary by link/hop
         // (supervisor S2 conditional), i.e. whether per-link calibration is
         // warranted the way per-RSU S4 calibration is.
-        static std::ofstream _s2dump("results_routing/s2_hopdelay_dump.csv", std::ios::app);
+        static std::ofstream _s2dump(std::string("/home/sdvn_hidden_attacks/ns3_g13/ns-allinone-3.35/ns-3.35/results_routing/s2_hopdelay_dump") + g_sim_tag + ".csv", std::ios::trunc);   // audit: one file per run (was shared + appended)
         _s2dump << hop_delay << "," << sender_sim_index << "," << current_hop
                 << "," << flow_id << "\n";
     }
 
     // Eq. 3.5 — Conjunction 1: t_recv_{u+1} − t_fwd_u > Δ_max
-    bool delay_exceeds = (hop_delay > S2_DELTA_MAX);
+    bool delay_exceeds = (hop_delay > (g_delta_max_rsu > 0.0 ? dmax_for(sender_sim_index) : S2_DELTA_MAX));   // audit 2026-10-23: per hop type
 
     // Issue 5 fix (2026-08-02) -- see g_s1_gt_delay_exceeded's comment
     // (s1_detection.h) for the full rationale; same pattern here, latched
@@ -156,9 +156,10 @@ inline bool s2_detect_packet(uint32_t sender_sim_index,
     // disagree (STARK's own internal threshold re-check would see the raw,
     // deceptively-small interval and could pass even when the anchored
     // hop_delay correctly flags a violation), silently suppressing S2.
+    const double _bound = (g_delta_max_rsu > 0.0) ? dmax_for(sender_sim_index) : -1.0;   // audit 2026-10-23: per hop type (-1 = STARK_DELTA_MAX)
     StarkTimingProof proof = stark_prove_timing(t_fwd_anchored, t_recv_now,
-                                                (uint32_t)packet_id);
-    bool zkp_proof_fails   = !stark_verify_timing(proof, t_fwd_anchored, t_recv_now, current_hop);
+                                                (uint32_t)packet_id, _bound);
+    bool zkp_proof_fails   = !stark_verify_timing(proof, t_fwd_anchored, t_recv_now, current_hop, _bound);
 
     if (DETECTION_DEBUG_LOG_S2)
         cout << "[S2] sender=" << sender_sim_index

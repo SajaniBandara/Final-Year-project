@@ -11,7 +11,13 @@ import rerun_lib as rl
 
 # Supervisor 2026-10-17/18: delay levels = the spec's 1.1/2/4 x Delta_max only (25 ms dropped); N capped at 340 (beyond it benign hotspots approach TCAM capacity).
 TRACE_MEAN_KMH = {10: 3.1, 40: 11.5, 70: 20.5, 100: 28.8, 130: 36.7, 150: 42.0}   # measured mean moving speed of mobility_urban_v<limit>.tcl
-P5 = [20, 40, 60, 80, 100]; DELAYS = [55, 100, 200]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280, 340]
+P5 = [20, 40, 60, 80, 100]; DELAYS = [273, 496, 992]; SPEEDS = [10, 40, 70, 100, 130, 150]; NS = [100, 160, 220, 280]
+# MOBIGUARD audit 2026-10-24: delays = 1.1 / 2 / 4 x 248 ms (fixed attack sizes, supervisor); N ends at 280 (340 is beyond flow-table capacity: five S4
+# modelling fixes tested, all broke flooding detection); Exp 2 on the highway traces (speed limit = label), dwell speed = the trace's measured mean.
+HW_MEAN_KMH = {10: 7.9, 40: 37.3, 70: 63.5, 100: 82.0, 130: 99.4, 150: 108.0}   # docs/highway_speed_traces.csv
+# Exp 2 vehicle delay with equalised attacked cycles (supervisor 2026-10-24): attacker share per speed so every speed has about the attacked
+# roadside-unit-seconds of 10 km/h at 100 % (232; measured at p = 60 %: 139 / 600 / 826 / 932 / 1061 / 1079).
+A2_EQ_P = {10: 100, 40: 23, 70: 17, 100: 15, 130: 13, 150: 13}
 KS = [1, 2, 3, 4]   # Supervisor 2026-10-18: Exp 1 x-axis for the controller attacks A1/A3 = number of compromised controllers
 RATIOS = [0.10, 0.28, 0.46, 0.64, 0.82, 1.0]; DEF_P, DEF_D = 40, 100
 SPEED_P = 60   # supervisor 2026-10-11: Exp 2 default penetration 60 % (spec); Exp 3 and Exp 5 stay at the paper's 40 %
@@ -49,12 +55,12 @@ def jobs():
         L += trio("e1", f"A3_K{K}", 3, DEF_P, extra=[f"--n_compromised_controllers={K}"])
     # ---- Exp2 speed (limit label; trace + maxspeed set together)
     for s in SPEEDS:
-        kw = dict(speed=s, trace=f"mobility_urban_v{s}.tcl")
+        kw = dict(speed=s, trace=f"mobility_highway_v{s}.tcl")
         L += trio("e2", f"v{s}_benign", 0, 0, **kw)
         for a in (1, 3, 4): L += trio("e2", f"v{s}_A{a}", a, SPEED_P, **kw)
         # supervisor 2026-10-22: the vehicle delay attack is dwell-limited in Exp 2 (acts once per zone residence; residence uses the trace's measured
         # mean moving speed). The controller delay attack stays always-on: a compromised controller re-poisons after every handoff.
-        L += trio("e2", f"v{s}_A2", 2, SPEED_P, **dict(kw, extra=["--hydra_dwell=1", "--hydra_compromise=0", f"--hydra_speed_kmh={TRACE_MEAN_KMH[s]}"]))
+        L += trio("e2", f"v{s}_A2", 2, A2_EQ_P[s], **dict(kw, extra=["--hydra_dwell=1", "--hydra_compromise=0", f"--hydra_speed_kmh={HW_MEAN_KMH[s]}"]))
     # ---- Exp3 scale (nested subsets of one 400-vehicle trace)
     for n in NS:
         kw = dict(N=n, trace="mobility_urban_N400_perm.tcl")
@@ -98,11 +104,13 @@ def jobs():
     # ---- AB13 (S1 only, A1 CP): mobility-adjusted vs static threshold. Static cutoff = median of S1's own computed threshold over a benign run on the
     # 60 km/h trace (calibrated once, 2026-10-11: 84,999 samples, median 24.578 ms, p5 12.4, p95 36.7). Speeds 10, 60, 140 km/h x injected delays
     # 18, 21, 25 ms (the near-threshold band), each with the adaptive (full) and the static arm, detection only; M1/DR and M2 (TVR) per cell.
-    for sp in (10, 40, 60, 70, 100, 130, 140, 150):      # the six instruction speeds plus the earlier 60 and 140 km/h anchors
-        for d in (18, 21, 25):
-            for arm, extra in (("full", []), ("ab13", ["--s1_static_threshold=0.024578"])):
-                j = J("ab", f"v{sp}_d{d}", arm, "do", 1, DEF_P, speed=sp, trace=f"mobility_urban_v{sp}.tcl", delay=d, extra=extra)
-                j["tag"] = f"ph_ab13_v{sp}_d{d}_{'adaptive' if arm == 'full' else 'static'}_do"; j["exp"] = "ab"; j["grp"] = "ab13"; L.append(j)
+    # MOBIGUARD audit 2026-10-24 (supervisor): AB13 = vehicle delay attack, PAIRED design -- the adaptive S1 acts; the static cut-off (median of S1's own
+    # threshold on benign 60 km/h runs, Falcon network: 285 ms) is evaluated on the same packets as a logged shadow alarm (bit 19, S1_STATIC); each
+    # arm's delay family is credited with LSTM alarms only through its own S1/S2. Delays keep the old ratio to the cut-off (18/21/25 over 24.578 ms).
+    for sp in (10, 40, 60, 70, 100, 130, 140, 150):
+        for d in (209, 244, 290):
+            j = J("ab", f"v{sp}_d{d}", "ab13", "do", 2, DEF_P, speed=sp, trace=f"mobility_urban_v{sp}.tcl", delay=d, extra=["--s1_shadow_static=0.285"])
+            j["tag"] = f"ph_ab13p_v{sp}_d{d}_A2_do"; j["exp"] = "ab"; j["grp"] = "ab13"; L.append(j)
     return L
 
 def main():

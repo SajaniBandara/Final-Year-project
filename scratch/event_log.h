@@ -78,6 +78,10 @@ static const uint32_t EV_SRC_FADE = 1u << 16;
 // and LSTM_T (flow table: S3, S4); hidden forwarding keeps the plain LSTM source (any-rule corroboration). Logging only: no detector reads them.
 static const uint32_t EV_SRC_LSTM_D = 1u << 17;
 static const uint32_t EV_SRC_LSTM_T = 1u << 18;
+// audit 2026-10-24 (AB13 paired design): S1 with the static cut-off, evaluated in the SAME run as the adaptive S1 on the same packets; logged only
+// (above EV_SRC_TAP, so it never quarantines, never corroborates the LSTM, never changes the network) -- removes the run-to-run network
+// variance that S1's hold-and-escalate step put between the adaptive and static AB13 runs.
+static const uint32_t EV_SRC_S1_STATIC = 1u << 19;
 // Defined in routing.cc after hf_gt_attribution_node(): maps a vehicle to its covering RSU, then ev_alarm().
 inline void ev_alarm_attributed(uint32_t raw_node, uint32_t src_bit, int window_cycles);
 

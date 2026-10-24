@@ -1,0 +1,26 @@
+{
+ "la": [
+  "--s1_delta0=0.0034310012",
+  "--s1_alpha_rho=6.4180214e-05",
+  "--s1_alpha_vlin=0",
+  "--s4_rel_theta=0.18",
+  "--s4_blame_win_min=114.0",
+  "--cls_theta_speed_file=/home/sdvn_hidden_attacks/audit_mobiguard/calib/cls_theta_speed_la.txt"
+ ],
+ "manh": [
+  "--s1_delta0=0.0034310012",
+  "--s1_alpha_rho=6.4180214e-05",
+  "--s1_alpha_vlin=0",
+  "--s4_rel_theta=0.08",
+  "--s4_blame_win_min=35.0",
+  "--cls_theta_file=/home/sdvn_hidden_attacks/audit_mobiguard/calib/cls_theta_manhattan.json"
+ ],
+ "hw": [
+  "--s1_delta0=0.0036994055",
+  "--s1_alpha_rho=0.00022520966",
+  "--s1_alpha_vlin=0",
+  "--s4_rel_theta=0.03",
+  "--s4_blame_win_min=11.0",
+  "--cls_theta_speed_file=/home/sdvn_hidden_attacks/audit_mobiguard/calib/cls_theta_speed_hw.txt"
+ ]
+}
